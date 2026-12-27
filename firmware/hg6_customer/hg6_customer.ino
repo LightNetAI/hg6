@@ -65,7 +65,7 @@ static const int CS[6] = {13, 15, 5, 14, 27, 33};
 // Digit JPGs are exactly 80x160, so they are drawn at (0,0). GIFs are
 // 80x80 and are drawn at (0,40).
 
-static const char *AP_SSID = "HG6CLOCK";
+static const char *AP_SSID = "HG6"; // stock open AP name
 static const char *DEFAULT_NTP = "au.pool.ntp.org";
 static const char *TZ_STRING = "AWST-8"; // Australia/Perth, no DST
 
@@ -490,8 +490,12 @@ fieldset{border:1px solid #444;border-radius:8px;margin-bottom:18px}label{displa
 <label><input type="checkbox" name="celsius" value="1" %CELSIUS%> Celsius</label>
 <label><input type="checkbox" name="hour12" value="1" %HOUR12%> 12-hour clock</label></fieldset>
 <button type="submit">Save and restart</button></form>
+<p><label>Digit theme (applies immediately, no reboot)</label>
+<select id="livetheme" onchange="fetch('/themeselect?getstate='+(this.value-1))">
+<option value="1">theme1</option><option value="2">theme2</option><option value="3">theme3</option><option value="4">theme4</option><option value="5">theme5</option><option value="6">theme6</option><option value="7">theme7</option><option value="8">theme8</option><option value="9">theme9</option><option value="10">custom (mode10)</option>
+</select></p>
 <p><button type="button" onclick="checkDigits()">Show digit 8 on all panels</button> <a style="color:#8df" href="/restart">Restart</a></p>
-<script>function checkDigits(){fetch('/check').then(r=>r.text()).then(t=>document.getElementById('st').textContent=' '+t);}</script>
+<script>document.getElementById('livetheme').value=%THEME%;function checkDigits(){fetch('/check').then(r=>r.text()).then(t=>document.getElementById('st').textContent=' '+t);}</script>
 </body></html>)HTML");
   html.replace("%TIME%", tbuf);
   html.replace("%NET%", wifiSta ? String("Wi-Fi ") + WiFi.localIP().toString() : String("AP ") + AP_SSID);
@@ -511,7 +515,7 @@ static void handleSave() {
   if (server.hasArg("ssid")) cfgSsid = server.arg("ssid");
   if (server.hasArg("pass")) cfgPass = server.arg("pass");
   if (server.hasArg("ntp")) { cfgNtp = server.arg("ntp"); if (cfgNtp.length() == 0) cfgNtp = DEFAULT_NTP; }
-  if (server.hasArg("theme")) cfgTheme = constrain(server.arg("theme").toInt(), 1, 9);
+  if (server.hasArg("theme")) cfgTheme = constrain(server.arg("theme").toInt(), 1, 10);
   if (server.hasArg("displaymode")) cfgDisplayMode = constrain(server.arg("displaymode").toInt(), 0, 3);
   if (server.hasArg("gif")) prefs.putUChar("gif", constrain(server.arg("gif").toInt(), 0, 5));
   if (server.hasArg("bright")) cfgBrightness = constrain(server.arg("bright").toInt(), 0, 255);
@@ -524,13 +528,44 @@ static void handleSave() {
   prefs.putUInt("ledcolour", cfgLedColour); prefs.putBool("celsius", cfgCelsius); prefs.putBool("hour12", cfgHour12);
   server.send(200, "text/plain", "saved; restarting"); delay(500); ESP.restart();
 }
-// GET /wifi?ssid=X&pass=Y  - save Wi-Fi, restart and join STA (AP if empty).
+// Reconnect STA live (no reboot): join cfgSsid, fall back to AP+STA.
+static void reconnectSta() {
+  wifiSta = false;
+  if (cfgSsid.length() == 0) {
+    WiFi.mode(WIFI_AP); WiFi.softAP(AP_SSID);
+    Serial.printf("WiFi AP: %s %s\n", AP_SSID, WiFi.softAPIP().toString().c_str()); return;
+  }
+  WiFi.mode(WIFI_STA); WiFi.setHostname("hg6-clock");
+  WiFi.begin(cfgSsid.c_str(), cfgPass.c_str());
+  uint32_t start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < 15000) delay(250);
+  if (WiFi.status() == WL_CONNECTED) {
+    wifiSta = true;
+    Serial.printf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+    syncNtp();
+  } else {
+    WiFi.mode(WIFI_AP_STA); WiFi.softAP(AP_SSID);
+    Serial.printf("WiFi STA not yet connected to %s; AP %s up, STA retrying\n",
+                  cfgSsid.c_str(), WiFi.softAPIP().toString().c_str());
+  }
+}
+// GET /wifi?ssid=X&pass=Y  - save Wi-Fi, reconnect live (no reboot).
 static void handleWifi() {
   if (server.hasArg("ssid")) cfgSsid = server.arg("ssid");
   if (server.hasArg("pass")) cfgPass = server.arg("pass");
   prefs.putString("ssid", cfgSsid); prefs.putString("pass", cfgPass);
-  server.send(200, "text/plain", "wifi saved; restarting");
-  delay(300); ESP.restart();
+  server.send(200, "text/plain", "wifi saved; reconnecting");
+  delay(200); reconnectSta();
+}
+// GET /connect?new_ssid=X&password=Y  (stock indexwifi.html form).
+static void handleConnect() {
+  if (server.hasArg("new_ssid")) cfgSsid = server.arg("new_ssid");
+  if (server.hasArg("password")) cfgPass = server.arg("password");
+  if (server.hasArg("ssid")) cfgSsid = server.arg("ssid");
+  if (server.hasArg("pass")) cfgPass = server.arg("pass");
+  prefs.putString("ssid", cfgSsid); prefs.putString("pass", cfgPass);
+  server.send(200, "text/html", "<html><body>Wi-Fi saved, reconnecting... <a href='/'>Settings</a></body></html>");
+  delay(200); reconnectSta();
 }
 // GET /ntp?server=HOST  - save NTP server; sync now if STA is up, else on boot.
 static void handleNtp() {
@@ -539,19 +574,23 @@ static void handleNtp() {
   if (wifiSta) syncNtp();
   server.send(200, "text/plain", String("ntp=") + cfgNtp);
 }
-// GET /scanwifi - nearby networks (SSID, RSSI, encryption), one per line.
+// GET /scanwifi - nearby networks as <option> elements (stock wifi_list).
 static void handleScanWifi() {
   int n = WiFi.scanNetworks();
   String out;
   for (int i = 0; i < n; i++)
-    out += WiFi.SSID(i) + " (" + String(WiFi.RSSI(i)) + ", enc=" + String(WiFi.encryptionType(i)) + ")\n";
-  if (n == 0) out = "no networks found\n";
-  server.send(200, "text/plain", out);
+    out += "<option value='" + htmlEscape(WiFi.SSID(i)) + "'>" + htmlEscape(WiFi.SSID(i)) + " (" + String(WiFi.RSSI(i)) + ")</option>\n";
+  if (n == 0) out = "<option value=''>no networks found</option>\n";
+  server.send(200, "text/html", out);
 }
 static void handleTheme() {
+  // Live, no reboot: /theme?theme=1..10 or /theme?getstate=0..9 (stock UI).
   if (server.hasArg("theme")) {
     int th = server.arg("theme").toInt();
-    if (th >= 1 && th <= 9) { cfgTheme = th; prefs.putInt("theme", cfgTheme); forceRedraw(); }
+    if (th >= 1 && th <= 10) { cfgTheme = th; prefs.putInt("theme", cfgTheme); forceRedraw(); }
+  } else if (server.hasArg("getstate")) {
+    int th = server.arg("getstate").toInt() + 1;
+    if (th >= 1 && th <= 10) { cfgTheme = th; prefs.putInt("theme", cfgTheme); forceRedraw(); }
   }
   server.send(200, "text/plain", String("theme=") + cfgTheme);
 }
@@ -587,16 +626,31 @@ static void handleStaticFile(const char *path) {
   if (LittleFS.exists(path)) { File f = LittleFS.open(path, "r"); if (f) { server.streamFile(f, "application/octet-stream"); f.close(); return; } }
   server.send(404, "text/plain", "not found");
 }
+// GET / - stock settings page from LittleFS when present, else our form.
+static void handleIndex() {
+  if (fsOk && LittleFS.exists("/html/index.html")) {
+    File f = LittleFS.open("/html/index.html", "r");
+    if (f) { server.streamFile(f, "text/html"); f.close(); return; }
+  }
+  handleRoot();
+}
 static void handleHomeNum() { // stock JS polls /home?num=N
   int num = server.arg("num").toInt(); String out;
   switch (num) {
-    case 1: out = String(cfgTheme); break;
+    case 1: out = String(cfgTheme - 1); break; // stock select values 0..9
     case 2: out = cfgCelsius ? "true" : "false"; break;
     case 3: out = cfgHour12 ? "true" : "false"; break;
+    case 4: out = "false"; break; // Mile-switch (vestigial)
+    case 5: out = "false"; break; // sync-with-phone (vestigial)
     case 6: out = String(prefs.getUChar("gif", 1)); break;
     case 7: out = String(cfgDisplayMode); break;
     case 8: out = String(cfgBrightness); break;
+    case 10: out = prefs.getString("city", ""); break;
+    case 11: out = cfgSsid; break;
+    case 12: out = cfgPass; break;
+    case 13: out = WiFi.macAddress(); break; // device key
     case 14: out = cfgNtp; break;
+    case 15: out = prefs.getString("owmkey", ""); break;
     case 16: out = cfgNightMode ? "true" : "false"; break;
     case 20: out = String(cfgLedMode); break;
     case 21: out = String(cfgLedSpeed); break;
@@ -642,7 +696,7 @@ void setup() {
   Serial.printf("WiFi config: ssid='%s' ntp='%s'\n", cfgSsid.c_str(), cfgNtp.c_str());
   Serial.printf("Brightness: cfgBrightness=%d nightMode=%d displayMode=%d theme=%d\n",
                 (int)cfgBrightness, (int)cfgNightMode, (int)cfgDisplayMode, (int)cfgTheme);
-  cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 9) cfgTheme = 1;
+  cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 10) cfgTheme = 1;
   cfgDisplayMode = prefs.getUChar("displaymode", 0);
   cfgBrightness = prefs.getUChar("bright", 200);
   cfgLedMode = prefs.getUChar("ledmode", 0); cfgLedColour = prefs.getUInt("ledcolour", 0xFF8040);
@@ -686,10 +740,25 @@ void setup() {
 
   Serial.println("stage: wifi");
   connectWifi();
-  server.on("/", HTTP_GET, handleRoot);
-  server.on("/config", HTTP_GET, handleRoot);
+  server.on("/", HTTP_GET, handleIndex); // stock /html/index.html
+  server.on("/config", HTTP_GET, handleRoot); // our Wi-Fi/NTP form
   server.on("/save", HTTP_POST, handleSave);
   server.on("/wifi", HTTP_GET, handleWifi);
+  server.on("/connect", HTTP_GET, handleConnect); // stock indexwifi form
+  server.on("/wifi-page", HTTP_GET, []() { handleStaticFile("/html/indexwifi.html"); });
+  server.on("/led-state", HTTP_GET, []() {
+    if (server.hasArg("getstate")) { cfgCelsius = (server.arg("getstate").toInt() != 0); prefs.putBool("celsius", cfgCelsius); }
+    server.send(200, "application/json", String("{\"state\":") + (cfgCelsius ? "true" : "false") + "}");
+  });
+  server.on("/hourtime-state", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgHour12 = (server.arg("getstate").toInt() != 0); prefs.putBool("hour12", cfgHour12); forceRedraw(); } server.send(200, "text/plain", "ok"); });
+  server.on("/Mile-state", HTTP_GET, []() { server.send(200, "text/plain", "ok"); });
+  server.on("/post-timezone-offset", HTTP_GET, []() { server.send(200, "text/plain", "ok"); });
+  server.on("/sync-with-phone", HTTP_GET, []() { server.send(200, "text/plain", "ok"); });
+  server.on("/keysound", HTTP_GET, []() { server.send(200, "text/plain", "ok"); });
+  server.on("/timefromt", HTTP_GET, []() { server.send(200, "text/plain", "ok"); });
+  server.on("/updateCity", HTTP_GET, []() { if (server.hasArg("city")) prefs.putString("city", server.arg("city")); server.send(200, "text/plain", "ok"); });
+  server.on("/ws2812", HTTP_POST, []() { server.send(200, "text/plain", "ok"); });
+  server.on("/led", HTTP_POST, []() { server.send(200, "text/plain", "ok"); });
   server.on("/ntp", HTTP_GET, handleNtp);
   server.on("/scanwifi", HTTP_GET, handleScanWifi);
   server.on("/status", HTTP_GET, handleStatus);
@@ -698,7 +767,10 @@ void setup() {
   server.on("/restart", HTTP_GET, []() { server.send(200, "text/plain", "restarting"); delay(300); ESP.restart(); });
   server.on("/home", HTTP_GET, handleHomeNum);
   server.on("/display", HTTP_GET, []() { setFromGetstate(cfgDisplayMode, 0, 3, "displaymode"); });
-  server.on("/themeselect", HTTP_GET, []() { uint8_t th = constrain(server.hasArg("getstate") ? server.arg("getstate").toInt() : cfgTheme, 1, 9); if (server.hasArg("getstate")) { cfgTheme = th; prefs.putInt("theme", cfgTheme); forceRedraw(); } server.send(200, "text/plain", String(cfgTheme)); });
+  server.on("/themeselect", HTTP_GET, []() { // stock select: 0..9 -> theme 1..10, live, no reboot
+    if (server.hasArg("getstate")) { cfgTheme = constrain(server.arg("getstate").toInt() + 1, 1, 10); prefs.putInt("theme", cfgTheme); forceRedraw(); }
+    server.send(200, "text/plain", String(cfgTheme - 1));
+  });
   server.on("/giflist", HTTP_GET, []() { uint8_t g = prefs.getUChar("gif", 1); if (server.hasArg("getstate")) { g = constrain(server.arg("getstate").toInt(), 0, 5); prefs.putUChar("gif", g); } server.send(200, "text/plain", String(g)); });
   server.on("/switch12_24", HTTP_GET, []() { boolFromGetstate(cfgHour12, "hour12"); forceRedraw(); });
   server.on("/Celsius", HTTP_GET, []() { boolFromGetstate(cfgCelsius, "celsius"); });
