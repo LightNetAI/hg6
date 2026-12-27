@@ -243,9 +243,10 @@ static void GIFDraw(GIFDRAW *pDraw) {
 static bool openGif(uint8_t idx) {
   if (gifOpen) { gif.close(); gifOpen = false; }
   String path = String("/gif/") + idx + ".gif";
-  if (!LittleFS.exists(path)) return false;
+  if (!LittleFS.exists(path)) { Serial.printf("gif %s missing\n", path.c_str()); return false; }
   gif.begin(LITTLE_ENDIAN_PIXELS);
-  if (!gif.open(path.c_str(), GIFOpenFile, GIFCloseFile, GIFReadFile, GIFSeekFile, GIFDraw)) return false;
+  if (!gif.open(path.c_str(), GIFOpenFile, GIFCloseFile, GIFReadFile, GIFSeekFile, GIFDraw)) { Serial.printf("gif %s open failed\n", path.c_str()); return false; }
+  Serial.printf("gif %s opened\n", path.c_str());
   gifOpen = true;
   return true;
 }
@@ -733,6 +734,9 @@ void setup() {
   cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 10) cfgTheme = 1;
   cfgDisplayMode = prefs.getUChar("displaymode", 4); // Time+Dash, like stock
   if (!prefs.getBool("v2", false)) { cfgDisplayMode = 4; prefs.putUChar("displaymode", 4); prefs.putBool("v2", true); }
+#ifdef HG6_FORCE_GIF_TEST
+  cfgDisplayMode = 3; // test build only
+#endif
   cfgBrightness = prefs.getUChar("bright", 200);
   cfgLedMode = prefs.getUChar("ledmode", 0); cfgLedColour = prefs.getUInt("ledcolour", 0xFF8040);
   cfgLedSpeed = prefs.getUShort("ledspeed", 1000);
