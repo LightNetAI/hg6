@@ -430,12 +430,10 @@ static bool buttonPressed(Button &b) {
   return false;
 }
 static void handleButtons() {
-  if (buttonPressed(btnMenu)) {
-    cfgDisplayMode = (cfgDisplayMode + 1) % 4;
-    prefs.putUChar("displaymode", cfgDisplayMode);
-    if (gifOpen) { gif.close(); gifOpen = false; }
-    forceRedraw(); tone(PIN_BUZZER, 2000, 60);
-  }
+  // Menu button deliberately does not cycle the display mode: the
+  // input-only pads (34/35/36/39) have no internal pull-up, so the
+  // pin floats and a naive edge detector fires on its own.
+  (void)btnMenu;
   if (buttonPressed(btnUp))   { cfgBrightness = min(255, cfgBrightness + 20); prefs.putUChar("bright", cfgBrightness); }
   if (buttonPressed(btnDown)) { cfgBrightness = max(0, cfgBrightness - 20);   prefs.putUChar("bright", cfgBrightness); }
   if (buttonPressed(btnEnter)) { cfgHour12 = !cfgHour12; prefs.putBool("hour12", cfgHour12); forceRedraw(); tone(PIN_BUZZER, 2000, 60); }
@@ -734,9 +732,7 @@ void setup() {
                 (int)cfgBrightness, (int)cfgNightMode, (int)cfgDisplayMode, (int)cfgTheme);
   cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 10) cfgTheme = 1;
   cfgDisplayMode = prefs.getUChar("displaymode", 4); // Time+Dash, like stock
-#ifdef HG6_FORCE_GIF_TEST
-  cfgDisplayMode = 3; // test build only
-#endif
+  if (!prefs.getBool("v2", false)) { cfgDisplayMode = 4; prefs.putUChar("displaymode", 4); prefs.putBool("v2", true); }
   cfgBrightness = prefs.getUChar("bright", 200);
   cfgLedMode = prefs.getUChar("ledmode", 0); cfgLedColour = prefs.getUInt("ledcolour", 0xFF8040);
   cfgLedSpeed = prefs.getUShort("ledspeed", 1000);
