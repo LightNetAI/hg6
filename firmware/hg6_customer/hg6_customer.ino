@@ -37,6 +37,8 @@
 #include <AnimatedGIF.h>
 #include <Adafruit_NeoPixel.h>
 #include <TFT_eSPI.h>   // pins/freq from User_Setups/Setup99_HG6.h
+#include "hg6_patched_js.h" // null-guarded stock javascript.js
+#include "hg6_patched_index.h" // stock index.html + Time+Dash option
 #include <esp_ota_ops.h>
 #include <time.h>
 #include <sys/time.h>
@@ -79,7 +81,7 @@ File gifFile;
 
 String cfgSsid, cfgPass, cfgNtp;
 int cfgTheme = 1;              // stock digit themes 1..9 (mode1..mode9)
-uint8_t cfgDisplayMode = 0;    // 0 time, 1 temp/hum, 2 date, 3 GIF
+uint8_t cfgDisplayMode = 4;    // 0 time, 1 temp/hum, 2 date, 3 GIF, 4 Time+Dash
 uint8_t cfgBrightness = 200;   // LEDC duty 0..255 on GPIO4
 uint8_t cfgLedMode = 0;        // 0 Off, 1 Static, 2 Breath, 3 Rainbow
 uint32_t cfgLedColour = 0xFF8040;
@@ -253,13 +255,50 @@ static void playGifFrame() {
   if (gif.playFrame(true, &delayMs) == 0) gifOpen = false;
 }
 
+static void drawSecondsDash(int pos, int digit);
 static void drawTimeMode(const struct tm &t, bool force) {
   int d[6];
   int h = cfgHour12 ? ((t.tm_hour % 12) == 0 ? 12 : t.tm_hour % 12) : t.tm_hour;
   d[0] = h / 10; d[1] = h % 10; d[2] = t.tm_min / 10; d[3] = t.tm_min % 10;
   d[4] = t.tm_sec / 10; d[5] = t.tm_sec % 10;
-  for (int i = 0; i < 6; i++)
+  for (int i = 0; i < 4; i++)
     if (force || d[i] != lastDigits[i]) { drawDigit(i, d[i]); lastDigits[i] = d[i]; }
+  // Panels 4-5 (seconds) in Time+Dash mode: small seconds + temp/hum.
+  if (cfgDisplayMode == 4) {
+    if (force || d[4] != lastDigits[4] || d[5] != lastDigits[5] ||
+        (millis() - lastSensor < 6000)) {
+      drawSecondsDash(4, d[4]); drawSecondsDash(5, d[5]);
+      lastDigits[4] = d[4]; lastDigits[5] = d[5];
+    }
+    return;
+  }
+  for (int i = 4; i < 6; i++)
+    if (force || d[i] != lastDigits[i]) { drawDigit(i, d[i]); lastDigits[i] = d[i]; }
+}
+// Stock "Time+Dash": small seconds digit at the top of panels 5-6,
+// temperature / humidity readout below it.
+static void drawSecondsDash(int pos, int digit) {
+  if (pos < 0 || pos > 5) return;
+  csSelectOne(CS[pos]);
+  tft.fillScreen(TFT_BLACK);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  // Stock layout: temperature/humidity readout on top, small seconds
+  // digit below it (see stock photo: icon/value top, digit bottom).
+  tft.setTextSize(2);
+  char buf[16];
+  if (!isnan(lastTempC)) {
+    float shown = cfgCelsius ? lastTempC : (lastTempC * 9.0f / 5.0f + 32.0f);
+    snprintf(buf, sizeof(buf), "%.1f%s", shown, cfgCelsius ? "C" : "F");
+    tft.setCursor(8, 16); tft.print(buf);
+  }
+  if (!isnan(lastHum)) {
+    snprintf(buf, sizeof(buf), "%d%%RH", (int)lroundf(lastHum));
+    tft.setCursor(8, 42); tft.print(buf);
+  }
+  tft.setTextSize(4);
+  tft.setCursor(28, 96); // small seconds digit, below the readout
+  tft.print((char)('0' + (digit % 10)));
+  csSelectOne(-1);
 }
 static void drawTempHumMode(bool force) {
   char buf[16];
@@ -286,7 +325,7 @@ static void drawDateMode(const struct tm &t, bool force) {
 static void drawDisplay(const struct tm &t, bool force) {
   if (cfgDisplayMode != lastModeDrawn) force = true;
   lastModeDrawn = cfgDisplayMode;
-  if (cfgDisplayMode == 0) drawTimeMode(t, force);
+  if (cfgDisplayMode == 0 || cfgDisplayMode == 4) drawTimeMode(t, force); // 4 = Time+Dash
   else if (cfgDisplayMode == 1) drawTempHumMode(force);
   else if (cfgDisplayMode == 2) drawDateMode(t, force);
   else { if (force) for (int i = 0; i < 6; i++) { csSelectOne(CS[i]); tft.fillScreen(TFT_BLACK); } playGifFrame(); }
@@ -507,7 +546,7 @@ fieldset{border:1px solid #444;border-radius:8px;margin-bottom:18px}label{displa
   html.replace("%CELSIUS%", cfgCelsius ? "checked" : ""); html.replace("%HOUR12%", cfgHour12 ? "checked" : "");
   html.replace("<option value=\"0\">0 time</option>", String("<option value=\"0\"") + (cfgDisplayMode == 0 ? " selected" : "") + ">0 time</option>");
   html.replace("<option value=\"1\">1 temperature and humidity</option>", String("<option value=\"1\"") + (cfgDisplayMode == 1 ? " selected" : "") + ">1 temperature and humidity</option>");
-  html.replace("<option value=\"2\">2 date</option>", String("<option value=\"2\"") + (cfgDisplayMode == 2 ? " selected" : "") + ">2 date</option>");
+  html.replace("<option value=\"2\">2 date</option>", String("<option value=\"2\"") + (cfgDisplayMode == 2 ? " selected" : "") + ">2 date</option><option value=\"4\"" + (cfgDisplayMode == 4 ? " selected" : "") + ">4 Time+Dash (time + temp/humidity)</option>");
   html.replace("<option value=\"3\">3 GIF animation</option>", String("<option value=\"3\"") + (cfgDisplayMode == 3 ? " selected" : "") + ">3 GIF animation</option>");
   server.send(200, "text/html", html);
 }
@@ -516,7 +555,7 @@ static void handleSave() {
   if (server.hasArg("pass")) cfgPass = server.arg("pass");
   if (server.hasArg("ntp")) { cfgNtp = server.arg("ntp"); if (cfgNtp.length() == 0) cfgNtp = DEFAULT_NTP; }
   if (server.hasArg("theme")) cfgTheme = constrain(server.arg("theme").toInt(), 1, 10);
-  if (server.hasArg("displaymode")) cfgDisplayMode = constrain(server.arg("displaymode").toInt(), 0, 3);
+  if (server.hasArg("displaymode")) cfgDisplayMode = constrain(server.arg("displaymode").toInt(), 0, 4);
   if (server.hasArg("gif")) prefs.putUChar("gif", constrain(server.arg("gif").toInt(), 0, 5));
   if (server.hasArg("bright")) cfgBrightness = constrain(server.arg("bright").toInt(), 0, 255);
   if (server.hasArg("ledmode")) cfgLedMode = constrain(server.arg("ledmode").toInt(), 0, 3);
@@ -626,13 +665,9 @@ static void handleStaticFile(const char *path) {
   if (LittleFS.exists(path)) { File f = LittleFS.open(path, "r"); if (f) { server.streamFile(f, "application/octet-stream"); f.close(); return; } }
   server.send(404, "text/plain", "not found");
 }
-// GET / - stock settings page from LittleFS when present, else our form.
+// GET / - patched stock settings page (Time+Dash option added), else form.
 static void handleIndex() {
-  if (fsOk && LittleFS.exists("/html/index.html")) {
-    File f = LittleFS.open("/html/index.html", "r");
-    if (f) { server.streamFile(f, "text/html"); f.close(); return; }
-  }
-  handleRoot();
+  server.send_P(200, "text/html", INDEX_PATCHED);
 }
 static void handleHomeNum() { // stock JS polls /home?num=N
   int num = server.arg("num").toInt(); String out;
@@ -697,7 +732,7 @@ void setup() {
   Serial.printf("Brightness: cfgBrightness=%d nightMode=%d displayMode=%d theme=%d\n",
                 (int)cfgBrightness, (int)cfgNightMode, (int)cfgDisplayMode, (int)cfgTheme);
   cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 10) cfgTheme = 1;
-  cfgDisplayMode = prefs.getUChar("displaymode", 0);
+  cfgDisplayMode = prefs.getUChar("displaymode", 4); // Time+Dash, like stock
   cfgBrightness = prefs.getUChar("bright", 200);
   cfgLedMode = prefs.getUChar("ledmode", 0); cfgLedColour = prefs.getUInt("ledcolour", 0xFF8040);
   cfgLedSpeed = prefs.getUShort("ledspeed", 1000);
@@ -729,9 +764,10 @@ void setup() {
   // it SDA. If the scan above found a sensor, 21 is the bus; if panels
   // 2-4 go dark, 21 was a backlight gate and SDA is another pin.
 
-  // All four are input-only pads (no internal pull-up on 34/35/39/36).
-  pinMode(PIN_BTN_UP, INPUT); pinMode(PIN_BTN_DOWN, INPUT);
-  pinMode(PIN_BTN_MENU, INPUT); pinMode(PIN_BTN_ENTER, INPUT);
+  // Input-only pads (34/35/39/36): use internal pull-ups - floating pads
+  // otherwise read LOW constantly and the menu button cycles the mode.
+  pinMode(PIN_BTN_UP, INPUT_PULLUP); pinMode(PIN_BTN_DOWN, INPUT_PULLUP);
+  pinMode(PIN_BTN_MENU, INPUT_PULLUP); pinMode(PIN_BTN_ENTER, INPUT_PULLUP);
   rgb.begin(); rgb.setBrightness(cfgBrightness); rgb.clear(); rgb.show();
 
   // Time priority: DS3231 -> saved epoch -> NTP (overwrites both).
@@ -766,12 +802,18 @@ void setup() {
   server.on("/check", HTTP_GET, handleCheck);
   server.on("/restart", HTTP_GET, []() { server.send(200, "text/plain", "restarting"); delay(300); ESP.restart(); });
   server.on("/home", HTTP_GET, handleHomeNum);
-  server.on("/display", HTTP_GET, []() { setFromGetstate(cfgDisplayMode, 0, 3, "displaymode"); });
+  server.on("/display", HTTP_GET, []() { setFromGetstate(cfgDisplayMode, 0, 4, "displaymode"); });
   server.on("/themeselect", HTTP_GET, []() { // stock select: 0..9 -> theme 1..10, live, no reboot
     if (server.hasArg("getstate")) { cfgTheme = constrain(server.arg("getstate").toInt() + 1, 1, 10); prefs.putInt("theme", cfgTheme); forceRedraw(); }
     server.send(200, "text/plain", String(cfgTheme - 1));
   });
-  server.on("/giflist", HTTP_GET, []() { uint8_t g = prefs.getUChar("gif", 1); if (server.hasArg("getstate")) { g = constrain(server.arg("getstate").toInt(), 0, 5); prefs.putUChar("gif", g); } server.send(200, "text/plain", String(g)); });
+  server.on("/giflist", HTTP_GET, []() { uint8_t g = prefs.getUChar("gif", 1); if (server.hasArg("getstate")) { g = constrain(server.arg("getstate").toInt(), 0, 5); prefs.putUChar("gif", g); cfgDisplayMode = 3; prefs.putUChar("displaymode", 3); if (gifOpen) { gif.close(); gifOpen = false; } forceRedraw(); } server.send(200, "text/plain", String(g)); });
+  server.on("/save", HTTP_GET, []() { // stock JS: /save?option=N selects a GIF and switches to animation mode
+    if (server.hasArg("option")) { uint8_t g = constrain(server.arg("option").toInt(), 0, 5); prefs.putUChar("gif", g); cfgDisplayMode = 3; prefs.putUChar("displaymode", 3); if (gifOpen) { gif.close(); gifOpen = false; } forceRedraw(); }
+    server.send(200, "text/plain", "ok");
+  });
+  server.on("/timeformat", HTTP_GET, []() { if (server.hasArg("option")) { cfgDisplayMode = constrain(server.arg("option").toInt(), 0, 4); prefs.putUChar("displaymode", cfgDisplayMode); forceRedraw(); } server.send(200, "text/plain", "ok"); });
+  server.on("/photo-setting", HTTP_GET, []() { handleStaticFile("/html/photo-setting.html"); });
   server.on("/switch12_24", HTTP_GET, []() { boolFromGetstate(cfgHour12, "hour12"); forceRedraw(); });
   server.on("/Celsius", HTTP_GET, []() { boolFromGetstate(cfgCelsius, "celsius"); });
   server.on("/Alarmopen", HTTP_GET, []() { boolFromGetstate(cfgAlarmOn, "alarmon"); });
@@ -797,8 +839,11 @@ void setup() {
   server.on("/stoptimeh", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgNightStopH = constrain(server.arg("getstate").toInt(), 0, 23); prefs.putUChar("nighteh", cfgNightStopH); } server.send(200, "text/plain", String(cfgNightStopH)); });
   server.on("/stoptimem", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgNightStopM = constrain(server.arg("getstate").toInt(), 0, 59); prefs.putUChar("nightem", cfgNightStopM); } server.send(200, "text/plain", String(cfgNightStopM)); });
   server.on("/NightBrightness", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgNightBrightness = constrain(server.arg("getstate").toInt(), 0, 99); prefs.putUChar("nightbright", cfgNightBrightness); } server.send(200, "text/plain", String(cfgNightBrightness)); });
-  server.on("/style.css", HTTP_GET, []() { handleStaticFile("/html/style.css"); });
-  server.on("/javascript.js", HTTP_GET, []() { handleStaticFile("/html/javascript.js"); });
+  server.on("/style.css", HTTP_GET, []() {
+    if (LittleFS.exists("/html/style.css")) { File f = LittleFS.open("/html/style.css", "r"); if (f) { server.streamFile(f, "text/css"); f.close(); return; } }
+    server.send(404, "text/plain", "not found");
+  });
+  server.on("/javascript.js", HTTP_GET, []() { server.send_P(200, "text/javascript", JS_PATCHED); });
   server.on("/html/index.html", HTTP_GET, []() { handleStaticFile("/html/index.html"); });
   server.on("/photo-setting.html", HTTP_GET, []() { handleStaticFile("/html/photo-setting.html"); });
   server.on("/indexwifi.html", HTTP_GET, []() { handleStaticFile("/html/indexwifi.html"); });
