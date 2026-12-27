@@ -253,6 +253,7 @@ static void playGifFrame() {
   if (!gifOpen && !openGif(prefs.getUChar("gif", 1))) return;
   int delayMs = 0;
   if (gif.playFrame(true, &delayMs) == 0) gifOpen = false;
+  if (delayMs > 0) delay(delayMs);
 }
 
 static void drawSecondsDash(int pos, int digit);
@@ -733,6 +734,9 @@ void setup() {
                 (int)cfgBrightness, (int)cfgNightMode, (int)cfgDisplayMode, (int)cfgTheme);
   cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 10) cfgTheme = 1;
   cfgDisplayMode = prefs.getUChar("displaymode", 4); // Time+Dash, like stock
+#ifdef HG6_FORCE_GIF_TEST
+  cfgDisplayMode = 3; // test build only
+#endif
   cfgBrightness = prefs.getUChar("bright", 200);
   cfgLedMode = prefs.getUChar("ledmode", 0); cfgLedColour = prefs.getUInt("ledcolour", 0xFF8040);
   cfgLedSpeed = prefs.getUShort("ledspeed", 1000);
