@@ -1,0 +1,34 @@
+NVS partition decode
+==================
+namespaces: {'eeprom': 1, 'misc': 2, 'nvs.net80211': 3, 'phy': 4}
+
+page 0: state=0xffffffff seq=4294967295 entries=0
+page 1: state=0xfffffffc seq=76 entries=5
+  nvs.net80211 opmode               u8    = 2
+  phy          cal_data             blob_data size=1904 crc_ok=True file=cal_data.bin
+  phy          cal_data             blob_idx   size=1904 chunks=1
+  phy          cal_mac              blob_data size=6 crc_ok=True file=cal_mac.bin
+  phy          cal_mac              blob_idx   size=6 chunks=1
+page 2: state=0xfffffffc seq=77 entries=0
+page 3: state=0xfffffffe seq=78 entries=21
+  (namespace)  eeprom               u8    = 1
+  (namespace)  misc                 u8    = 2
+  (namespace)  nvs.net80211         u8    = 3
+  nvs.net80211 ap.sndchan           u8    = 1
+  (namespace)  phy                  u8    = 4
+  phy          cal_version          u32   = 4771
+  nvs.net80211 ap.authmode          u8    = 0
+  nvs.net80211 ap.chan              u8    = 1
+  nvs.net80211 ap.passwd            blob_data size=65 crc_ok=True file=ap.passwd.bin
+  nvs.net80211 ap.passwd            blob_idx   size=65 chunks=1
+  nvs.net80211 ap.hidden            u8    = 0
+  nvs.net80211 ap.max.conn          u8    = 4
+  nvs.net80211 bcn.interval         u16   = 100
+  nvs.net80211 ap.p_cipher          u8    = 0
+  nvs.net80211 ap.ftm_r             u8    = 0
+  eeprom       eeprom               blob_data size=512 crc_ok=True file=eeprom.bin
+  eeprom       eeprom               blob_idx   size=512 chunks=1
+  nvs.net80211 ap.ssid              blob_data size=36 crc_ok=True file=ap.ssid.bin
+  nvs.net80211 ap.ssid              blob_idx   size=36 chunks=1
+  nvs.net80211 ap.pmk_info          blob_data size=132 crc_ok=True file=ap.pmk_info.bin
+  nvs.net80211 ap.pmk_info          blob_idx   size=132 chunks=1
