@@ -234,19 +234,36 @@ static void GIFDraw(GIFDRAW *pDraw) {
   if (x + w > 80) w = 80 - x;
   for (int i = 0; i < w; i++) {
     if (pDraw->ucHasTransparency && pDraw->pPixels[i] == pDraw->ucTransparent) continue;
-    gifFrameBuf[y * 80 + x + i] = pDraw->pPalette[pDraw->pPixels[i]];
+    uint16_t px = pDraw->pPalette[pDraw->pPixels[i]];
+    gifFrameBuf[y * 80 + x + i] = (px > 50) ? px : 0; // stock: near-black = transparent
   }
 }
-static int gifPanel = 0; // animation travels one panel at a time
+static int32_t gifAnimPos = 0; // stock: +10 px per decoded frame, wrap at 480
 static void blitGifFrame() {
+  // Slide the 80x80 sprite across the 480 px row (6 panels x 80 px),
+  // as in stock 0x400D7520. Near-black pixels are transparent, so the
+  // sprite composites over whatever is already on the panels.
   const int oy = 40; // centre the 80x80 frame on the 160-high panel
-  // Clear the previous panel, then draw the frame on the next one so the
-  // animation appears to run across the six panels.
-  csSelectOne(CS[(gifPanel + 5) % 6]);
-  tft.fillScreen(TFT_BLACK);
-  csSelectOne(CS[gifPanel]);
-  tft.pushImage(0, oy, 80, 80, gifFrameBuf);
-  gifPanel = (gifPanel + 1) % 6;
+  int x0 = gifAnimPos;
+  // Clear the sprite's previous footprint (80 px wide, on its old panels).
+  int prevX = x0 - 10;
+  if (prevX < 0) prevX = 0;
+  for (int pi = prevX / 80; pi <= (prevX + 79) / 80 && pi < 6; pi++) {
+    csSelectOne(CS[pi]);
+    tft.fillRect(0, oy, 80, 80, TFT_BLACK);
+  }
+  // Draw the sprite, split across the panels it straddles.
+  for (int pi = x0 / 80; pi <= (x0 + 79) / 80 && pi < 6; pi++) {
+    int localX = x0 - pi * 80;
+    int srcX = -localX;
+    int w = 80 - (srcX > 0 ? srcX : 0);
+    if (localX < 0) w = 80 + localX;
+    if (w <= 0) continue;
+    csSelectOne(CS[pi]);
+    tft.pushImage(localX, oy, w, 80, gifFrameBuf + srcX * 80);
+  }
+  gifAnimPos += 10;
+  if (gifAnimPos > 480) gifAnimPos = 0;
 }
 static bool openGif(uint8_t idx) {
   if (gifOpen) { gif.close(); gifOpen = false; }
@@ -256,7 +273,7 @@ static bool openGif(uint8_t idx) {
   if (!gif.open(path.c_str(), GIFOpenFile, GIFCloseFile, GIFReadFile, GIFSeekFile, GIFDraw)) { Serial.printf("gif %s open failed\n", path.c_str()); return false; }
   Serial.printf("gif %s opened\n", path.c_str());
   gifOpen = true;
-  gifPanel = 0;
+  gifAnimPos = 0;
   for (int pi = 0; pi < 6; pi++) { csSelectOne(CS[pi]); tft.fillScreen(TFT_BLACK); }
   return true;
 }
