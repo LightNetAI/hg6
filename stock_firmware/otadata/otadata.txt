@@ -1,0 +1,22 @@
+OTA metadata (otadata partition @ 0x00D000, 0x2000 bytes)
+=========================================================
+
+Each 4 KiB sector holds one esp_ota_select_entry_t:
+  uint32 ota_seq; uint8 seq_label[20]; uint32 ota_state; uint32 crc;
+
+The CRC is esp_rom_crc32_le(UINT32_MAX, &ota_seq, 4), i.e. zlib.crc32(seq, 0xffffffff).
+
+sector 0:
+  ota_seq   = 10
+  ota_state = 2 (ESP_OTA_IMG_VALID)
+  crc       = 0x90421f9b  (valid)
+
+sector 1:
+  ota_seq   = 11
+  ota_state = 2 (ESP_OTA_IMG_VALID)
+  crc       = 0x28fe78fe  (valid)
+
+Bootloader selection: highest valid ota_seq = 11.
+Slot index = (ota_seq - 1) % app_partition_count = (11 - 1) % 2 = 0.
+=> active application = ota_0 = app0 @ 0x010000.
+The other slot (app1 / ota_1) holds the previous valid image.

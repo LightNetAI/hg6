@@ -1,0 +1,33 @@
+esptool v5.6.0
+Image size: 28672 bytes
+Detected image type: ESP32
+
+ESP32 Image Header
+==================
+Image version: 1
+Entry point: 0x400805f0
+Segments: 3
+Flash size: 8MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32 Extended Image Header
+===========================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 0 (ESP32)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x00540  0x3fff0030  0x00000018  BYTE_ACCESSIBLE, DRAM, DIRAM_DRAM
+      1  0x0368c  0x40078000  0x00000560  CACHE_APP
+      2  0x00e10  0x40080400  0x00003bf4  IRAM
+
+ESP32 Image Footer
+==================
+Checksum: 0xc9 (valid)
+Validation hash: 1e336492b1e2c3b012dad8047f0342f724f7bd0cfc7cccfa551d3e6dc3514873 (valid)

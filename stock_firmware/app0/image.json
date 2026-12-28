@@ -1,0 +1,74 @@
+{
+  "segment_count": 5,
+  "spi_mode": 2,
+  "spi_speed_size": 32,
+  "entry_point": 1074281480,
+  "wp_pin": 238,
+  "spi_pin_drv": [
+    0,
+    0,
+    0
+  ],
+  "chip_id": 0,
+  "min_chip_rev": 0,
+  "min_chip_rev_full": 0,
+  "max_chip_rev_full": 65535,
+  "hash_appended": 1,
+  "checksum": 219,
+  "checksum_calc": 219,
+  "sha256": "8798dca8902a2684b164ce804bcab773d92f635e40668ec8f520cbc86350b3dc",
+  "checksum_padding": "000000",
+  "image_length": 1693968,
+  "segments": [
+    {
+      "index": 0,
+      "load_addr": "0x3f400020",
+      "length": 656408,
+      "file_offset": "0x000020",
+      "file": "seg0_3f400020.bin",
+      "sha256": "709a7e915089dcc6e3fce42df2e3628915f3a06893821762d77c43082a945781"
+    },
+    {
+      "index": 1,
+      "load_addr": "0x3ffbdb60",
+      "length": 25712,
+      "file_offset": "0x0a0440",
+      "file": "seg1_3ffbdb60.bin",
+      "sha256": "c43f1601dddb0e4727f044bb99a2f1d88c11648741707112aa3b584716314d98"
+    },
+    {
+      "index": 2,
+      "load_addr": "0x40080000",
+      "length": 38752,
+      "file_offset": "0x0a68b8",
+      "file": "seg2_40080000.bin",
+      "sha256": "d696a2339d29bf4551e2da2f697eec311750f20e66aa3b29bd4282aaf12c5917"
+    },
+    {
+      "index": 3,
+      "load_addr": "0x400d0020",
+      "length": 924500,
+      "file_offset": "0x0b0020",
+      "file": "seg3_400d0020.bin",
+      "sha256": "7b011d747469cefe3bd7b3436f0a3eff930bf242f259ee63fa028fc6495da04c"
+    },
+    {
+      "index": 4,
+      "load_addr": "0x40089760",
+      "length": 48496,
+      "file_offset": "0x191b7c",
+      "file": "seg4_40089760.bin",
+      "sha256": "4e7e3e2b577eb35f6f22ce2978a340b2343c579471fe6786508155be78b03189"
+    }
+  ],
+  "app_desc": {
+    "magic_word": "0xabcd5432",
+    "secure_version": 0,
+    "version": "esp-idf: v4.4.6 3572900934",
+    "project_name": "arduino-lib-builder",
+    "time": "16:50:20",
+    "date": "Oct  4 2023",
+    "idf_ver": "v4.4.6-dirty",
+    "app_elf_sha256": "a4c46e2c7c535151d507a33fad1c31fac71940df0094007b6ccc0bb9d234e32a"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "segment_count": 3,
+  "spi_mode": 2,
+  "spi_speed_size": 63,
+  "entry_point": 1074267632,
+  "wp_pin": 238,
+  "spi_pin_drv": [
+    0,
+    0,
+    0
+  ],
+  "chip_id": 0,
+  "min_chip_rev": 0,
+  "min_chip_rev_full": 0,
+  "max_chip_rev_full": 65535,
+  "hash_appended": 1,
+  "checksum": 201,
+  "checksum_calc": 201,
+  "sha256": "1e336492b1e2c3b012dad8047f0342f724f7bd0cfc7cccfa551d3e6dc3514873",
+  "checksum_padding": "000000",
+  "image_length": 18992,
+  "segments": [
+    {
+      "index": 0,
+      "load_addr": "0x3fff0030",
+      "length": 1344,
+      "file_offset": "0x000020",
+      "file": "seg0_3fff0030.bin",
+      "sha256": "fa4e113cd60353215c910d7a682ef4e3105aab9fb6a9f30832fbf1560f95629f"
+    },
+    {
+      "index": 1,
+      "load_addr": "0x40078000",
+      "length": 13964,
+      "file_offset": "0x000568",
+      "file": "seg1_40078000.bin",
+      "sha256": "3b4d536d81f7cf543b801dc7091675c02e96a0511c1e9b24a02116085804f67d"
+    },
+    {
+      "index": 2,
+      "load_addr": "0x40080400",
+      "length": 3600,
+      "file_offset": "0x003bfc",
+      "file": "seg2_40080400.bin",
+      "sha256": "c874e1828b2720e5f3d63d4b8d17bc8c818878baefb021796bf4b43d1d6963e0"
+    }
+  ],
+  "app_desc": null
+}

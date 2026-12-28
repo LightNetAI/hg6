@@ -1,0 +1,46 @@
+esptool v5.6.0
+Image size: 2031616 bytes
+Detected image type: ESP32
+
+ESP32 Image Header
+==================
+Image version: 1
+Entry point: 0x40083c08
+Segments: 5
+Flash size: 4MB
+Flash freq: 40m
+Flash mode: DIO
+
+ESP32 Extended Image Header
+===========================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 0 (ESP32)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0xa0418  0x3f400020  0x00000018  DROM
+      1  0x06470  0x3ffbdb60  0x000a0438  BYTE_ACCESSIBLE, DRAM
+      2  0x09760  0x40080000  0x000a68b0  IRAM
+      3  0xe1b54  0x400d0020  0x000b0018  IROM
+      4  0x0bd70  0x40089760  0x00191b74  IRAM
+
+ESP32 Image Footer
+==================
+Checksum: 0xdb (valid)
+Validation hash: 8798dca8902a2684b164ce804bcab773d92f635e40668ec8f520cbc86350b3dc (valid)
+
+Application Information
+=======================
+Project name: arduino-lib-builder
+App version: esp-idf: v4.4.6 3572900934
+Compile time: Oct  4 2023 16:50:20
+ELF file SHA256: a4c46e2c7c535151d507a33fad1c31fac71940df0094007b6ccc0bb9d234e32a
+ESP-IDF: v4.4.6-dirty
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 0.0
+Secure version: 0

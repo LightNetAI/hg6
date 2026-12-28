@@ -1,0 +1,13838 @@
+esp-idf: v4.4.6 3572900934
+arduino-lib-builder
+16:50:20
+Oct  4 2023
+v4.4.6-dirty
+n,|SQQ
+	@?T
+@?.$
+ !"#$
+%&'()*+,+-.
+P	@?
+UUUUV
+DDDDDDD
+DDDDDDD
+%UU0
+UUUUUUU 
+""""")
+2""""""""?
+UUUUUUUUUT
+"""""""""""
+B330
+""""""
+333333
+3333330
+""""""
+"""""""
+Wwwwwwwwwwt
+Wwwwwwwwwwt
+B""!
+UUUUUUUUUP
+""""",
+#333?
+"""""""
+""""""""""""!
+DDDDDDDDD@
+3333333333332
+""""""""""""!
+DDDDDDD 
+3333333333332
+""""""""""""!
+DDDDD
+3333333333332
+""""""""""""!
+3333333333332
+""""""""""""!
+3333333333332
+""""""!
+"""""
+""""""""
+pp@?
+p@?s|@?
+{@?<0
+ !"#
+%&'''
+'&()&&**'*'*+,-../.0
+%%&'()*+
+-./0123-4450--..67893::;:<)
+L}@?
+ 			
+`			
+`			
+0" +
+>0>"
+"" o
+UUU?
+DDD?
+DDD?
+&ffffP
+DDDDD
+5UUUU@
+333 
+3333 
+"""" ?
+@?<0
+ !"#
+%&'''
+'&()&&**'*'*+,-../.0
+%%&'()*+
+-./0123-4450--..67893::;:<)
+ 			
+p?@_ o
+_ ?@
+4Ot@
+EUUQ
+4DD@P
+?@j?
+_tDY
+wwt_@
+_tDD
+wwt_@
+UU@_@
+_R""_U
+_b#n
+?p/`
+_R#n
+o0oP
+?r"" 
+DDDDDA
+"""""!
+"""""!
+"""""!
+"""""!
+"""""!
+"""""!
+UUUU
+wwww
+@?<0
+ !"#
+%&'''
+'&()&&**'*'*+,-../.0
+%%&'()*+
+-./0123-4450--..67893::;:<)
+33333'p
+DDDA
+wwww
+wwww
+DDDDDDDDA
+wwwwwww0
+"""""""
+DDDDDDDDA
+wwwww`
+$DDD00
+33333_
+3333_
+ffffff@
+DA?h
+XjA?
+dmA?
+cx,c
+c9Mk
+c\,c
+cFMk
+c\,c
+Z-Sk
+ZWSk
+ZpSk
+ZI6c
+ZpSk
+Z{Sk
+Z2Zk
+_\A_\r_\
+_\r_\A
+_\ _\r_\
+_\r_\ 
+_dN_\
+_\P_\
+_\&_\
+_\i_\
+_\i_\
+_\&_\
+_\P_\
+_dN_\
+_\ _\
+_\r_\
+_\A_\
+_\A_\r_\
+_\r_\
+_\r_\
+_\r_\A_\
+_\r_\
+_\ _\
+_dN_\
+_\P_\
+_\&_\
+_\i_\
+_\i_\
+_\&_\
+_\P_\
+_dN_\
+_\ _\r_\
+_\r_\ 
+_\A_\r_\
+_\r_\A
+Sending notification to clients
+ Descriptor read
+Client ID: 
+ Address: 
+ Unsubscribed to 
+ Subscribed to notfications for 
+ Subscribed to indications for 
+ Subscribed to notifications and indications for 
+Notification/Indication status code: 
+, return code: 
+text/plain
+Upload successful!
+getstate
+Bad Request
+ledBrightness
+speed
+true
+false
+%02X:%02X:%02X:%02X:%02X:%02X
+Connection
+close
+Update Failed
+Update Start: %s
+Error: Filename must contain 'HG6'
+Update Success: %u bytes
+text/html
+Content-Encoding
+text/css
+application/javascript
+: onWrite(), value: 
+: onRead(), value: 
+theme1display
+fun_0
+%.0f
+%.1f
+Temperature in Celsius : 
+Temperature in Fahrenheit : 
+Relative Humidity : 
+Hello, ESP32!
+Invalid number
+GIF opened successfully
+Failed to open GIF
+theme0
+theme1
+theme2
+alarm clock
+%02X%02X%02X%02X%02X%02X
+licence
+Device Key: 
+active_hg6
+/style.css
+/home
+/submit
+basic_string::_M_construct null not valid
+Descriptor witten value:
+/start.jpg
+open image file: %s
+/jpg/mode10_
+/jpg/mode
+CRITICAL ERROR: Failed to allocate PSRAM for image %d
+enter func_index: 
+menu %d %d
+up func_index: 
+down func_index: 
+/jpg/mode9_
+/littlefs
+An error has occurred while mounting SPIFFS
+/jpg/
+/gif/
+/javascript.js
+/photo-setting
+/update_ota
+/upload
+/Uploadgif
+/display
+/themeselect
+/giflist
+/year
+/month
+/day
+/Hour
+/minute
+/second
+/switch12_24
+/timefromt
+/Celsius
+/Alarmopen
+/alarmhour
+/alarmminute
+/lightmode
+/Ws2812
+/Ws2812Speed
+/updateLEDBrightness
+/sendColor0
+/Nightmode
+/starttimeh
+/starttimem
+/stoptimeh
+/stoptimem
+/NightBrightness
+Deafult free size: %d
+PSRAM free size: %d
+V1.0.9
+Star Wars Yoda Jedi
+LVGL disp_draw_buf allocate failed!
+LED_Task
+Failed to create BMP file.
+BMP file saved.
+File already exists, deleting...
+Failed to open file for writing
+Starting upload: 
+Writing data to 
+Upload complete: 
+/gif/0.gif
+/gif/1.gif
+/gif/2.gif
+/gif/3.gif
+/gif/4.gif
+/gif/5.gif
+keepalive
+' ).;<
+SZ]pw~ylkbeHOFAT
+7FLUa
+pYN9
+,DLU_
+w[PF
+,ADJ
+"AJNYa
+t_UL
+9HNU_
+ULF.
+$FLYl
+aWH$
+AFJf
+(FLYr
+p[RH=
+?HRf
+"HRc
+R&HUh
+]RH?
+AJU_
+aYRJA
+ALWn
+.FN[
+;HR[
+_WNJA
+[RLF3
+;HNYl
+l[PF
+=DJNU?
+"AJR]
+DLW}
+n[RJ
+]PH&
+"AHNU_
+nYND
+9HUc
+_UH,j
+&FLUa
+;FLU[t
+l_U3
+?HWr
+&?DJJPW[_
+?HR[
+JPW]c
+?FLUa
+aUL*
+}NYf
+]RHp
+?JU_
+*FNYr
+f]Y=
+(?DJLRYa]
+catJ
+AHLU]y
+	ZdyLwFont
+	ZdyLwFont
+style.css
+/1t]
+/ }s`
+CIWa
+*d6a
+J<Z1
+%#6E
+$qQb&
+1zkU
+jYjU
+**(w
+)xt8v
+Z)Ajs
+lmJFm^
+6c][
+u/CI
+d@	?M
+47/7
+#NJg
+=yprp4
+1'S7<
+{!$3
+c_)y
+photo-setting.html
+"Ury
+Busc
+K?Z#
+q<&g
+]#+}zoQ
+2(H"F
+GAxiUdl
+aubD:u
+s3EA
+8i!X
+Z:-Dk
+1WFb
+	zaL
+	zqL
+	zyL
+	zuL
+^UAG
+ryeni	*VS
+Z-%m
+O'M9=	[
+7W\#
+)Zhp_wIG
+Hs)Vs
+Vc^'
+&	4e
+LT6cl
+Xyc<
+]eI!
+;0&/
+G	aaHzt7p	
+\01f
+0/NT aN
+.$C{
+iQ`F
+iYL7
+"b$~:
+"NC<
+n!7s
+512|Z
++bP^
+^By#
+hF_:
+Y[ FD
+<I5`
+]X[M
+javascript.js
+}ofH
+Q'_,
+zI>9:
+iMm5
+fz.Y
+&Z[#
+w""a
+P=}p}
+B5 /
+QGKe
+G:sPp
+V+{]
+2KRGBF
+%v<h
+b1E-'
+:tSC*
+*`L:
+}3<p
+!NFJ
+5_C:
+ijD[
+(taN
+6ar+Blb
+<;9>
+><Wd
+h0N]
+Hnap
+3/;.
+nPIq
+z}j&K
+indexkey.html
+}T[O
+	:m{t
+?%q-
+$%XFx
+JiK	W
+pV@z
+w;I&f(`
+{$'WYJ
+I\k{
+=?~F
+Ygz!
+>r<*
+k4,aN~__
+q sas
+ooFo
+vm*$
+%(g#
+index.html
+Q@$F
+ rl}
+rX(I
+PD>F
+ >q$e
+^cdz(
+gdd"=<
+6Gv;
+(	UI
+%7Mj
+dtIl
+0w<x
+sp\h
+M^A%eS
+l46'
+$KOI
+E1{l
+HD8L+%
+qS-k
+ceD8
+D9v1!>m
+N;O	
+r*q.
+J6,%
+'Xz[
+>mlu
+4h7}
+@7'#
+bI~z7
+r/A*
+4aI:
+-+a]
+na/W*
+F>&Z@M`$
+j0z8K
+JpzA
+hF? 
+GIF6
+GIF5
+GIF4
+GIF3
+GIF2
+GIF1
+%02d:%02d
+MMDD
+DDMM
+%04d
+  :      :  
+EXIT
+MDFormat
+MONTH
+YEAR
+Start
+Stop
+12-Hour Time
+Brightness
+Screen
+ Brightness
+11:25
+Static
+Breath
+Rainbow
+EXIT
+DARKGREEN
+DARKCYAN
+MAROON
+PURPLE
+OLIVE
+LIGHTGREY
+DARKGREY
+BLUE
+GREEN
+CYAN
+MAGENTA
+YELLOW
+WHITE
+ORANGE
+GREENYELLOW
+PINK
+BROWN
+GOLD
+SILVER
+SKYBLUE
+VIOLET
+LED Color
+LED Mode
+Celsius
+Minute
+ON/OFF
+theme
+Animation
+Time
+Light
+AlarmClock
+%.f%%
+%02d-%02d
+Label
+@C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src/LittleFS.cpp
+[%6u][E][%s:%u] %s(): Unmounting LittleFS failed! Error: %d
+[%6u][E][%s:%u] %s(): Formatting LittleFS failed! Error: %d
+[%6u][E][%s:%u] %s(): Mounting LittleFS failed! Error: %d
+format
+begin
+`#1[v
+v[1.QeeQ.*EOE*#66#
+!(0)"
+#*1892+$
+%,3:;4-&
+'.5<=6/7>?C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src/Wire.cpp
+[%6u][E][%s:%u] %s(): NULL TX buffer pointer
+[%6u][E][%s:%u] %s(): NULL RX buffer pointer
+[%6u][E][%s:%u] %s(): no Default SDA Pin for Second Peripheral
+[%6u][E][%s:%u] %s(): no Default SCL Pin for Second Peripheral
+[%6u][E][%s:%u] %s(): xSemaphoreCreateMutex failed
+[%6u][E][%s:%u] %s(): could not acquire lock
+[%6u][E][%s:%u] %s(): bus already initialized. change pins only when not.
+[%6u][E][%s:%u] %s(): Can't allocate memory for I2C_%d rxBuffer
+[%6u][E][%s:%u] %s(): Can't allocate memory for I2C_%d txBuffer
+[%6u][E][%s:%u] %s(): Bus already started in Slave Mode.
+[%6u][E][%s:%u] %s(): Bus is in Slave Mode
+[%6u][E][%s:%u] %s(): Unfinished Repeated Start transaction! Expected requestFrom, not beginTransmission! Clearing...
+[%6u][E][%s:%u] %s(): NULL buffer pointer
+[%6u][E][%s:%u] %s(): Unfinished Repeated Start transaction! Expected address do not match! %u != %u
+[%6u][E][%s:%u] %s(): i2cWriteReadNonStop returned Error %d
+[%6u][E][%s:%u] %s(): i2cRead returned Error %d
+peek
+read
+write
+requestFrom
+endTransmission
+beginTransmission
+begin
+allocateWireBuffer
+initPins
+@%02x:%02x:%02x:%02x:%02x:%02x
+m_attr_value && "No Mem"
+/.pio/libdeps/esp32dev/NimBLE-Arduino/src/NimBLEAttValue.h
+res && "deepCopy: realloc failed"
+void NimBLEAttValue::deepCopy(const NimBLEAttValue&)
+void NimBLEAttValue::deepCopy(const NimBLEAttValue&)
+0x%04hx
+0x%08x
+%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x
+GIF89
+GIF87
+NETSCAPE2.0
+Custom 7
+Custom 6
+Custom 5
+Custom 4
+Custom 3
+Custom 2
+Custom 1
+Custom 0
+Oscillator
+Popcorn
+Flipbook
+Multi Comet
+Bits
+Heartbeat
+VU Meter
+Trifade
+Rainbow Fireworks
+Rainbow Larson
+Filler Up
+Running Random2
+Dual Larson
+Block Dissolve
+Rain
+TwinkleFOX
+Tricolor Chase
+Bicolor Chase
+Halloween
+Circus Combustus
+Fire Flicker (intense)
+Fire Flicker (soft)
+Fire Flicker
+Merry Christmas
+Fireworks Random
+Fireworks
+Comet
+Larson Scanner
+Running Random
+Running Red Blue
+Running Color
+Color Sweep Random
+Chase Blackout Rainbow
+Chase Blackout
+Chase Rainbow White
+Chase Flash Random
+Chase Flash
+Chase Rainbow
+Chase Random
+Chase Color
+Chase White
+Blink Rainbow
+Multi Strobe
+Strobe Rainbow
+Strobe
+Hyper Sparkle
+Flash Sparkle
+Sparkle
+Twinkle Fade Random
+Twinkle Fade
+Twinkle Random
+Twinkle
+Running Lights
+Theater Chase Rainbow
+Theater Chase
+Fade
+Dual Scan
+Scan
+Rainbow Cycle
+Rainbow
+Multi Dynamic
+Single Dynamic
+Random Color
+Color Wipe Random
+Color Wipe Reverse Inverse
+Color Wipe Reverse
+Color Wipe Inverse
+Color Wipe
+Breath
+Blink
+Static
+Custom
+Special
+Sweep
+Wipe
+Simple
+ !""#$%&&'()**+,-./0123456789:;<=>?@ABDEFGHIKLMNPQRTUVXYZ\]^`acdfgijlmoprsuwxz|}
+|yvspmjgda]ZXUROLIFCA>;9641/,*(%#!
+!#%(*,/1469;>ACFILORUXZ]adgjmpsvy|
+Bad Argument
+No Error
+Flash Write Failed
+Flash Erase Failed
+Flash Read Failed
+Not Enough Space
+Bad Size Given
+Stream Read Timeout
+MD5 Check Failed
+Wrong Magic Byte
+Partition Could Not be Found
+Could Not Activate The Firmware
+Aborted
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/Update/src/Updater.cpp
+[%6u][E][%s:%u] %s(): bad command %u
+[%6u][E][%s:%u] %s(): too large %u > %u
+[%6u][E][%s:%u] %s(): malloc failed
+[%6u][E][%s:%u] %s(): premature end: res:%u, pos:%u/%u
+_writeBuffer
+begin
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiAP.cpp
+[%6u][E][%s:%u] %s(): SSID missing!
+[%6u][E][%s:%u] %s(): passphrase too short!
+[%6u][E][%s:%u] %s(): enable AP first!
+[%6u][E][%s:%u] %s(): get AP config failed
+[%6u][E][%s:%u] %s(): set AP config failed
+[%6u][E][%s:%u] %s(): Netif Get IP Failed!
+softAPIP
+softAP
+esp32-
+%s%02X%02X%02X
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiGeneric.cpp
+[%6u][E][%s:%u] %s(): Set Main DNS Failed!
+[%6u][E][%s:%u] %s(): Set Backup DNS Failed!
+[%6u][E][%s:%u] %s(): Set Fallback DNS Failed!
+[%6u][E][%s:%u] %s(): Arduino Event Malloc Failed!
+[%6u][E][%s:%u] %s(): Arduino Event Send Failed!
+Authentication Failed
+AP Not Found
+[%6u][E][%s:%u] %s(): Provisioning Failed: Reason : %s
+[%6u][E][%s:%u] %s(): Network Event Group Create Failed!
+[%6u][E][%s:%u] %s(): Network Event Queue Create Failed!
+[%6u][E][%s:%u] %s(): esp_event_loop_create_default failed!
+arduino_events
+[%6u][E][%s:%u] %s(): Network Event Task Start Failed!
+[%6u][E][%s:%u] %s(): event_handler_instance_register for WIFI_EVENT Failed!
+[%6u][E][%s:%u] %s(): event_handler_instance_register for IP_EVENT Failed!
+[%6u][E][%s:%u] %s(): event_handler_instance_register for SC_EVENT Failed!
+[%6u][E][%s:%u] %s(): event_handler_instance_register for ETH_EVENT Failed!
+[%6u][E][%s:%u] %s(): event_handler_instance_register for WIFI_PROV_EVENT Failed!
+[%6u][E][%s:%u] %s(): esp_netif_init failed!
+[%6u][E][%s:%u] %s(): esp_wifi_init %d
+[%6u][E][%s:%u] %s(): Could not stop WiFi! %d
+[%6u][E][%s:%u] %s(): Could not set hostname! %d
+[%6u][E][%s:%u] %s(): Could not set mode! %d
+[%6u][E][%s:%u] %s(): Could not enable long range on STA! %d
+[%6u][E][%s:%u] %s(): Could not enable long range on AP! %d
+[%6u][E][%s:%u] %s(): esp_wifi_start %d
+[%6u][E][%s:%u] %s(): DHCPC Get Status Failed! 0x%04x
+[%6u][E][%s:%u] %s(): DHCPC Stop Failed! 0x%04x
+[%6u][E][%s:%u] %s(): Netif Set IP Failed! 0x%04x
+[%6u][E][%s:%u] %s(): DHCPC Start Failed! 0x%04x
+[%6u][E][%s:%u] %s(): DHCPS Get Status Failed! 0x%04x
+[%6u][E][%s:%u] %s(): DHCPS Stop Failed! 0x%04x
+[%6u][E][%s:%u] %s(): Bad netmask. It must be from /24 to /28 (255.255.255. 0<->240)
+[%6u][E][%s:%u] %s(): The AP IP address (%s) and the DHCP start address (%s) must be in the same subnet
+[%6u][E][%s:%u] %s(): The AP IP address (%s) can't be within the DHCP range (%s -- %s)
+[%6u][E][%s:%u] %s(): The GatewayP address (%s) can't be within the DHCP range (%s -- %s)
+[%6u][E][%s:%u] %s(): DHCPS Set Netmask Failed! 0x%04x
+[%6u][E][%s:%u] %s(): DHCPS Set Lease Failed! 0x%04x
+[%6u][E][%s:%u] %s(): DHCPS Start Failed! 0x%04x
+[%6u][E][%s:%u] %s(): esp_wifi_set_ps failed
+espWiFiStart
+espWiFiStop
+mode
+_eventCallback
+wifiLowLevelInit
+_arduino_event_cb
+_start_network_event_task
+tcpipInit
+postArduinoEvent
+set_esp_interface_ip
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiSTA.cpp
+[%6u][E][%s:%u] %s(): STA Status Group Create Failed!
+[%6u][E][%s:%u] %s(): STA enable failed!
+[%6u][E][%s:%u] %s(): SSID too long or missing!
+[%6u][E][%s:%u] %s(): passphrase too long!
+[%6u][E][%s:%u] %s(): get current config failed!
+[%6u][E][%s:%u] %s(): disconnect failed!
+[%6u][E][%s:%u] %s(): set config failed!
+[%6u][E][%s:%u] %s(): connect failed!
+[%6u][E][%s:%u] %s(): config failed
+[%6u][E][%s:%u] %s(): set ip failed!
+[%6u][E][%s:%u] %s(): connect failed! 0x%x
+[%6u][E][%s:%u] %s(): clear config failed!
+disconnect
+begin
+begin
+_setStatus
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiUdp.cpp
+[%6u][E][%s:%u] %s(): could not receive data: %d
+[%6u][E][%s:%u] %s(): could not get host from dns: %d
+[%6u][E][%s:%u] %s(): could not send data: %d
+[%6u][E][%s:%u] %s(): could not create tx buffer: %d
+[%6u][E][%s:%u] %s(): could not create socket: %d
+[%6u][E][%s:%u] %s(): could not set socket option: %d
+[%6u][E][%s:%u] %s(): could not bind socket: %d
+[%6u][E][%s:%u] %s(): could not join igmp: %d
+parsePacket
+endPacket
+beginPacket
+beginPacket
+beginMulticast
+begin
+@Host
+Content-Type
+multipart/
+Content-Length
+Expect
+100-continue
+Authorization
+Basic
+Digest
+Upgrade
+websocket
+Accept
+text/event-stream
+Content-Disposition
+filename
+WWW-Authenticate
+Basic realm="Login Required"
+Basic realm="
+Digest 
+0x00
+PATCH
+HEAD
+OPTIONS
+HTTP/1.0
+body
+HTTP/1.1 100 Continue
+application/x-www-form-urlencoded
+Continue
+Created
+Accepted
+Non-Authoritative Information
+No Content
+Reset Content
+Partial Content
+Multiple Choices
+Moved Permanently
+See Other
+Not Modified
+Use Proxy
+Temporary Redirect
+Unauthorized
+Payment Required
+Forbidden
+Method Not Allowed
+Not Acceptable
+Proxy Authentication Required
+Request Time-out
+Conflict
+Gone
+Length Required
+Precondition Failed
+Request Entity Too Large
+Request-URI Too Large
+Unsupported Media Type
+Requested range not satisfiable
+Expectation Failed
+Internal Server Error
+Not Implemented
+Bad Gateway
+Service Unavailable
+Gateway Time-out
+HTTP Version not supported
+Switching Protocols
+.html
+.json
+application/json
+.png
+image/png
+image/gif
+image/jpeg
+.ico
+image/x-icon
+.svg
+image/svg+xml
+.eot
+font/eot
+.woff
+font/woff
+.woff2
+font/woff2
+.ttf
+font/ttf
+.xml
+text/xml
+.pdf
+application/pdf
+.zip
+application/zip
+application/x-gzip
+Accept-Ranges
+none
+Transfer-Encoding
+chunked
+HTTP/1.%d %d %s
+Content-Length: %d
+Content-Type: %s
+%s: %s
+attachment; filename="%s"
+inline; filename="%s"
+vector::_M_range_insert
+@/*.
+@%s:%s
+asyncesp
+", qop="auth", nonce="
+", opaque="
+username
+realm
+opaque
+cnonce
+index.htm
+If-Modified-Since
+If-None-Match
+Cache-Control
+ETag
+Last-Modified
+data
+"3DUfw
+Enter
+rH?CiH?
+`H?Y
+H?=bH?
+H?|5G?
+B?G_H?
+H?KBH?Z
+H?h=G?x
+=G?f
+B?\=G?
+=G?&
+H?|5G?
+F?Q	H?R
+d 2 
+	G?=1
+ !"#
+%&'''
+'&()&&**'*'*+,-../.0
+#	1	
+%%&'()*+
+-./0123-4450--..67893::;:<)
+	0		
+33O 
+dkp/@
+ldob
+wwwu
+DDDDB
+"""O
+"""""
+""""!
+"""""
+&fffff
+"""!
+&fffc
+&ffP
+5fffffP
+YuQ4A
+lETC3F
+I$9oS
+X[9|[
+!!H#l%
+GjI<K
+ ,.;:-_
+Btn1
+Btn2
+Btn3
+Btn4
+Btn5
+Option 1
+Option 2
+Option 3
+Text
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+"3DUfw
+JFIF_SJPG__
+sjpg
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+914b,
+%14)1>,
+!(0)"
+#*1892+$
+%,3:;4-&
+'.5<=6/7>?!
+X=G?[=G?^=G?a=G?d=G?g=G?j=G?x
+%d %s
+January
+February
+March
+April
+June
+July
+August
+September
+October
+November
+December
+=G?x
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+2012
+2011
+2010
+2009
+2008
+2007
+2006
+2005
+2004
+2003
+2002
+2001
+2000
+1999
+1998
+1997
+1996
+1995
+1994
+1993
+1992
+1991
+1990
+1989
+1988
+1987
+1986
+1985
+1984
+1983
+1982
+1981
+1980
+1979
+1978
+1977
+1976
+1975
+1974
+1973
+1972
+1971
+1970
+1969
+1968
+1967
+1966
+1965
+1964
+1963
+1962
+1961
+1960
+1959
+1958
+1957
+1956
+1955
+1954
+1953
+1952
+1951
+1950
+1949
+1948
+1947
+1946
+1945
+1944
+1943
+1942
+1941
+1940
+1939
+1938
+1937
+1936
+1935
+1934
+1933
+1932
+1931
+1930
+1929
+1928
+1927
+1926
+1925
+1924
+1923
+1922
+1921
+1920
+1919
+1918
+1917
+1916
+1915
+1914
+1913
+1912
+1911
+1910
+1909
+1908
+1907
+1906
+1905
+1904
+1903
+1902
+1901
+F?4&
+F?T&
+d d @
+6G?44
+@d d 
+F?$<
+F?,;
+d d @
+Check box
+Option 1
+Option 2
+Option 3
+Option 4
+Option 5
+F?xC
+>[O[>>kOk>
+&)y)&@
+%?Z<
+j`````
+08>80
+db6IV P
+>QIE>
+rIIIF!AIM3
+'EEE9<JII1A!
+6III6FII)
+>A]YN|
+III6>AAA"
+AAA>
+IIIA
+>AAQs
+ @A?
+@@@@
+>AAA>
+>AQ!^
+)F&III2
+?@@@?
+?@8@?c
+aYIMC
+@@@@@
+ TTx@
+(DD88DDD(8DD(
+8TTT
+ @@=
+x8DDD8
+HTTT$
+?D$<@@ |
+<@0@<D(
+|DdTLD
+<&#&<
+:@@ z8TTUY!UUyA"TTxB!UTx@ TUy@
+9UUUY9TTTY9UTTX
+E|@}
+|TUE
+ TT|T|
+I2III2:DDD:2JHH0:AA!z:B@ x
+}=BBB==@@@=<$
+$$H~ICf+/
+ TTyA
+D}A0HHJ28@@"z
+1}&))/(&)))&0HM@ 8
+8DD8D
+JJJ4~
+cUIAc8DD<
+rL0JMM00HxH0
+bZF=>III
+~*****DD_DD@QJD@@DJQ@
+<<<<
+/lib/TFT_eSPI/Processors/TFT_eSPI_ESP32.c
+.vlw
+Font file 
+ not found!
+void TFT_eSPI::dmaWait()
+G?=LG?
+8LG?=LG?
+8LG?=LG?
+8LG?=LG?
+X]G?
+dG?0$
+hVG?
+\G?0/
+@LG?
+VG?KI
+<LG?
+TG?{SG?
+RG?GQG?WPG?
+7777777777
+\G?&\G?
+[G?n[G?
+ZG?#ZG?
+YG?@YG?
+          
+cG?_cG?
+bG?4bG?
+aG?raG?
+`G?|`G?d`G?
+dG?]_G?
+xG?fxG?$xG?
+wG?@wG?3wG?
+vG?\vG?
+uG?ouG?@uG?
+tG?rtG?etG?PtG?<tG?3tG?
+sG?@sG?
+rG?drG??rG?
+qG?hqG?!qG?
+pG?#pG?
+oG?goG?&oG?
+nG?EnG?
+mG?MmG?(mG?
+lG?~lG?dlG?9lG?
+kG?qkG?LkG?
+jG?xjG??jG?
+iG?giG?(iG?
+hG?QhG?"hG?
+gG?ZgG??gG?
+~G?x~G?h~G?X~G?H~G?8~G?(~G?
+}G?x}G?h}G?X}G?H}G?(}G?
+|G?x|G?h|G?X|G?H|G?8|G?(|G?
+{G?x{G?h{G?X{G?H{G?8{G?({G?
+0HH0
+@      
+      @
+@@@@@@@@@@@@@
+      @      
+@@@@@0
+@@@@@@@@@
+@@@@@@@
+0H@@@
+@@@@
+          
+@@  
+DD((
+@@@@@@@@
+((DD|
+  @@
+@@@@@@@@
+>[O[>>kOk>
+&)y)&@
+%?Z<
+j`````
+08>80
+db6IV P
+>QIE>
+rIIIF!AIM3
+'EEE9<JII1A!
+6III6FII)
+>A]YN|
+III6>AAA"
+AAA>
+IIIA
+>AAQs
+ @A?
+@@@@
+>AAA>
+>AQ!^
+)F&III2
+?@@@?
+?@8@?c
+aYIMC
+@@@@@
+ TTx@
+(DD88DDD(8DD(
+8TTT
+ @@=
+x8DDD8
+HTTT$
+?D$<@@ |
+<@0@<D(
+|DdTLD
+<&#&<
+:@@ z8TTUY!UUyA!TTxA!UTx@ TUy@
+9UUUY9TTTY9UTTX
+|TUE
+ TT|T|
+I2III22HHH22JHH0:AA!z:B@ x
+}9DDD9=@@@=<$
+$$H~ICf+/
+ TTyA
+D}A0HHJ28@@"z
+1}&))/(&)))&0HM@ 8
+8DD8D|**>
+cUIAc8DD<
+rL0JMM00HxH0
+bZF=>III
+~*****DD_DD@QJD@@DJQ@
+<<<<
+www.
+eeprom
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/EEPROM/src/EEPROM.cpp
+[%6u][E][%s:%u] %s(): Unable to open NVS namespace: %d
+[%6u][E][%s:%u] %s(): Unable to read NVS key: %d
+[%6u][E][%s:%u] %s(): Not enough memory to truncate EEPROM!
+[%6u][E][%s:%u] %s(): Not enough memory to expand EEPROM!
+expand
+[%6u][E][%s:%u] %s(): Not enough space to expand EEPROM from %d to %d
+[%6u][E][%s:%u] %s(): Not enough memory for %d bytes in EEPROM
+[%6u][E][%s:%u] %s(): error in write: %s
+commit
+begin
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp
+uart_event_task
+[%6u][E][%s:%u] %s():  -- UART%d Event Task not Created!
+[%6u][E][%s:%u] %s(): Serial number is invalid, please use numers from 0 to %u
+[%6u][E][%s:%u] %s(): MUTEX Lock failed. Can't begin.
+[%6u][E][%s:%u] %s(): Could not detect baudrate. Serial data at the port must be present within the timeout for detection to be possible
+begin
+_createEventTask
+HardwareSerial
+@%u.%u.%u.%u
+@nan
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/Tone.cpp
+[%6u][E][%s:%u] %s(): Could not create tone queue
+toneTask
+[%6u][E][%s:%u] %s(): Could not create tone task
+tone_init
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.c
+[%6u][E][%s:%u] %s(): Callback Object Malloc Failed
+[%6u][E][%s:%u] %s(): duplicate func=%8p arg=%8p
+[%6u][E][%s:%u] %s(): not found func=%8p arg=%8p
+[%6u][E][%s:%u] %s(): Bad frequency: %u MHz! Options are: 240, 160, 80, %u and %u MHz
+[%6u][E][%s:%u] %s(): Bad frequency: %u MHz! Options are: 240, 160, 80, %u, %u and %u MHz
+[%6u][E][%s:%u] %s(): Can not switch to 240 MHz! Chip CPU frequency rated for 160MHz.
+[%6u][E][%s:%u] %s(): CPU clock could not be set to %u MHz
+setCpuFrequencyMhz
+removeApbChangeCallback
+addApbChangeCallback
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.c
+[%6u][E][%s:%u] %s(): Invalid pin selected
+[%6u][E][%s:%u] %s(): GPIO config failed
+__pinMode
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c
+[%6u][E][%s:%u] %s(): rx_ring_buf_full
+[%6u][E][%s:%u] %s(): Invalid port num: %u
+[%6u][E][%s:%u] %s(): Lock is not initialized! Did you call i2c_slave_init()?
+i2cSlaveDeinit
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.c
+[%6u][E][%s:%u] %s(): bus is already initialized
+[%6u][E][%s:%u] %s(): i2c_param_config failed
+[%6u][E][%s:%u] %s(): i2c_driver_install failed
+[%6u][E][%s:%u] %s(): bus is not initialized
+i2cWriteReadNonStop
+i2cRead
+i2cWrite
+i2cDeinit
+i2cInit
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.c
+[%6u][E][%s:%u] %s(): No more LEDC channels available! (maximum %u) or bit width too big (maximum %u)
+[%6u][E][%s:%u] %s(): ledc setup failed!
+[%6u][E][%s:%u] %s(): ledcSetup failed!
+ledcWriteTone
+ledcSetup
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c
+[%6u][E][%s:%u] %s(): Failed to add loop task to WDT
+[%6u][E][%s:%u] %s(): Failed to add Core 0 IDLE task to WDT
+[%6u][E][%s:%u] %s(): Failed to remove Core 0 IDLE task from WDT
+[%6u][E][%s:%u] %s(): OTA verification failed! Start rollback to the previous version ...
+[%6u][E][%s:%u] %s(): Failed to format the broken NVS partition!
+[%6u][E][%s:%u] %s(): Could not find NVS partition
+[%6u][E][%s:%u] %s(): Failed to initialize NVS! Error: %u
+initArduino
+disableCore0WDT
+enableCore0WDT
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-psram.c
+[%6u][E][%s:%u] %s(): PSRAM test failed!
+[%6u][E][%s:%u] %s(): PSRAM could not be added to the heap!
+psramInit
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-timer.c
+[%6u][E][%s:%u] %s(): Timer divider must be set in range of 2 to 65535
+[%6u][E][%s:%u] %s(): Timer number %u exceeds available number of Timers.
+timerBegin
+timerSetDivider
+uart_intr_config(uart->num, &uart_intr)
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.c
+uart_flush_input(uart->num)
+uart_driver_install(uart_nr, rx_buffer_size, tx_buffer_size, 20, &(uart->uart_event_queue), 0)
+uart_param_config(uart_nr, &uart_config)
+uart_set_pin(uart_nr, txPin, rxPin, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE)
+uart_set_line_inverse(uart_nr, UART_SIGNAL_TXD_INV | UART_SIGNAL_RXD_INV)
+"(Cannot use REG_SET_FIELD for DPORT registers use DPORT_REG_SET_FIELD)" && (!((((pin_name)) >= 0x3ff00000) && ((pin_name)) <= 0x3ff13FFC))
+/C:/Users/41288/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/gpio_ll.h
+uartFlushTxOnly
+uartBegin
+gpio_ll_iomux_func_sel
+uartDetachPins
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+loopTask
+(pxRingbuffer->xItemsWaiting > 0) && ((pxRingbuffer->pucRead != pxRingbuffer->pucWrite) || (pxRingbuffer->uxRingbufferFlags & ( ( UBaseType_t ) 4 )))
+/IDF/components/esp_ringbuf/ringbuf.c
+pxRingbuffer->pucRead >= pxRingbuffer->pucHead && pxRingbuffer->pucRead < pxRingbuffer->pucTail
+pxRingbuffer->pucRead == pxRingbuffer->pucFree
+( ( ( UBaseType_t ) ( pucItem ) & (0x03) ) == 0 )
+pucItem <= pxRingbuffer->pucTail
+pxCurHeader->xItemLen <= pxRingbuffer->xMaxItemSize
+(pxCurHeader->uxItemFlags & ( ( UBaseType_t ) 2 )) == 0
+(pxCurHeader->uxItemFlags & ( ( UBaseType_t ) 1 )) == 0
+pxRingbuffer->pucFree <= pxRingbuffer->pucHead + pxRingbuffer->xSize
+pxIsSplit != ((void *)0)
+( ( ( UBaseType_t ) ( pxRingbuffer->pucRead ) & (0x03) ) == 0 )
+(pxHeader->xItemLen <= pxRingbuffer->xMaxItemSize) || (pxHeader->uxItemFlags & ( ( UBaseType_t ) 2 ))
+pxHeader->xItemLen <= pxRingbuffer->xMaxItemSize
+pcReturn >= pxRingbuffer->pucHead && pcReturn <= pxRingbuffer->pucTail
+pcReturn >= pxRingbuffer->pucHead && pcReturn < pxRingbuffer->pucTail
+( ( ( UBaseType_t ) ( pxRingbuffer->pucAcquire ) & (0x03) ) == 0 )
+pxRingbuffer->pucAcquire >= pxRingbuffer->pucHead && pxRingbuffer->pucAcquire < pxRingbuffer->pucTail
+xRemLen >= sizeof(ItemHeader_t)
+(pxCurHeader->uxItemFlags & ( ( UBaseType_t ) 8 )) == 0
+pxRingbuffer->pucWrite <= pxRingbuffer->pucHead + pxRingbuffer->xSize
+*pvItem2 < *pvItem1
+xIsSplit == ( ( BaseType_t ) 0 )
+(uint8_t *)pucItem >= pxRingbuffer->pucHead
+(uint8_t *)pucItem < pxRingbuffer->pucTail
+xReturn <= pxRingbuffer->xSize
+xBufferSize > 0
+xBufferType < RINGBUF_TYPE_MAX
+pxRingbuffer
+ppvItem != ((void *)0) || xItemSize == 0
+(pxRingbuffer->uxRingbufferFlags & (( ( UBaseType_t ) 2 ) | ( ( UBaseType_t ) 1 ))) == 0
+pvItem != ((void *)0)
+pxRingbuffer->uxRingbufferFlags & ( ( UBaseType_t ) 2 )
+xRingbufferGetMaxItemSize
+vRingbufferDelete
+vRingbufferReturnItemFromISR
+vRingbufferReturnItem
+xRingbufferReceiveUpToFromISR
+prvReceiveGenericFromISR
+xRingbufferReceiveFromISR
+prvReceiveGeneric
+xRingbufferReceive
+xRingbufferSendFromISR
+xRingbufferSend
+prvGetFreeSize
+prvCheckItemFitsDefault
+prvSendItemDoneNoSplit
+prvAcquireItemNoSplit
+prvGetItemDefault
+prvReturnItemDefault
+prvCopyItemAllowSplit
+prvCheckItemFitsByteBuffer
+prvCopyItemByteBuf
+prvGetItemByteBuf
+prvReturnItemByteBuf
+xRingbufferCreate
+cpuid == xPortGetCoreID()
+/IDF/components/esp_ipc/src/esp_ipc.c
+ipc%d
+res == pdTRUE
+ipc_task
+esp_ipc_init
+/IDF/components/esp_ipc/src/esp_ipc_isr/esp_ipc_isr.c
+esp_ipc_isr_release_other_cpu
+gpio
+E (%u) %s: %s(%d): %s
+GPIO number error
+"(Cannot use REG_WRITE for DPORT registers use DPORT_REG_WRITE)" && (!(((((0x3ff44000 + 0x0530) + (gpio_num * 4))) >= 0x3ff00000) && (((0x3ff44000 + 0x0530) + (gpio_num * 4))) <= 0x3ff13FFC))
+/IDF/components/hal/esp32/include/hal/gpio_ll.h
+"(Cannot use SET_PERI_REG_MASK for DPORT registers use DPORT_SET_PERI_REG_MASK)" && (!((((GPIO_PIN_MUX_REG[gpio_num])) >= 0x3ff00000) && ((GPIO_PIN_MUX_REG[gpio_num])) <= 0x3ff13FFC))
+GPIO output gpio_num error
+"(Cannot use REG_SET_BIT for DPORT registers use DPORT_REG_SET_BIT)" && (!((((GPIO_PIN_MUX_REG[gpio_num])) >= 0x3ff00000) && ((GPIO_PIN_MUX_REG[gpio_num])) <= 0x3ff13FFC))
+GPIO interrupt type error
+GPIO pull mode error
+E (%u) %s: io_num=%d can only be input
+E (%u) %s: GPIO_PIN mask error 
+E (%u) %s: GPIO can only be used as input mode
+io_reg != (intptr_t)NULL
+/IDF/components/driver/gpio.c
+"(Cannot use SET_PERI_REG_MASK for DPORT registers use DPORT_SET_PERI_REG_MASK)" && (!((((GPIO_PIN_MUX_REG[gpio])) >= 0x3ff00000) && ((GPIO_PIN_MUX_REG[gpio])) <= 0x3ff13FFC))
+gpio_ll_iomux_in
+gpio_ll_iomux_func_sel
+gpio_config
+gpio_od_disable
+gpio_od_enable
+gpio_ll_output_disable
+gpio_output_disable
+gpio_output_enable
+gpio_input_disable
+gpio_ll_input_enable
+gpio_input_enable
+gpio_set_direction
+gpio_set_pull_mode
+gpio_set_level
+gpio_intr_disable
+gpio_intr_enable_on_core
+gpio_intr_enable
+gpio_set_intr_type
+gpio_pulldown_dis
+gpio_ll_pulldown_en
+gpio_pulldown_en
+gpio_pullup_dis
+gpio_ll_pullup_en
+gpio_pullup_en
+HPTaskAwoken != NULL
+/IDF/components/driver/i2c.c
+E (%u) %s: i2c command link allocation error: the buffer provided is too small.
+E (%u) %s: i2c command link malloc error
+cmd_desc != NULL
+cmd_desc->cur != NULL
+E (%u) %s: %s(%d): i2c number error
+E (%u) %s: %s(%d): i2c driver install error
+E (%u) %s: %s(%d): i2c timing value error
+E (%u) %s: %s(%d): i2c null address error
+E (%u) %s: %s(%d): i2c buffer size too small for slave mode
+E (%u) %s: i2c driver malloc error
+E (%u) %s: i2c ringbuffer error
+E (%u) %s: i2c semaphore error
+E (%u) %s: i2c driver install error
+E (%u) %s: %s(%d): sda gpio number error
+E (%u) %s: %s(%d): scl gpio number error
+E (%u) %s: %s(%d): this i2c pin does not support internal pull-up
+E (%u) %s: %s(%d): scl and sda gpio numbers are the same
+E (%u) %s: %s(%d): i2c mode error
+E (%u) %s: %s(%d): i2c clock choice is invalid, please check flag and frequency
+E (%u) %s: %s(%d): i2c command link error
+E (%u) %s: %s(%d): i2c ack type error
+E (%u) %s: %s(%d): i2c data read length error
+E (%u) %s: %s(%d): i2c driver not installed
+E (%u) %s: %s(%d): Only allowed in master mode
+E (%u) %s: Using buffer allocated from psram
+i2c_master_cmd_begin
+i2c_master_read
+i2c_master_read_byte
+i2c_master_write_byte
+i2c_master_write
+i2c_master_stop
+i2c_cmd_link_append
+i2c_master_start
+gpio_ll_iomux_func_sel
+i2c_set_pin
+i2c_isr_register
+i2c_set_timeout
+i2c_param_config
+i2c_reset_rx_fifo
+i2c_reset_tx_fifo
+i2c_driver_delete
+i2c_master_cmd_begin_static
+i2c_driver_install
+ledc
+E (%u) %s: Calibrate CLK8M_CLK failed
+E (%u) %s: %s(%d): speed_mode argument is invalid
+E (%u) %s: %s(%d): timer_select argument is invalid
+LEDC is not initialized
+E (%u) %s: %s(%d): RTC clock can only be used in low speed mode
+/IDF/components/driver/ledc.c
+E (%u) %s: requested frequency and duty resolution can not be achieved, try reducing freq_hz or duty_resolution. div_param=%d
+E (%u) %s: %s(%d): timer_conf argument is invalid
+E (%u) %s: %s(%d): Only low speed channel support RTC8M_CLK argument is invalid
+E (%u) %s: freq_hz=%u duty_resolution=%u
+E (%u) %s: invalid timer #%u
+E (%u) %s: %s(%d): ledc_channel argument is invalid
+E (%u) %s: %s(%d): gpio_num argument is invalid
+E (%u) %s: %s(%d): channel argument is invalid
+E (%u) %s: %s(%d): hpoint argument is invalid
+E (%u) %s: %s(%d): ledc_conf argument is invalid
+E (%u) %s: %s(%d): intr_type argument is invalid
+E (%u) %s: %s(%d): timer_num argument is invalid
+ledc_get_freq
+ledc_get_duty
+ledc_set_duty
+ledc_set_duty_with_hpoint
+ledc_update_duty
+ledc_channel_config
+gpio_ll_iomux_func_sel
+ledc_clk_cfg_to_global_clk
+ledc_set_timer_div
+ledc_timer_config
+ledc_timer_rst
+ledc_bind_channel_timer
+ledc_timer_set
+periph < PERIPH_MODULE_MAX
+/IDF/components/driver/periph_ctrl.c
+periph_module_reset
+periph_module_disable
+periph_module_enable
+E (%u) %s: RMT RX BUFFER FULL
+E (%u) %s: RMT RX BUFFER ERROR
+E (%u) %s: %s(%d): RMT CHANNEL ERR
+E (%u) %s: %s(%d): RMT ADDRESS ERR
+E (%u) %s: %s(%d): RMT MEM BLOCK NUM ERR
+E (%u) %s: %s(%d): RMT EVT THRESH ERR
+E (%u) %s: %s(%d): RMT MODE ERROR
+E (%u) %s: %s(%d): RMT GPIO ERROR
+E (%u) %s: %s(%d): set gpio for RMT driver failed
+E (%u) %s: %s(%d): RMT CLK DIV ERR
+E (%u) %s: %s(%d): RMT carrier frequency can't be zero
+E (%u) %s: %s(%d): initialize RMT driver failed
+E (%u) %s: %s(%d): RMT driver installed, can not install generic ISR handler
+E (%u) %s: RMT driver malloc error
+E (%u) %s: %s(%d): RMT DRIVER ERR
+E (%u) %s: Timeout on wait_tx_done
+E (%u) %s: %s(%d): RMT translator is null
+E (%u) %s: RMT translator buffer create fail
+E (%u) %s: %s(%d): RMT translator not init
+E (%u) %s: %s(%d): parameter clock_hz can't be null
+rmt_get_counter_clock
+rmt_write_sample
+rmt_translator_init
+rmt_wait_tx_done
+rmt_driver_install
+rmt_driver_uninstall
+rmt_isr_register
+rmt_internal_config
+rmt_config
+gpio_ll_iomux_func_sel
+rmt_set_gpio
+rmt_set_tx_thr_intr_en
+rmt_tx_start
+RTCIO
+E (%u) %s: %s(%d): RTCIO number error
+"(Cannot use SET_PERI_REG_MASK for DPORT registers use DPORT_SET_PERI_REG_MASK)" && (!((((rtc_io_desc[rtcio_num].reg)) >= 0x3ff00000) && ((rtc_io_desc[rtcio_num].reg)) <= 0x3ff13FFC))
+/IDF/components/hal/esp32/include/hal/rtc_io_ll.h
+"(Cannot use CLEAR_PERI_REG_MASK for DPORT registers use DPORT_CLEAR_PERI_REG_MASK)" && (!((((rtc_io_desc[rtcio_num].reg)) >= 0x3ff00000) && ((rtc_io_desc[rtcio_num].reg)) <= 0x3ff13FFC))
+rtcio_ll_pulldown_disable
+rtc_gpio_pulldown_dis
+rtcio_ll_pulldown_enable
+rtc_gpio_pulldown_en
+rtcio_ll_pullup_disable
+rtc_gpio_pullup_dis
+rtcio_ll_pullup_enable
+rtc_gpio_pullup_en
+rtc_gpio_deinit
+rtcio_ll_function_select
+is_valid_host(host_id)
+dma_chan > SPI_DMA_DISABLED && dma_chan <= SPI_DMA_CH_AUTO
+no available dma channel
+E (%u) %s: SPI%d already claimed by %s.
+spi_master
+E (%u) %s: %s(%d): invalid dev handle
+E (%u) %s: %s(%d): SPI_TRANS_USE_RXDATA only available for rxdata transfer <= 32 bits
+E (%u) %s: %s(%d): SPI_TRANS_USE_TXDATA only available for txdata transfer <= 32 bits
+E (%u) %s: %s(%d): txdata transfer > host maximum
+E (%u) %s: %s(%d): rxdata transfer > host maximum
+E (%u) %s: %s(%d): rx length > tx length in full duplex mode
+E (%u) %s: %s(%d): Incompatible when setting to both multi-line mode and 3-wire-mode
+E (%u) %s: %s(%d): Incompatible when setting to both multi-line mode and half duplex mode
+E (%u) %s: %s(%d): SPI half duplex mode does not support using DMA with both MOSI and MISO phases.
+E (%u) %s: %s(%d): trans tx_buffer should be NULL and SPI_TRANS_USE_TXDATA should be cleared to skip MOSI phase.
+E (%u) %s: %s(%d): trans rx_buffer should be NULL and SPI_TRANS_USE_RXDATA should be cleared to skip MISO phase.
+E (%u) %s: %s(%d): Dummy phase is not available when both data out and in are enabled
+E (%u) %s: %s(%d): txdata transfer > hardware max supported len
+E (%u) %s: %s(%d): rxdata transfer > hardware max supported len
+spi_device_get_trans_result
+divider >= 2 && divider <= 65536
+IDF/components/hal/esp32/include/hal/timer_ll.h
+timer_group
+E (%u) %s: %s(%d): TIMER GROUP NUM ERROR
+E (%u) %s: %s(%d): HW TIMER NUM ERROR
+E (%u) %s: %s(%d): HW TIMER PARAM ADDR ERROR
+E (%u) %s: %s(%d): HW TIMER NEVER INIT ERROR
+E (%u) %s: %s(%d): HW TIMER AUTORELOAD ERROR
+E (%u) %s: %s(%d): HW TIMER divider outside of [2, 65536] range error
+E (%u) %s: %s(%d): HW TIMER ALARM ERROR
+E (%u) %s: TIMER driver malloc error
+E (%u) %s: %s(%d): register interrupt service failed
+timer_disable_intr
+timer_enable_intr
+timer_get_config
+timer_init
+timer_isr_register
+timer_isr_callback_add
+timer_set_alarm
+timer_set_alarm_value
+timer_ll_set_divider
+timer_set_divider
+timer_set_auto_reload
+timer_pause
+timer_start
+timer_set_counter_value
+E (%u) %s: %s(%d): uart_num error
+E (%u) %s: %s(%d): data bit error
+E (%u) %s: %s(%d): stop bit error
+E (%u) %s: %s(%d): rx flow thresh error
+E (%u) %s: %s(%d): hw_flowctrl mode error
+E (%u) %s: %s(%d): uart driver error
+E (%u) %s: %s(%d): empty intr threshold error
+E (%u) %s: %s(%d): tx_io_num error
+E (%u) %s: %s(%d): rx_io_num error
+E (%u) %s: %s(%d): rts_io_num error
+E (%u) %s: %s(%d): cts_io_num error
+E (%u) %s: %s(%d): param null
+!(is_rs485_mode && disabled && uart_hal_get_intraw_mask(&(uart_context[uart_num].hal)) & UART_INTR_TX_DONE)
+/IDF/components/driver/uart.c
+E (%u) %s: %s(%d): buffer null
+E (%u) %s: %s(%d): uart size error
+E (%u) %s: %s(%d): uart data null
+E (%u) %s: %s(%d): break_num error
+E (%u) %s: %s(%d): arg pointer is NULL
+E (%u) %s: rx_buffered_len error
+E (%u) %s: %s(%d): uart rx buffer length error
+E (%u) %s: %s(%d): uart tx buffer length error
+E (%u) %s: UART driver malloc error
+E (%u) %s: UART driver already installed
+E (%u) %s: %s(%d): rx fifo full threshold value error
+E (%u) %s: call uart_driver_install API first
+E (%u) %s: tout_thresh = %d > maximum value = %d
+uart_set_rx_timeout
+uart_set_rx_full_threshold
+uart_driver_delete
+uart_driver_install
+uart_flush_input
+uart_get_tx_buffer_free_size
+uart_get_buffered_data_len
+uart_reenable_intr_mask
+uart_read_bytes
+uart_write_bytes
+uart_wait_tx_done
+uart_wait_tx_done
+uart_intr_config
+uart_param_config
+gpio_ll_iomux_func_sel
+uart_set_pin
+uart_isr_register
+uart_enable_tx_intr
+uart_pattern_queue_reset
+uart_disable_intr_mask
+uart_set_line_inverse
+uart_get_baudrate
+uart_set_baudrate
+uart_get_parity
+uart_set_parity
+uart_get_stop_bits
+uart_set_stop_bits
+uart_get_word_length
+uart_set_word_length
+esp_ota_ops
+E (%u) %s: not found otadata
+E (%u) %s: mmap otadata filed. Err=0x%8x
+phys_offs != SPI_FLASH_CACHE2PHYS_FAIL
+/IDF/components/app_update/esp_ota_ops.c
+it != NULL
+ota_app_count < 16 && "must erase the partition before writing to it"
+start_from != NULL
+E (%u) %s: Rollback is not possible, do not have any suitable apps in slots
+E (%u) %s: Running firmware is factory
+esp_ota_get_next_update_partition
+esp_ota_get_running_partition
+esp_ota_get_app_partition_count
+boot_comm
+E (%u) %s: mismatch chip ID, expected %d, found %d
+E (%u) %s: Image requires chip rev >= v%d.%d, but chip is v%d.%d
+E (%u) %s: Image requires chip rev <= v%d.%d, but chip is v%d.%d
+bootloader_mmap
+E (%u) %s: tried to bootloader_mmap twice
+E (%u) %s: spi_flash_mmap failed: 0x%x
+mosi_len <= 32
+/IDF/components/bootloader_support/src/bootloader_flash.c
+miso_len <= 32
+miso_byte_num <= 4
+bootloader_flash_execute_command_common
+esp_image
+E (%u) %s: Checksum failed. Calculated 0x%x read 0x%x
+E (%u) %s: image at 0x%x has invalid magic byte (nothing flashed here?)
+E (%u) %s: image at 0x%x segment count %d exceeds max %d
+E (%u) %s: Image length %d doesn't fit in partition length %d
+E (%u) %s: bootloader_flash_read failed at 0x%08x
+E (%u) %s: invalid segment length 0x%x
+E (%u) %s: Segment %d load address 0x%08x, doesn't match data 0x%08x
+E (%u) %s: bootloader_mmap(0x%x, 0x%x) failed
+E (%u) %s: image offset has wrapped
+E (%u) %s: partition size 0x%x invalid, larger than 16MB
+Calculated hash
+E (%u) %s: Image hash failed - image is corrupt
+Expected hash
+handle != NULL
+/IDF/components/bootloader_support/src/idf/bootloader_sha.c
+ret == 0
+bootloader_sha256_finish
+bootloader_sha256_data
+partition
+E (%u) %s: No MD5 found in partition table
+E (%u) %s: Partition table MD5 mismatch
+E (%u) %s: load_partitions returned 0x%x
+/IDF/components/spi_flash/partition.c
+iterator != NULL
+partition != NULL
+esp_partition_mmap
+esp_partition_erase_range
+esp_partition_write_raw
+esp_partition_read_raw
+esp_partition_write
+esp_partition_read
+esp_partition_verify
+esp_partition_get
+esp_partition_next
+s_mmap_page_refcnt[i] == 0 || (entry_pro == SOC_MMU_PAGE_IN_FLASH(pages[pageno]) && entry_app == SOC_MMU_PAGE_IN_FLASH(pages[pageno]) )
+/IDF/components/spi_flash/flash_mmap.c
+s_mmap_page_refcnt[i] > 0
+0 && "invalid handle, or handle already unmapped"
+spi_flash_munmap
+spi_flash_mmap_pages
+E (%u) %s: unexpected spi flash error code: 0x%x
+E (%u) %s: failed to get chip size
+len_remain < len
+/IDF/components/spi_flash/esp_flash_api.c
+len_remain < length
+E (%u) %s: flash encrypted write address must be 16 bytes aligned
+E (%u) %s: flash encrypted write length must be multiple of 16
+bus_acquired
+esp_flash_write_encrypted
+esp_flash_write
+esp_flash_erase_region
+spi_flash
+E (%u) %s: Detected size(%dk) smaller than the size in the binary image header(%dk). Probe failed.
+spi_flash
+chip_status == 0
+/IDF/components/spi_flash/spi_flash_os_func_app.c
+spi1_flash_os_check_yield
+s_flash_op_mutex != NULL
+/IDF/components/spi_flash/cache_utils.c
+esp_task_stack_is_sane_cache_disabled()
+s_flash_op_cpu == -1
+other_cpuid == 1
+esp_ipc_call(other_cpuid, &spi_flash_op_block_func, (void *) other_cpuid)
+xPortGetCoreID() == cpuid
+cpuid == s_flash_op_cpu
+!(xTaskGetSchedulerState() == taskSCHEDULER_NOT_STARTED && cpuid != 0)
+spi_flash_enable_interrupts_caches_and_other_cpu
+spi_flash_disable_interrupts_caches_and_other_cpu
+spi_flash_init_lock
+findItem(nsIndex, datatype, key, findPage, item)
+IDF/components/nvs_flash/src/nvs_storage.cpp
+esp_err_t nvs::Storage::writeItem(uint8_t, nvs::ItemType, const char*, const void*, size_t)
+@mPageList.back().getSeqNumber(lastSeqNo)
+IDF/components/nvs_flash/src/nvs_pagemanager.cpp
+esp_err_t nvs::PageManager::load(nvs::Partition*, uint32_t, uint32_t)
+pthread
+E (%u) %s: Failed to allocate task args!
+E (%u) %s: Failed to allocate pthread data!
+E (%u) %s: Failed to create task!
+false && "Failed to lock threads list!"
+/IDF/components/pthread/pthread.c
+E (%u) %s: %s: not supported!
+false && "Failed to release mutex!"
+false && "Failed to unlock mutex!"
+pthread_mutex_unlock
+pthread_mutex_destroy
+pthread_cancel
+tls != NULL
+/IDF/components/pthread/pthread_local_storage.c
+pthread_local_storage_thread_deleted_callback
+task_wdt
+E (%u) %s: Task watchdog got triggered. The following tasks did not reset the watchdog in time:
+E (%u) %s:  - %s (%s)
+E (%u) %s: %s
+E (%u) %s: CPU %d: %s
+E (%u) %s: Aborting.
+E (%u) %s: Print CPU %d (current core) backtrace
+E (%u) %s: Print CPU %d backtrace
+esp_intr_alloc(ETS_TG0_WDT_LEVEL_INTR_SOURCE, 0, task_wdt_isr, NULL, &twdt_config->intr_handle)
+IDF/components/esp_system/task_wdt.c
+esp_register_freertos_idle_hook_for_cpu(idle_hook_cb, i)
+esp_task_wdt_add
+esp_task_wdt_init
+cpu_start
+E (%u) %s: Running on single core variant of a chip, but app is built with multi-core support.
+E (%u) %s: Check that CONFIG_FREERTOS_UNICORE is enabled in menuconfig
+rtc_clk_xtal_freq_get() != RTC_XTAL_FREQ_AUTO
+/IDF/components/esp_system/port/soc/esp32/clk.c
+esp_clk_init
+(hint & (~RST_REASON_MASK)) == 0
+/IDF/components/esp_system/port/soc/esp32/reset_reason.c
+esp_reset_reason_set_hint
+Backtrace:
+ 0x%08X:0x%08X
+ |<-CORRUPTED
+ |<-CONTINUES
+core_id<portNUM_PROCESSORS
+/IDF/components/esp_system/crosscore_int.c
+esp_crosscore_int_send
+esp_crosscore_int_init
+?Guru Meditation Error: Core 
+ panic'ed (
+Setting breakpoint at 0x
+ and returning...
+ELF file SHA256: 
+Re-entered core dump! Exception happened during core dump!
+Rebooting...
+vfs_err == ESP_OK && "Failed to register vfs console"
+/IDF/components/esp_system/startup.c
+/dev/console/
+err == ESP_OK && "Failed to init pthread module!"
+flash_ret == ESP_OK
+do_core_init
+@Unknown
+Brownout detector was triggered
+Memory dump at 0x
+Debug exception reason: 
+SingleStep 
+HwBreakpoint 
+Stack canary watchpoint triggered (
+Watchpoint 0 triggered 
+BREAK instr 
+BREAKN instr 
+DebugIntr 
+ register dump:
+ was running in ISR context:
+EPC1    : 0x
+  EPC2    : 0x
+  EPC3    : 0x
+  EPC4    : 0x
+PC      
+PS      
+A0      
+A1      
+A2      
+A3      
+A4      
+A5      
+A6      
+A7      
+A8      
+A9      
+A10     
+A11     
+A12     
+A13     
+A14     
+A15     
+SAR     
+EXCCAUSE
+EXCVADDR
+LBEG    
+LEND    
+LCOUNT  
+G?Exception was unhandled.
+Unknown reason
+Unhandled debug exception
+Double exception
+Unhandled kernel exception
+Coprocessor exception
+Interrupt wdt timeout on CPU0
+Interrupt wdt timeout on CPU1
+Cache disabled but cached memory region accessed
+IllegalInstruction
+Syscall
+InstructionFetchError
+LoadStoreError
+Level1Interrupt
+Alloca
+IntegerDivideByZero
+PCValue
+Privileged
+LoadStoreAlignment
+InstrPDAddrError
+LoadStorePIFDataError
+InstrPIFAddrError
+LoadStorePIFAddrError
+InstTLBMiss
+InstTLBMultiHit
+InstFetchPrivilege
+InstrFetchProhibited
+LoadStoreTLBMiss
+LoadStoreTLBMultihit
+LoadStorePrivilege
+LoadProhibited
+StoreProhibited
+Cp0Dis
+Cp1Dis
+Cp2Dis
+Cp3Dis
+Cp4Dis
+Cp5Dis
+Cp6Dis
+Cp7Dis
+G?bus_cfg->scl_low > 0
+/IDF/components/hal/esp32/include/hal/i2c_ll.h
+scl_high > 13
+i2c_ll_set_bus_timing
+strncmp(src_path, vfs->path_prefix, vfs->path_prefix_len) == 0
+/IDF/components/vfs/vfs.c
+translate_path
+/dev/uart
+/dev/console
+@fd >=0 && fd < 3
+/IDF/components/vfs/vfs_uart.c
+s_ctx[fd]->peek_char == NONE
+fd >= 0 && fd < 3
+uart_write
+uart_return_char
+uart_read
+uart_close
+uart_fstat
+uart_fcntl
+uart_fsync
+?ETH_EVENT
+esp_netif_handlers
+E (%u) %s: %s %d %s ret=0x%X
+connected action: dhcpc failed
+esp_event_send_internal in esp_netif_action_connected
+E (%u) %s: invalid static ip
+esp_netif_action_connected
+s_list_lock
+/IDF/components/esp_netif/esp_netif_objects.c
+s_esp_netif_counter > 0
+esp_netif_objects
+E (%u) %s: Failed to lock esp-netif list with %d
+esp_netif_remove_from_list
+esp_netif_list_unlock
+IP_EVENT
+OT_DEF
+openthread
+SLP_DEF
+slip
+PPP_DEF
+ETH_DEF
+WIFI_AP_DEF
+WIFI_STA_DEF
+esp_netif_lwip
+E (%u) %s: DHCP server cannot be started
+E (%u) %s: dhcps cb: failed to post IP_EVENT_AP_STAIPASSIGNED (%x)
+espressif
+E (%u) %s: set ip info: failed to post got ip event (%x)
+E (%u) %s: dhcp client start failed
+E (%u) %s: dhcpc cb: failed to post got ip event (%x)
+E (%u) %s: dhcp client stop called with NULL api
+E (%u) %s: Cannot start esp_netif: esp_netif must not be null
+E (%u) %s: Cannot start esp_netif: Missing mandatory configuration:
+esp_netif->driver_transmit: %p, esp_netif->driver_handle:%p, esp_netif->lwip_input_fn: %p, esp_netif->lwip_init_fn:%p
+esp_netif_config_sanity_check(esp_netif)
+IDF/components/esp_netif/lwip/esp_netif_lwip.c
+E (%u) %s: %s not supported, please enable it in lwIP component configuration
+esp_netif_lwip_add(esp_netif)
+E (%u) %s: ip lost timer: failed to post lost ip event (%x)
+E (%u) %s: esp netif cannot create tcpip_init semaphore
+E (%u) %s: esp netif api sync sem init fail
+E (%u) %s: esp netif api lock sem init fail
+E (%u) %s: %s: Failed to configure netif with config=%p (config or if_key is NULL or duplicate key)
+E (%u) %s: Failed to allocate %d bytes (fee heap size %d)
+SLIP
+E (%u) %s: Initial configuration of esp_netif failed with %d
+E (%u) %s: Post-attach callback of driver(%p) failed with %d
+esp_netif_start_api
+esp_netif_new
+@sys_evt
+E (%u) %s: alloc for new id node failed
+E (%u) %s: alloc mem for new base node failed
+E (%u) %s: event_loop_args was NULL
+E (%u) %s: event_loop was NULL
+E (%u) %s: alloc for event loop failed
+E (%u) %s: create event loop queue failed
+E (%u) %s: create event loop mutex failed
+E (%u) %s: create task for loop failed
+event_loop
+/IDF/components/esp_event/esp_event.c
+E (%u) %s: suspended task for loop %p
+event_handler
+E (%u) %s: registering to any event base with specific id unsupported
+E (%u) %s: alloc for new loop node failed
+handler_ctx
+E (%u) %s: unregistering to any event base with specific id unsupported
+esp_event_post_to
+esp_event_handler_unregister_with_internal
+esp_event_handler_register_with_internal
+esp_event_loop_run
+event_send
+E (%u) %s: invalid wifi event id %d
+E (%u) %s: invalid ip event id %d
+E (%u) %s: invalid event base %s
+@EAP deinit
+Pairwise key expansion
+(size_t) (pos - rsn_ie) <= rsn_ie_len
+/IDF/components/wpa_supplicant/src/rsn_supp/wpa_ie.c
+(size_t) (pos - wpa_ie) <= wpa_ie_len
+wpa_gen_wpa_ie_wpa
+wpa_gen_wpa_ie_rsn
+PMK Name
+pmksa_timeout_timer
+smartconfig
+E (%u) %s: Send smartconfig ACK error: %d
+SC_EVENT
+E (%u) %s: Creat udp socket failed
+E (%u) %s: setsockopt SO_BROADCAST failed
+E (%u) %s: setsockopt SO_REUSEADDR failed
+E (%u) %s: socket bind failed
+E (%u) %s: Cellphone IP address is NULL
+E (%u) %s: ACK parameter malloc fail
+sc_ack_send_task
+E (%u) %s: Create sending smartconfig ACK task fail
+wifi
+mesh
+ESPNOW
+wifi_init
+E (%u) %s: Wi-Fi not stop
+E (%u) %s: Failed to deinit Wi-Fi driver (0x%x)
+E (%u) %s: Failed to init supplicant (0x%x)
+E (%u) %s: Failed to deinit Wi-Fi (0x%x)
+WIFI_EVENT
+wifi_init_default
+E (%u) %s: esp_wifi_get_mac failed with %d
+E (%u) %s: esp_wifi_register_if_rxcb for if=%p failed with %d
+E (%u) %s: netstack cb reg failed with %d
+E (%u) %s: Failed to create wifi interface handle
+/IDF/components/esp_wifi/src/wifi_default.c
+esp_netif_create_default_wifi_sta
+esp_netif_create_default_wifi_ap
+wifi_netif
+E (%u) %s: No memory to create a wifi interface handle
+E (%u) %s: Invalid argument: supplied netif=%p does not equal to interface netif=%p
+E (%u) %s: Unknown wifi interface id if=%d
+E (%u) %s: esp_wifi_internal_reg_rxcb for if=%d failed with %d
+fromaddr != NULL
+IDF/components/lwip/lwip/src/api/sockets.c
+fromlen != NULL
+sock->fd_used != 0
+no socket given
+this should be checked internally
+invalid copylen, len would underflow
+invalid copylen
+unknown event
+Unknown socket option
+select_cb->prev == NULL
+select_cb->prev != NULL
+sockets[i].select_waiting == 0
+sock->fd_used > 0
+buf != NULL
+sock != NULL
+nready >= 0
+sock->select_waiting > 0
+arg != NULL
+Unhandled netconn type in SO_BINDTODEVICE
+Invalid netif index
+sock->lastdata == NULL
+lwip_setsockopt_impl
+lwip_setsockopt_callback
+lwip_sockopt_to_ipopt
+lwip_getsockopt_callback
+lwip_unlink_select_cb
+sock_inc_used_locked
+lwip_select
+event_callback
+lwip_recvfrom_udp_raw
+lwip_sock_make_addr
+lwip_recv_tcp
+lwip_close
+done_socket
+free_socket_locked
+alloc_socket
+sock_inc_used
+tcpip_thread: invalid message
+IDF/components/lwip/lwip/src/api/tcpip.c
+Invalid mbox
+semaphore not initialized
+failed to create tcpip_thread mbox
+tcpip_thread_handle_msg
+tcpip_thread
+tcpip_init
+tcpip_api_call
+tcpip_send_msg_wait_sem
+tcpip_try_callback
+tcpip_callback
+tcpip_inpkt
+invalid response
+IDF/components/lwip/lwip/src/core/dns.c
+dns server out of array
+array index out of bounds
+unknown dns_table entry state:
+localhost
+.local
+dns_send
+dns_call_found
+dns_check_entry
+malloc() must return aligned memory
+IDF/components/lwip/lwip/src/core/mem.c
+rmem != NULL
+rmem == MEM_ALIGN(rmem)
+mem_free
+mem_malloc
+memp_malloc: memp properly aligned
+IDF/components/lwip/lwip/src/core/memp.c
+memp_free: mem properly aligned
+do_memp_free_pool
+do_memp_malloc_pool
+netif_poll: invalid netif
+IDF/components/lwip/lwip/src/core/netif.c
+bogus pbuf: len != tot_len but next == NULL!
+netif->loop_cnt_current underflow
+should not be null since first != last!
+netif_loopif_init: invalid netif
+netif_issue_reports: invalid netif
+invalid pointer
+netif already added
+too many netifs, max. supported number is 255
+netif_loop_output: invalid netif
+netif_loop_output: invalid pbuf
+if first != NULL, last must also be != NULL
+netif != NULL
+invalid index
+netif_ip6_addr_set: invalid netif
+netif_ip6_addr_set: invalid addr6
+netif_get_ip6_addr_match: invalid netif
+netif_get_ip6_addr_match: invalid ip6addr
+netif_get_ip6_addr_match
+netif_ip6_addr_set_state
+netif_ip6_addr_set_parts
+netif_ip6_addr_set
+netif_poll
+netif_loop_output
+netif_issue_reports
+netif_do_set_ipaddr
+netif_add
+netif_loopif_init
+IDF/components/lwip/lwip/src/core/pbuf.c
+invalid pbuf_type
+pbuf_free: p->ref > 0
+pc->custom_free_function != NULL
+invalid pbuf type
+PBUF_POOL_BUFSIZE must be bigger than MEM_ALIGNMENT
+pbuf_alloc: erroneous type
+pbuf_realloc: p != NULL
+pbuf_realloc: q != NULL
+mem_trim returned q == NULL
+pbuf ref overflow
+p->tot_len == p->len (of last pbuf in chain)
+offset_to <= p_to->len
+offset_from <= p_from->len
+pbuf_take: invalid pbuf
+did not copy all data
+check pbuf_skip result
+pbuf_copy failed
+pbuf_clone
+pbuf_take_at
+pbuf_take
+pbuf_copy_partial_pbuf
+pbuf_cat
+pbuf_ref
+pbuf_free
+pbuf_remove_header
+pbuf_add_header_impl
+pbuf_realloc
+pbuf_alloc_reference
+pbuf_alloc
+raw pcb recv callback altered pbuf payload pointer without eating packet
+IDF/components/lwip/lwip/src/core/raw.c
+Can't restore header we just removed!
+Checksum must fit into first pbuf
+raw_sendto_if_src
+raw_input
+tcp_free: LISTEN
+IDF/components/lwip/lwip/src/core/tcp.c
+pcb != NULL
+accepts_pending != 0
+pcb->state == LISTEN (called for wrong pcb?)
+tcp_update_rcv_ann_wnd: invalid pcb
+new_rcv_ann_wnd <= 0xffff
+don't call tcp_recved for listen-pcbs
+tcp_seg_copy: invalid seg
+invalid socket state for recv callback
+invalid socket state for sent callback
+invalid socket state for err callback
+invalid socket state for poll
+tcp_next_iss: invalid pcb
+tcp_eff_send_mss_netif: invalid dst_ip
+tcp_pcb_remove: invalid pcb
+tcp_pcb_remove: invalid pcblist
+unsent segments leaking
+unacked segments leaking
+ooseq segments leaking
+don't call tcp_abort/tcp_abandon for listen-pcbs
+tcp_accept_null: invalid pcb
+tcp_netif_ip_addr_changed_pcblist: invalid old_addr
+tcp_close_shutdown: invalid pcb
+pcb->flags & TF_RXCLOSED
+tcp_free_listen: !LISTEN
+tcp_slowtmr: active pcb->state != CLOSED
+tcp_slowtmr: active pcb->state != LISTEN
+tcp_slowtmr: active pcb->state != TIME-WAIT
+tcp_slowtimr: persist ticking with in-flight data
+tcp_slowtimr: persist ticking with empty send buffer
+tcp_slowtmr: middle tcp != tcp_active_pcbs
+tcp_slowtmr: first pcb == tcp_active_pcbs
+tcp_slowtmr: TIME-WAIT pcb->state == TIME-WAIT
+tcp_slowtmr: middle tcp != tcp_tw_pcbs
+tcp_slowtmr: first pcb == tcp_tw_pcbs
+tcp_netif_ip_addr_changed_pcblist
+tcp_eff_send_mss_netif
+tcp_next_iss
+tcp_pcb_remove
+tcp_poll
+tcp_err
+tcp_sent
+tcp_recv
+tcp_seg_copy
+tcp_slowtmr
+tcp_recved
+tcp_update_rcv_ann_wnd
+tcp_accept_null
+tcp_listen_with_backlog_and_err
+tcp_abandon
+tcp_close_shutdown_fin
+tcp_free_listen
+tcp_close_shutdown
+tcp_backlog_accepted
+tcp_free
+tcp_oos_insert_segment: invalid cseg
+IDF/components/lwip/lwip/src/core/tcp_in.c
+tcp_parseopt: invalid pcb
+tcp_input_delayed_close: invalid pcb
+pcb->snd_queuelen >= pbuf_clen(next->p)
+tcp_receive: valid queue length
+tcp_receive: invalid pcb
+tcp_receive: wrong state
+inseg.p != NULL
+insane offset!
+pbuf too short!
+tcp_receive: segment not trimmed correctly to rcv_wnd
+tcp_receive: segment not trimmed correctly to ooseq queue
+tcp_receive: tcplen > rcv_wnd
+tcp_receive: ooseq tcplen > rcv_wnd
+tcp_input: invalid pbuf
+p->next != NULL
+p->len == 0
+p->tot_len == p->next->tot_len
+tcp_input: active pcb->state != CLOSED
+tcp_input: active pcb->state != TIME-WAIT
+tcp_input: active pcb->state != LISTEN
+tcp_input: pcb->next != pcb (before cache)
+tcp_input: pcb->next != pcb (after cache)
+tcp_input: TIME-WAIT pcb->state == TIME-WAIT
+tcp_input: pcb->state != CLOSED
+pcb->snd_queuelen > 0
+no segment to free
+pcb->listener->accept != NULL
+pcb->refused_data == NULL
+tcp_input_delayed_close
+tcp_oos_insert_segment
+tcp_free_acked_segments
+tcp_receive
+tcp_process
+tcp_parseopt
+tcp_input
+tcp_create_segment: invalid pcb
+IDF/components/lwip/lwip/src/core/tcp_out.c
+tcp_create_segment: invalid pbuf
+p->tot_len >= optlen
+check that first pbuf can hold struct tcp_hdr
+tcp_output_control_segment: invalid pbuf
+tcp_output_segment_busy: invalid seg
+tcp_output_alloc_header: invalid pcb
+tcp_output_fill_options: invalid pbuf
+tcp_write: pbufs on queue => at least one queue non-empty
+tcp_write: no pbufs on queue => both queues empty
+mss_local is too small
+inconsistent oversize vs. space
+inconsistent oversize vs. len
+unsent_oversize mismatch (pcb->unsent is NULL)
+need unchained pbuf
+prev_seg != NULL
+tcp_write: valid queue length
+tcp_split_unsent_seg: invalid pcb
+Can't split segment into length 0
+split <= mss
+useg->len > 0
+tcp_enqueue_flags: need either TCP_SYN or TCP_FIN in flags (programmer violates API)
+tcp_enqueue_flags: invalid pcb
+tcp_enqueue_flags: check that first pbuf can hold optlen
+seg->tcphdr not aligned
+tcp_enqueue_flags: invalid segment length
+tcp_enqueue_flags: invalid queue length
+tcp_send_fin: invalid pcb
+tcp_rexmit_rto_prepare: invalid pcb
+tcp_rexmit: invalid pcb
+tcp_rexmit_fast: invalid pcb
+tcp_rst: invalid local_ip
+tcp_rst: invalid remote_ip
+tcp_send_empty_ack: invalid pcb
+tcp_output: invalid pcb
+don't call tcp_output for listen-pcbs
+RST not expected here!
+options not filled
+tcp_rexmit_rto_commit: invalid pcb
+tcp_rexmit_rto: invalid pcb
+tcp_keepalive: invalid pcb
+tcp_zero_window_probe: invalid pcb
+tcp_zero_window_probe
+tcp_keepalive
+tcp_output_alloc_header
+tcp_send_empty_ack
+tcp_output_control_segment
+tcp_output_fill_options
+tcp_output_alloc_header_common
+tcp_rst
+tcp_rexmit_fast
+tcp_rexmit
+tcp_rexmit_rto
+tcp_rexmit_rto_commit
+tcp_rexmit_rto_prepare
+tcp_output_segment_busy
+tcp_output_segment
+tcp_output
+tcp_enqueue_flags
+tcp_send_fin
+tcp_split_unsent_seg
+tcp_create_segment
+tcp_pbuf_prealloc
+tcp_write_checks
+tcp_write
+sys_timeout: timeout != NULL, pool MEMP_SYS_TIMEOUT is empty
+IDF/components/lwip/lwip/src/core/timeouts.c
+Timeout time too long, max is LWIP_UINT32_MAX/4 msecs
+sys_timeout
+sys_timeout_abs
+@udp_input_local_match: invalid pcb
+IDF/components/lwip/lwip/src/core/udp.c
+udp_input_local_match: invalid netif
+udp_input: invalid pbuf
+udp_input: invalid netif
+pbuf_remove_header failed
+check that first pbuf can hold struct udp_hdr
+udp_sendto_if_src
+udp_input_local_match
+udp_input
+dhcp_option_short: options_out_len + 2 <= DHCP_OPTIONS_LEN
+IDF/components/lwip/lwip/src/core/ipv4/dhcp.c
+dhcp_option: options_out_len + 2 + option_len <= DHCP_OPTIONS_LEN
+dhcp_option_byte: options_out_len < DHCP_OPTIONS_LEN
+dhcp_option_long: options_out_len + 4 <= DHCP_OPTIONS_LEN
+dhcp_pcb_refcount(): refcount error
+dhcp_inc_pcb_refcount(): memory leak
+dhcp_create_msg: check that first pbuf can hold struct dhcp_msg
+DHCP: hostname is too long!
+invalid server address type
+check decode_idx
+dhcp != NULL
+netif already has a struct dhcp set
+invalid dhcp->state
+dhcp_network_changed
+dhcp_parse_reply
+dhcp_recv
+dhcp_inc_pcb_refcount
+dhcp_dec_pcb_refcount
+dhcp_cleanup
+dhcp_set_struct
+dhcp_option_long
+dhcp_option_hostname
+dhcp_option_byte
+dhcp_option
+dhcp_option_short
+dhcp_create_msg
+*r->p != NULL
+IDF/components/lwip/lwip/src/core/ipv4/etharp.c
+arp_table[i].q == NULL
+arp_table[i].state == ETHARP_STATE_EMPTY
+check that first pbuf can hold struct etharp_hdr
+netif->hwaddr_len must be the same as ETH_HWADDR_LEN for etharp!
+ipaddr != NULL
+eth_ret != NULL
+netif->hwaddr_len == ETH_HWADDR_LEN
+arp_table[arp_idx].state >= ETHARP_STATE_STABLE
+type overflow
+no packet queues allowed!
+etharp_query
+etharp_output_to_arp_index
+etharp_output
+etharp_raw
+etharp_update_arp_entry
+etharp_find_entry
+free_etharp_q
+icmp_input: moving r->payload to icmp header failed
+IDF/components/lwip/lwip/src/core/ipv4/icmp.c
+icmp_input: restoring original p->payload failed
+check that first pbuf can hold icmp message
+icmp_send_response
+icmp_input
+igmp_send: check that first pbuf can hold struct igmp_msg
+IDF/components/lwip/lwip/src/core/ipv4/igmp.c
+igmp_lookup_group: first group must be allsystems
+igmp_lookup_group: all except first group must not be allsystems
+igmp_send
+igmp_lookup_group
+p->ref == 1
+IDF/components/lwip/lwip/src/core/ipv4/ip4.c
+check that first pbuf can hold struct ip_hdr
+ip4_output_if_opt_src
+IDF/components/lwip/lwip/src/core/ipv4/ip4_addr.c
+ip4addr_aton
+this needs a pbuf in one piece!
+IDF/components/lwip/lwip/src/core/ipv4/ip4_frag.c
+ip4_frag
+check that first pbuf can hold icmp6 header
+IDF/components/lwip/lwip/src/core/ipv6/icmp6.c
+icmpv6 packet not a direct response
+icmp6_send_response_with_addrs_and_netif
+icmp6_send_response
+IDF/components/lwip/lwip/src/core/ipv6/ip6.c
+check that first pbuf can hold struct ip6_hdr
+ip6_output_if_src
+p->tot_len >= IP6_HLEN
+IDF/components/lwip/lwip/src/core/ipv6/ip6_frag.c
+ip6_frag
+IDF/components/lwip/lwip/src/core/ipv6/nd6.c
+q->p != NULL
+bad valid lifetime
+selected router must have a neighbor entry
+nd6_get_next_hop_entry
+nd6_find_route
+nd6_free_q
+nd6_process_autoconfig_prefix
+netif->hwaddr_len must be 6 for ethernet_output!
+IDF/components/lwip/lwip/src/netif/ethernet.c
+ethernet_output
+failed to take the mutex
+IDF/components/lwip/port/esp32/freertos/sys_arch.c
+failed to give the mutex
+initial_count invalid (neither 0 nor 1)
+sys_sem_new: initial give failed
+sys_sem_signal: sane return value
+taking semaphore failed
+mbox post failed
+mbox fetch failed
+mbox quence not empty
+lwip_arch
+E (%u) %s: sys_init: failed to init lwip protect mutex
+E (%u) %s: thread_sem_init: out of memory
+LWIP_CORE_MARK_TCPIP_TASK: lwip_task == NULL
+sys_thread_tcpip
+sys_mbox_free
+sys_arch_mbox_tryfetch
+sys_arch_mbox_fetch
+sys_mbox_post
+sys_arch_sem_wait
+sys_sem_signal
+sys_sem_new
+sys_mutex_unlock
+sys_mutex_lock
+dhcp_state
+IDF/components/lwip/port/esp32/netif/wlanif.c
+wlanif_init
+esp_vfs_register_fd_range(&vfs, NULL, LWIP_SOCKET_OFFSET, MAX_FDS)
+IDF/components/lwip/port/esp32/vfs_lwip.c
+esp_vfs_lwip_sockets_register
+dhcps_start(): could not obtain pcb
+dhcps: Illegal subnet mask.
+dhcps: ip address and subnet mask do not match.
+dhcps_stop: apnetif == NULL
+pre != NULL && pre->pnext != NULL
+/IDF/components/lwip/apps/dhcpserver/dhcpserver.c
+kill_oldest_dhcps_pool
+Scfreeing conn without freeing pcb
+IDF/components/lwip/lwip/src/api/api_lib.c
+conn has no recvmbox
+conn->acceptmbox shouldn't exist
+do_write failed to write all bytes
+netconn_write_vectors_partly
+netconn_recv_data
+netconn_new_with_proto_and_callback
+recv_udp must have a pcb argument
+IDF/components/lwip/lwip/src/api/api_msg.c
+recv_udp must have an argument
+recv_udp: recv for wrong pcb!
+invalid conn
+this is for tcp netconns only
+conn must be in state NETCONN_CLOSE
+pcb already closed
+Closing a listen pcb may not fail!
+recv_tcp must have a pcb argument
+recv_tcp must have an argument
+err != ERR_OK unhandled
+recv_tcp: recv for wrong pcb!
+conn != NULL
+unhandled error
+inavlid op_completed_sem
+conn->current_msg == NULL
+conn->pcb.tcp != NULL
+conn->current_msg->msg.w.offset < conn->current_msg->msg.w.len
+conn->current_msg->msg.w.vector_cnt > 0
+lwip_netconn_do_writemore: invalid length!
+err != NULL
+netconn_alloc: undefined netconn_type
+PCB must be deallocated outside this function
+recvmbox must be deallocated before calling this function
+acceptmbox must be deallocated before calling this function
+netconn marked closed
+netconn state error
+msg->conn->current_msg != NULL
+already writing or closing
+msg->msg.w.len != 0
+invalid netconn_type
+msg->msg.sd.shut == NETCONN_SHUT_RD
+lwip_netconn_do_close
+lwip_netconn_do_getaddr
+lwip_netconn_do_write
+lwip_netconn_do_delconn
+netconn_drain
+netconn_free
+netconn_alloc
+recv_tcp
+sent_tcp
+lwip_netconn_do_close_internal
+lwip_netconn_do_writemore
+poll_tcp
+lwip_netconn_err_to_msg
+err_tcp
+recv_udp
+lwip_netconn_is_err_msg
+check that first pbuf can hold size
+IDF/components/lwip/lwip/src/api/netbuf.c
+netbuf_alloc
+i == 0 || s_log_cache[(i - 1) / 2].generation < s_log_cache[i].generation
+/IDF/components/log/log.c
+get_cached_log_level
+esp_log_level_set
+esp_ptr_in_diram_dram((void *)dstart)
+/IDF/components/heap/heap_caps.c
+esp_ptr_in_diram_dram((void *)dend)
+(dstart & 3) == 0
+(dend & 3) == 0
+heap != NULL && "free() target pointer is outside heap areas"
+heap != NULL && "realloc() pointer is outside heap areas"
+old_size > 0
+heap_caps_calloc
+heap_caps_realloc
+heap_caps_free
+heap_caps_realloc_base
+heap_caps_realloc_default
+heap_caps_malloc_default
+dram_alloc_to_iram_addr
+heap_caps_malloc
+heap_size <= HEAP_SIZE_MAX
+/IDF/components/heap/heap_caps_init.c
+heap_idx <= num_heaps
+heap_idx == num_heaps
+SLIST_EMPTY(&registered_heaps)
+heaps_array != NULL
+heap_caps_init
+register_heap
+CORRUPT HEAP: multi_heap.c:%d detected at 0x%08x
+start_ptr
+/IDF/components/heap/multi_heap.c
+heap != NULL
+multi_heap_realloc_impl
+multi_heap_register_impl
+used
+	%p %s size: %x (%p)
+tlsf_add_pool: Memory must be aligned by %u bytes.
+tlsf_add_pool: Memory size must be between %u and %u bytes.
+current && "free list cannot have a null entry"
+/IDF/components/heap/heap_tlsf.c
+block_to_ptr(block) == align_ptr(block_to_ptr(block), ALIGN_SIZE) && "block not aligned properly"
+block_is_free(block) && "block should be free"
+!block_is_free(block_next(block)) && "next block should not be free"
+block_size(block_next(block)) == 0 && "next block size should be zero"
+prev && "prev_free field can not be null"
+next && "next_free field can not be null"
+tlsf_create: Memory must be aligned to %u bytes.
+sizeof(unsigned int) * CHAR_BIT >= control->sl_index_count && "CHAR_BIT less than sl_index_count"
+ALIGN_SIZE == control->small_block_size / control->sl_index_count && "ALIGN_SIZE does not match"
+sl_map && "internal error - second level bitmap is null"
+block_size(block) >= size
+block_is_free(block) && "block must be free"
+block_to_ptr(remaining) == align_ptr(block_to_ptr(remaining), ALIGN_SIZE) && "remaining block not aligned properly"
+block_size(block) == remain_size + size + block_header_overhead
+block_size(remaining) >= block_size_min && "block split with invalid size"
+!block_is_free(block) && "block already marked as free"
+prev && "prev physical block can't be null"
+block_is_free(prev) && "prev block is not free though marked as such"
+!block_is_last(prev) && "previous block can't be last"
+next && "next physical block can't be null"
+!block_is_last(block) && "previous block can't be last"
+!block_is_free(block) && "block must be used"
+block_trim_used
+tlsf_realloc
+block_merge_next
+block_absorb
+block_merge_prev
+tlsf_free
+block_split
+block_trim_free
+search_suitable_block
+block_locate_free
+control_construct
+remove_free_block
+insert_free_block
+CORRUPT HEAP: Bad head at %p. Expected 0x%08x got 0x%08x
+CORRUPT HEAP: Bad tail at %p. Expected 0x%08x got 0x%08x
+head != NULL
+/IDF/components/heap/multi_heap_poisoning.c
+multi_heap_get_allocated_size
+multi_heap_realloc
+multi_heap_free
+reserved[i].start <= reserved[i].end
+/IDF/components/heap/port/memory_layout_utils.c
+reserved[i + 1].start > reserved[i].start
+memory_layout
+E (%u) %s: SOC_RESERVE_MEMORY_REGION region range 0x%08x - 0x%08x overlaps with 0x%08x - 0x%08x
+s_prepare_reserved_regions
+D/IRAM
+PID2IRAM
+PID3IRAM
+PID4IRAM
+PID5IRAM
+PID6IRAM
+PID7IRAM
+PID2DRAM
+PID3DRAM
+PID4DRAM
+PID5DRAM
+PID6DRAM
+PID7DRAM
+SPIRAM
+RTCRAM
+AH? 
+AH?@
+	BH?
+BH? 
+BH?@
+$BH?
+-BH?
+6BH?
+?BH?
+FBH?
+``__2
+???A@CBA@CBDEFD
+result == core_id || result == SPINLOCK_FREE
+/IDF/components/esp_hw_support/include/soc/spinlock.h
+(result == SPINLOCK_FREE) == (lock->count == 0)
+lock->count < 0xFF
+core_id == lock->owner
+lock->count < 0x100
+spinlock_release
+spinlock_acquire
+/IDF/components/esp_hw_support/hw_random.c
+esp_fill_random
+!((vd->flags&VECDESC_FL_SHARED)&&(vd->flags&VECDESC_FL_NONSHARED))
+/IDF/components/esp_hw_support/intr_alloc.c
+svd != NULL
+esp_intr_disable
+esp_intr_free
+is_vect_desc_usable
+find_desc_for_source
+system_api
+E (%u) %s: Base MAC address is NULL
+E (%u) %s: Base MAC must be a unicast MAC
+(size_bits % 8) == 0
+/IDF/components/esp_hw_support/mac_addr.c
+E (%u) %s: Base MAC address from BLK0 of EFUSE CRC error, efuse_crc = 0x%02x; calc_crc = 0x%02x
+E (%u) %s: mac address param is NULL
+E (%u) %s: mac type is incorrect
+esp_efuse_mac_get_default
+"(Cannot use REG_CLR_BIT for DPORT registers use DPORT_REG_CLR_BIT)" && (!((((rtc_io_desc[rtcio_num].reg)) >= 0x3ff00000) && ((rtc_io_desc[rtcio_num].reg)) <= 0x3ff13FFC))
+rtcio_ll_force_hold_disable
+slowclk_cycles < 32767
+/IDF/components/esp_hw_support/port/esp32/rtc_time.c
+rtc_time
+E (%u) %s: slowclk_cycles value too large, possible overflow
+32KHz xtal has been stopped
+E (%u) %s: 32kHz xtal has been stopped
+rtc_clk_cal_internal
+spiram
+E (%u) %s: SPI RAM not initialized
+E (%u) %s: SPI SRAM memory test fail. %d/%d writes failed, first @ %X
+"(Cannot use READ_PERI_REG for DPORT registers use DPORT_READ_PERI_REG)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x80) + (idx << 2))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x80) + (idx << 2))) <= 0x3ff13FFC))
+/IDF/components/esp_hw_support/port/esp32/spiram_psram.c
+"(Cannot use CLEAR_PERI_REG_MASK for DPORT registers use DPORT_CLEAR_PERI_REG_MASK)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x38))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x38))) <= 0x3ff13FFC))
+"(Cannot use CLEAR_PERI_REG_MASK for DPORT registers use DPORT_CLEAR_PERI_REG_MASK)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x34))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x34))) <= 0x3ff13FFC))
+"(Cannot use CLEAR_PERI_REG_MASK for DPORT registers use DPORT_CLEAR_PERI_REG_MASK)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x8))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x8))) <= 0x3ff13FFC))
+"(Cannot use WRITE_PERI_REG for DPORT registers use DPORT_WRITE_PERI_REG)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x20))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x20))) <= 0x3ff13FFC))
+psram
+E (%u) %s: VDDSDIO is not 1.8V
+E (%u) %s: This chip is ESP32-PICO-V3. It does not support PSRAM (disable it in Kconfig)
+E (%u) %s: VDDSDIO is not 3.3V
+E (%u) %s: Not a valid or known package id: %d
+mode < PSRAM_CACHE_MAX && "we don't support any other mode for now."
+"(Cannot use SET_PERI_REG_BITS for DPORT registers use DPORT_SET_PERI_REG_BITS)" && (!((((GPIO_PIN_MUX_REG[psram_io->flash_clk_io])) >= 0x3ff00000) && ((GPIO_PIN_MUX_REG[psram_io->flash_clk_io])) <= 0x3ff13FFC))
+"(Cannot use SET_PERI_REG_BITS for DPORT registers use DPORT_SET_PERI_REG_BITS)" && (!((((GPIO_PIN_MUX_REG[psram_io->psram_clk_io])) >= 0x3ff00000) && ((GPIO_PIN_MUX_REG[psram_io->psram_clk_io])) <= 0x3ff13FFC))
+E (%u) %s: PSRAM ID read error: 0x%08x
+"(Cannot use SET_PERI_REG_MASK for DPORT registers use DPORT_SET_PERI_REG_MASK)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x1C))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x1C))) <= 0x3ff13FFC))
+"(Cannot use SET_PERI_REG_BITS for DPORT registers use DPORT_SET_PERI_REG_BITS)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x14))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x14))) <= 0x3ff13FFC))
+"(Cannot use CLEAR_PERI_REG_MASK for DPORT registers use DPORT_CLEAR_PERI_REG_MASK)" && (!((((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x1C))) >= 0x3ff00000) && ((((0x3ff42000 + (((spi_num)>1) ? (((spi_num)* 0x1000) + 0x20000) : (((~(spi_num)) & 1)* 0x1000 ))) + 0x1C))) <= 0x3ff13FFC))
+psram_cmd_recv_start
+gpio_ll_iomux_func_sel
+psram_gpio_config
+psram_enable
+psram_spi_init
+psram_set_cs_timing
+sar_periph_ctrl
+E (%u) %s: %s called, but s_sar_power_on_cnt == 0
+s_sar_power_release
+Unhandled interrupt %d on cpu %d!
+ERROR
+ESP_FAIL
+ESP_ERR_NO_MEM
+ESP_ERR_INVALID_ARG
+ESP_ERR_INVALID_STATE
+ESP_ERR_INVALID_SIZE
+ESP_ERR_NOT_FOUND
+ESP_ERR_NOT_SUPPORTED
+ESP_ERR_TIMEOUT
+ESP_ERR_INVALID_RESPONSE
+ESP_ERR_INVALID_CRC
+ESP_ERR_INVALID_VERSION
+ESP_ERR_INVALID_MAC
+ESP_ERR_NOT_FINISHED
+ESP_ERR_NVS_BASE
+ESP_ERR_NVS_NOT_INITIALIZED
+ESP_ERR_NVS_NOT_FOUND
+ESP_ERR_NVS_TYPE_MISMATCH
+ESP_ERR_NVS_READ_ONLY
+ESP_ERR_NVS_NOT_ENOUGH_SPACE
+ESP_ERR_NVS_INVALID_NAME
+ESP_ERR_NVS_INVALID_HANDLE
+ESP_ERR_NVS_REMOVE_FAILED
+ESP_ERR_NVS_KEY_TOO_LONG
+ESP_ERR_NVS_PAGE_FULL
+ESP_ERR_NVS_INVALID_STATE
+ESP_ERR_NVS_INVALID_LENGTH
+ESP_ERR_NVS_NO_FREE_PAGES
+ESP_ERR_NVS_VALUE_TOO_LONG
+ESP_ERR_NVS_PART_NOT_FOUND
+ESP_ERR_NVS_NEW_VERSION_FOUND
+ESP_ERR_NVS_XTS_ENCR_FAILED
+ESP_ERR_NVS_XTS_DECR_FAILED
+ESP_ERR_NVS_XTS_CFG_FAILED
+ESP_ERR_NVS_XTS_CFG_NOT_FOUND
+ESP_ERR_NVS_ENCR_NOT_SUPPORTED
+ESP_ERR_NVS_KEYS_NOT_INITIALIZED
+ESP_ERR_NVS_CORRUPT_KEY_PART
+ESP_ERR_NVS_CONTENT_DIFFERS
+ESP_ERR_NVS_WRONG_ENCRYPTION
+ESP_ERR_ULP_BASE
+ESP_ERR_ULP_SIZE_TOO_BIG
+ESP_ERR_ULP_INVALID_LOAD_ADDR
+ESP_ERR_ULP_DUPLICATE_LABEL
+ESP_ERR_ULP_UNDEFINED_LABEL
+ESP_ERR_ULP_BRANCH_OUT_OF_RANGE
+ESP_ERR_OTA_BASE
+ESP_ERR_OTA_PARTITION_CONFLICT
+ESP_ERR_OTA_SELECT_INFO_INVALID
+ESP_ERR_OTA_VALIDATE_FAILED
+ESP_ERR_OTA_SMALL_SEC_VER
+ESP_ERR_OTA_ROLLBACK_FAILED
+ESP_ERR_OTA_ROLLBACK_INVALID_STATE
+ESP_ERR_EFUSE
+ESP_OK_EFUSE_CNT
+ESP_ERR_EFUSE_CNT_IS_FULL
+ESP_ERR_EFUSE_REPEATED_PROG
+ESP_ERR_CODING
+ESP_ERR_NOT_ENOUGH_UNUSED_KEY_BLOCKS
+ESP_ERR_DAMAGED_READING
+ESP_ERR_IMAGE_BASE
+ESP_ERR_IMAGE_FLASH_FAIL
+ESP_ERR_IMAGE_INVALID
+ESP_ERR_WIFI_BASE
+ESP_ERR_WIFI_NOT_INIT
+ESP_ERR_WIFI_NOT_STARTED
+ESP_ERR_WIFI_NOT_STOPPED
+ESP_ERR_WIFI_IF
+ESP_ERR_WIFI_MODE
+ESP_ERR_WIFI_STATE
+ESP_ERR_WIFI_CONN
+ESP_ERR_WIFI_NVS
+ESP_ERR_WIFI_MAC
+ESP_ERR_WIFI_SSID
+ESP_ERR_WIFI_PASSWORD
+ESP_ERR_WIFI_TIMEOUT
+ESP_ERR_WIFI_WAKE_FAIL
+ESP_ERR_WIFI_WOULD_BLOCK
+ESP_ERR_WIFI_NOT_CONNECT
+ESP_ERR_WIFI_POST
+ESP_ERR_WIFI_INIT_STATE
+ESP_ERR_WIFI_STOP_STATE
+ESP_ERR_WIFI_NOT_ASSOC
+ESP_ERR_WIFI_TX_DISALLOW
+ESP_ERR_WIFI_DISCARD
+ESP_ERR_WIFI_REGISTRAR
+ESP_ERR_WIFI_WPS_TYPE
+ESP_ERR_WIFI_WPS_SM
+ESP_ERR_ESPNOW_BASE
+ESP_ERR_ESPNOW_NOT_INIT
+ESP_ERR_ESPNOW_ARG
+ESP_ERR_ESPNOW_NO_MEM
+ESP_ERR_ESPNOW_FULL
+ESP_ERR_ESPNOW_NOT_FOUND
+ESP_ERR_ESPNOW_INTERNAL
+ESP_ERR_ESPNOW_EXIST
+ESP_ERR_ESPNOW_IF
+ESP_ERR_DPP_FAILURE
+ESP_ERR_DPP_TX_FAILURE
+ESP_ERR_DPP_INVALID_ATTR
+ESP_ERR_MESH_BASE
+ESP_ERR_MESH_WIFI_NOT_START
+ESP_ERR_MESH_NOT_INIT
+ESP_ERR_MESH_NOT_CONFIG
+ESP_ERR_MESH_NOT_START
+ESP_ERR_MESH_NOT_SUPPORT
+ESP_ERR_MESH_NOT_ALLOWED
+ESP_ERR_MESH_NO_MEMORY
+ESP_ERR_MESH_ARGUMENT
+ESP_ERR_MESH_EXCEED_MTU
+ESP_ERR_MESH_TIMEOUT
+ESP_ERR_MESH_DISCONNECTED
+ESP_ERR_MESH_QUEUE_FAIL
+ESP_ERR_MESH_QUEUE_FULL
+ESP_ERR_MESH_NO_PARENT_FOUND
+ESP_ERR_MESH_NO_ROUTE_FOUND
+ESP_ERR_MESH_OPTION_NULL
+ESP_ERR_MESH_OPTION_UNKNOWN
+ESP_ERR_MESH_XON_NO_WINDOW
+ESP_ERR_MESH_INTERFACE
+ESP_ERR_MESH_DISCARD_DUPLICATE
+ESP_ERR_MESH_DISCARD
+ESP_ERR_MESH_VOTING
+ESP_ERR_MESH_XMIT
+ESP_ERR_MESH_QUEUE_READ
+ESP_ERR_MESH_PS
+ESP_ERR_MESH_RECV_RELEASE
+ESP_ERR_ESP_NETIF_BASE
+ESP_ERR_ESP_NETIF_INVALID_PARAMS
+ESP_ERR_ESP_NETIF_IF_NOT_READY
+ESP_ERR_ESP_NETIF_DHCPC_START_FAILED
+ESP_ERR_ESP_NETIF_DHCP_ALREADY_STARTED
+ESP_ERR_ESP_NETIF_DHCP_ALREADY_STOPPED
+ESP_ERR_ESP_NETIF_NO_MEM
+ESP_ERR_ESP_NETIF_DHCP_NOT_STOPPED
+ESP_ERR_ESP_NETIF_DRIVER_ATTACH_FAILED
+ESP_ERR_ESP_NETIF_INIT_FAILED
+ESP_ERR_ESP_NETIF_DNS_NOT_CONFIGURED
+ESP_ERR_ESP_NETIF_MLD6_FAILED
+ESP_ERR_ESP_NETIF_IP6_ADDR_FAILED
+ESP_ERR_ESP_NETIF_DHCPS_START_FAILED
+ESP_ERR_FLASH_BASE
+ESP_ERR_FLASH_OP_FAIL
+ESP_ERR_FLASH_OP_TIMEOUT
+ESP_ERR_FLASH_NOT_INITIALISED
+ESP_ERR_FLASH_UNSUPPORTED_HOST
+ESP_ERR_FLASH_UNSUPPORTED_CHIP
+ESP_ERR_FLASH_PROTECTED
+ESP_ERR_HTTP_BASE
+ESP_ERR_HTTP_MAX_REDIRECT
+ESP_ERR_HTTP_CONNECT
+ESP_ERR_HTTP_WRITE_DATA
+ESP_ERR_HTTP_FETCH_HEADER
+ESP_ERR_HTTP_INVALID_TRANSPORT
+ESP_ERR_HTTP_CONNECTING
+ESP_ERR_HTTP_EAGAIN
+ESP_ERR_HTTP_CONNECTION_CLOSED
+ESP_ERR_ESP_TLS_BASE
+ESP_ERR_ESP_TLS_CANNOT_RESOLVE_HOSTNAME
+ESP_ERR_ESP_TLS_CANNOT_CREATE_SOCKET
+ESP_ERR_ESP_TLS_UNSUPPORTED_PROTOCOL_FAMILY
+ESP_ERR_ESP_TLS_FAILED_CONNECT_TO_HOST
+ESP_ERR_ESP_TLS_SOCKET_SETOPT_FAILED
+ESP_ERR_ESP_TLS_CONNECTION_TIMEOUT
+ESP_ERR_ESP_TLS_SE_FAILED
+ESP_ERR_ESP_TLS_TCP_CLOSED_FIN
+ESP_ERR_MBEDTLS_CERT_PARTLY_OK
+ESP_ERR_MBEDTLS_CTR_DRBG_SEED_FAILED
+ESP_ERR_MBEDTLS_SSL_SET_HOSTNAME_FAILED
+ESP_ERR_MBEDTLS_SSL_CONFIG_DEFAULTS_FAILED
+ESP_ERR_MBEDTLS_SSL_CONF_ALPN_PROTOCOLS_FAILED
+ESP_ERR_MBEDTLS_X509_CRT_PARSE_FAILED
+ESP_ERR_MBEDTLS_SSL_CONF_OWN_CERT_FAILED
+ESP_ERR_MBEDTLS_SSL_SETUP_FAILED
+ESP_ERR_MBEDTLS_SSL_WRITE_FAILED
+ESP_ERR_MBEDTLS_PK_PARSE_KEY_FAILED
+ESP_ERR_MBEDTLS_SSL_HANDSHAKE_FAILED
+ESP_ERR_MBEDTLS_SSL_CONF_PSK_FAILED
+ESP_ERR_MBEDTLS_SSL_TICKET_SETUP_FAILED
+ESP_ERR_WOLFSSL_SSL_SET_HOSTNAME_FAILED
+ESP_ERR_WOLFSSL_SSL_CONF_ALPN_PROTOCOLS_FAILED
+ESP_ERR_WOLFSSL_CERT_VERIFY_SETUP_FAILED
+ESP_ERR_WOLFSSL_KEY_VERIFY_SETUP_FAILED
+ESP_ERR_WOLFSSL_SSL_HANDSHAKE_FAILED
+ESP_ERR_WOLFSSL_CTX_SETUP_FAILED
+ESP_ERR_WOLFSSL_SSL_SETUP_FAILED
+ESP_ERR_WOLFSSL_SSL_WRITE_FAILED
+ESP_ERR_HTTPS_OTA_BASE
+ESP_ERR_HTTPS_OTA_IN_PROGRESS
+ESP_ERR_PING_BASE
+ESP_ERR_PING_INVALID_PARAMS
+ESP_ERR_PING_NO_MEM
+ESP_ERR_HTTPD_BASE
+ESP_ERR_HTTPD_HANDLERS_FULL
+ESP_ERR_HTTPD_HANDLER_EXISTS
+ESP_ERR_HTTPD_INVALID_REQ
+ESP_ERR_HTTPD_RESULT_TRUNC
+ESP_ERR_HTTPD_RESP_HDR
+ESP_ERR_HTTPD_RESP_SEND
+ESP_ERR_HTTPD_ALLOC_MEM
+ESP_ERR_HTTPD_TASK
+ESP_ERR_HW_CRYPTO_BASE
+ESP_ERR_HW_CRYPTO_DS_HMAC_FAIL
+ESP_ERR_HW_CRYPTO_DS_INVALID_KEY
+ESP_ERR_HW_CRYPTO_DS_INVALID_DIGEST
+ESP_ERR_HW_CRYPTO_DS_INVALID_PADDING
+ESP_ERR_MEMPROT_BASE
+ESP_ERR_MEMPROT_MEMORY_TYPE_INVALID
+ESP_ERR_MEMPROT_SPLIT_ADDR_INVALID
+ESP_ERR_MEMPROT_SPLIT_ADDR_OUT_OF_RANGE
+ESP_ERR_MEMPROT_SPLIT_ADDR_UNALIGNED
+ESP_ERR_MEMPROT_UNIMGMT_BLOCK_INVALID
+ESP_ERR_MEMPROT_WORLD_INVALID
+ESP_ERR_MEMPROT_AREA_INVALID
+a^H?
+j^H?
+y^H?
+^H?	
+	_H?
+5_H?
+I_H?
+^_H?
+o_H?
+"`H?	
+<`H?
+U`H?
+k`H?
+*aH?
+FaH?
+aaH?
+&bH?
+?bH?
+]bH?
+ybH?
+!cH?
+;cH?
+WcH?
+zcH?
+.dH?
+GdH?
+]dH?
+odH?
+dH?	0
+ eH?
+2eH?
+HeH?
+]eH?
+teH?
+fH?30
+-fH?40
+DfH?50
+ZfH?d0
+nfH?e0
+fH?f0
+fH?g0
+fH?h0
+fH?i0
+fH?j0
+fH?k0
+gH?l0
+/gH?
+CgH?
+ZgH?
+sgH?
+/hH?	@
+EhH?
+]hH?
+rhH?
+*iH?
+EiH?
+\iH?
+{iH?
+0jH?
+OjH?
+tjH?
+jH?	P
+%kH?
+CkH?
+hkH?
+-lH?
+LlH?
+klH?
+-mH?
+AmH?
+`mH?
+umH?
+:nH?
+]nH?
+wnH?
+-oH?
+\oH?
+6pH?
+ZpH?1
+pH?2
+pH?3
+pH?4
+qH?5
+*qH?6
+OqH?7
+pqH?8
+)rH?
+<rH?
+XrH?
+urH?
+:sH?
+[sH?
+(tH?
+MtH?
+stH?
+tH?esp_timer
+ETSTimer
+esp_timer_create(&create_args, (esp_timer_handle_t*)&(ptimer->timer_arg))
+timer_initialized(ptimer)
+/IDF/components/esp_timer/src/ets_timer_legacy.c
+esp_timer_start_once(ESP_TIMER(ptimer), time_us)
+esp_timer_start_periodic(ESP_TIMER(ptimer), time_us)
+ets_timer_arm
+ets_timer_arm_us
+ets_timer_setfn
+apb_ticks_per_us >= 3 && "divider value too low"
+/IDF/components/esp_timer/src/esp_timer_impl_lac.c
+apb_ticks_per_us % TICKS_PER_US == 0 && "APB frequency (in MHz) should be divisible by TICK_PER_US"
+esp_timer_impl
+E (%u) %s: esp_intr_alloc failed (0x%0x)
+esp_intr_enable(s_timer_interrupt_handle)
+esp_timer_impl_init
+esp_timer_impl_update_apb_freq
+( uint32_t ) p >= frame->a1
+/IDF/components/freertos/port/xtensa/port.c
+lock
+/IDF/components/esp_hw_support/include/soc/spinlock.h
+result == core_id || result == SPINLOCK_FREE
+(result == SPINLOCK_FREE) == (lock->count == 0)
+lock->count < 0xFF
+core_id == lock->owner
+lock->count < 0x100
+***ERROR*** A stack overflow in task 
+ has been detected.
+spinlock_release
+spinlock_acquire
+pxPortInitialiseStack
+esp_task_wdt_init(CONFIG_ESP_TASK_WDT_TIMEOUT_S, true)
+esp_task_wdt_add(idle_0)
+main
+/IDF/components/freertos/port/port_common.c
+pxTCBBufferTemp != NULL
+pxStackBufferTemp != NULL
+vApplicationGetTimerTaskMemory
+vApplicationGetIdleTaskMemory
+main_task
+esp_startup_start_app_common
+pxEventGroupBuffer
+/IDF/components/freertos/event_groups.c
+xSize == sizeof( EventGroup_t )
+xEventGroup
+( uxBitsToWaitFor & 0xff000000UL ) == 0
+uxBitsToWaitFor != 0
+!( ( xTaskGetSchedulerState() == ( ( BaseType_t ) 0 ) ) && ( xTicksToWait != 0 ) )
+( uxBitsToClear & 0xff000000UL ) == 0
+( uxBitsToSet & 0xff000000UL ) == 0
+pxTasksWaitingForBits->xListEnd.pxNext != ( const ListItem_t * ) &( pxTasksWaitingForBits->xListEnd )
+vEventGroupDelete
+xEventGroupSetBits
+xEventGroupClearBits
+xEventGroupWaitBits
+pxQueueSetContainer
+/IDF/components/freertos/queue.c
+pxQueueSetContainer->uxMessagesWaiting < pxQueueSetContainer->uxLength
+pxQueue
+uxQueueLength > ( UBaseType_t ) 0
+pxStaticQueue != ((void *)0)
+!( ( pucQueueStorage != ((void *)0) ) && ( uxItemSize == 0 ) )
+!( ( pucQueueStorage == ((void *)0) ) && ( uxItemSize != 0 ) )
+xSize == sizeof( Queue_t )
+( uxItemSize == 0 ) || ( uxQueueLength == ( xQueueSizeInBytes / uxItemSize ) )
+( sizeof( Queue_t ) + xQueueSizeInBytes ) > xQueueSizeInBytes
+uxMaxCount != 0
+uxInitialCount <= uxMaxCount
+!( ( pvItemToQueue == ((void *)0) ) && ( pxQueue->uxItemSize != ( UBaseType_t ) 0U ) )
+!( ( xCopyPosition == ( ( BaseType_t ) 2 ) ) && ( pxQueue->uxLength != 1 ) )
+pxQueue->pcHead != ((void *)0) || pxQueue->u.xSemaphore.xMutexHolder == ((void *)0) || pxQueue->u.xSemaphore.xMutexHolder == xTaskGetCurrentTaskHandle()
+pxMutex
+pxQueue->uxItemSize == 0
+!( ( pxQueue->pcHead == ((void *)0) ) && ( pxQueue->u.xSemaphore.xMutexHolder != ((void *)0) ) )
+( pxQueue )
+!( ( ( pvBuffer ) == ((void *)0) ) && ( ( pxQueue )->uxItemSize != ( UBaseType_t ) 0U ) )
+!( ( pvBuffer == ((void *)0) ) && ( pxQueue->uxItemSize != ( UBaseType_t ) 0U ) )
+vQueueDelete
+uxQueueMessagesWaiting
+xQueueReceiveFromISR
+xQueuePeek
+xQueueSemaphoreTake
+xQueueReceive
+xQueueGiveFromISR
+xQueueGenericSendFromISR
+prvNotifyQueueSetContainer
+xQueueGenericSend
+xQueueCreateCountingSemaphore
+xQueueCreateCountingSemaphoreStatic
+xQueueTakeMutexRecursive
+xQueueGiveMutexRecursive
+xQueueGenericCreate
+xQueueGenericCreateStatic
+xQueueGenericReset
+pxTCB
+/IDF/components/freertos/tasks.c
+pxTCB->ucStaticallyAllocated == ( ( uint8_t ) 2 )
+xPortCheckValidTCBMem(pxTaskBuffer)
+xPortcheckValidStackMem(pxStackBuffer)
+(xCoreID>=0 && xCoreID<2) || (xCoreID==( 0x7FFFFFFF ))
+xSize == sizeof( TCB_t )
+cpuid < 2
+( xIdleTaskHandle[cpuid] != ((void *)0) )
+( ( ( ( pxDelayedTaskList )->uxNumberOfItems == ( UBaseType_t ) 0 ) ? ( ( BaseType_t ) 1 ) : ( ( BaseType_t ) 0 ) ) )
+xTaskScheduled == pdTRUE
+pxEventList
+pxUnblockedTCB
+pxTimeOut
+pxTicksToWait
+( uxNewPriority < ( 25 ) )
+suspended == 0
+xTaskGetSchedulerState() != ( ( BaseType_t ) 0 )
+xTaskGetSchedulerState() != ( ( BaseType_t ) 2 )
+xNextTaskUnblockTime >= xTickCount
+pxTCB == pxCurrentTCB[xPortGetCoreID()]
+pxTCB->uxMutexesHeld
+pxTCB != pxCurrentTCB[xPortGetCoreID()]
+uxIndexToWait < 1
+uxIndexToNotify < 1
+xTaskToNotify
+pxTCB->ulNotifiedValue[ uxIndexToNotify ] == ~0UL
+( ( &( pxTCB->xEventListItem ) )->pvContainer ) == ((void *)0)
+/IDF/components/freertos/esp_additions/private_include/freertos_tasks_c_additions.h
+IDLE
+xReturn != ( -1 )
+prvTaskPriorityRaise
+vTaskGenericNotifyGiveFromISR
+ulTaskGenericNotifyTake
+vTaskPriorityDisinheritAfterTimeout
+xTaskPriorityDisinherit
+xTaskCheckForTimeOut
+vTaskRemoveFromUnorderedEventList
+xTaskRemoveFromEventList
+vTaskPlaceOnEventListRestricted
+vTaskPlaceOnUnorderedEventList
+vTaskPlaceOnEventList
+taskSelectHighestPriorityTaskSMP
+xTaskIncrementTick
+xTaskGetIdleTaskHandleForCPU
+pcTaskGetName
+xTaskResumeAll
+vTaskStartScheduler
+vTaskSuspend
+vTaskPrioritySet
+vTaskDelay
+prvDeleteTCB
+prvDeleteTLS
+vTaskDelete
+xTaskCreateStaticPinnedToCore
+( xTimerPeriodInTicks > 0 )
+/IDF/components/freertos/timers.c
+Tmr Svc
+xReturn
+xTimer
+xResult
+( pxTimer->xTimerPeriodInTicks > 0 )
+xTimerGenericCommand
+prvProcessReceivedCommands
+prvProcessExpiredTimer
+prvSwitchTimerLists
+xTimerCreateTimerTask
+h != ((void *)0)
+/IDF/components/newlib/locks.c
+lock != NULL && "Uninitialized lock used"
+xQueueGetMutexHolder( ( h ) ) == ((void *)0)
+handle == (SemaphoreHandle_t) &s_common_mutex
+handle == (SemaphoreHandle_t) &s_common_recursive_mutex
+esp_newlib_locks_init
+check_lock_nonzero
+lock_release_generic
+lock_acquire_generic
+_lock_close
+/IDF/components/cxx/cxx_guards.cpp
+g->pending && "tried to release a guard which wasn't acquired"
+!g->ready && "tried to abort a guard which is ready"
+g->pending && "tried to release a guard which is not acquired"
+void __cxa_guard_abort(__cxxabiv1::__guard*)
+void __cxa_guard_release(__cxxabiv1::__guard*)
+void wait_for_guard_obj(guard_t*)
+int __cxa_guard_acquire(__cxxabiv1::__guard*)
+try_heap_caps_add_region(mem_start, mem_end)
+IDF/components/bt/controller/esp32/bt.c
+esp_bt_controller_mem_release
+xSemaphoreGive(prov_ctx_lock) == pdTRUE
+/IDF/components/wifi_provisioning/src/manager.c
+wifi_prov_mgr
+E (%u) %s: Failed to post event %d to default event loop
+xSemaphoreTake(prov_ctx_lock, portMAX_DELAY) == pdTRUE
+E (%u) %s: Provisioning manager not initialized
+E (%u) %s: Failed to get count of scanned APs
+E (%u) %s: Failed to allocate memory for AP list
+E (%u) %s: Failed to get scanned AP records
+E (%u) %s: Failed to start scan
+E (%u) %s: STA Disconnected
+E (%u) %s: Disconnect reason : %d
+E (%u) %s: STA Auth Error
+E (%u) %s: STA AP Not found
+E (%u) %s: Failed to post event WIFI_PROV_END
+prov_stop_task
+E (%u) %s: Failed to create prov_stop_task!
+E (%u) %s: Failed to post event WIFI_PROV_DEINIT
+prov_stop_task
+wifi_prov_mgr_event_handler_internal
+wifi_prov_mgr_stop_service
+wifi_prov_mgr_deinit
+execute_event_cb
+WIFI_PROV_EVENT
+arduino-esp32
+E (%u) %s: FD %d must be <%d.
+E (%u) %s: Inconsistent list
+/./components/esp_littlefs/src/esp_littlefs.c
+E (%u) %s: Failed to unmount.
+E (%u) %s: Failed to format filesystem
+E (%u) %s: Failed to re-mount filesystem
+pdir
+E (%u) %s: dir struct could not be malloced
+E (%u) %s: dir path name could not be malloced
+E (%u) %s: Invalid mode
+efs->fd_count < UINT16_MAX
+efs->cache_size < UINT16_MAX
+E (%u) %s: Unable to allocate file cache
+E (%u) %s: Unable to allocate FD
+E (%u) %s: Error readdir_r
+E (%u) %s: FD must be <%d.
+E (%u) %s: Failed to unlink path "%s". Has open FD.
+E (%u) %s: Cannot rename; src "%s" is open.
+E (%u) %s: Cannot rename; dst "%s" is open.
+partition_label
+E (%u) %s: Partition was never registered.
+E (%u) %s: Failed to unregister "%s"
+E (%u) %s: Failed to unregister "0x%08X"
+E (%u) %s: Failed to initialize to format.
+E (%u) %s: Error obtaining context.
+_efs_lock
+E (%u) %s: No more free partitions available.
+E (%u) %s: max mounted partitions reached
+E (%u) %s: Partition already used
+E (%u) %s: partition "%s" could not be found
+E (%u) %s: No partition specified in configuration
+E (%u) %s: LITTLEFS_PAGE_SIZE is not multiple of flash chip page size (%u)
+E (%u) %s: mutex lock could not be created
+E (%u) %s: littlefs could not be malloced
+E (%u) %s: format failed
+E (%u) %s: mount failed, %s (%i)
+E (%u) %s: FS grow failed, %s (%i)
+conf->base_path
+E (%u) %s: Failed to initialize LittleFS
+E (%u) %s: Unable to find partition "%s"
+E (%u) %s: Unable to find partition "0x%08X"
+E (%u) %s: Failed to register Littlefs to "%s"
+esp_littlefs_format_partition
+format_from_efs
+esp_littlefs_format
+esp_littlefs_take_efs_lock
+esp_littlefs_allocate_fd
+vfs_littlefs_stat
+vfs_littlefs_unlink
+vfs_littlefs_readdir
+vfs_littlefs_readdir_r
+vfs_littlefs_telldir
+vfs_littlefs_seekdir
+vfs_littlefs_closedir
+vfs_littlefs_utime
+esp_vfs_littlefs_register
+E (%u) %s: failed to read addr %08x, size %08x, err %d
+E (%u) %s: failed to write addr %08x, size %08x, err %d
+E (%u) %s: failed to erase addr %08x, size %08x, err %d
+QkkXa
+esp_littlefs
+!lfs->block_count || block < lfs->block_count
+/./components/esp_littlefs/src/littlefs/lfs.c
+err <= 0
+lfs_tag_size(lfs->gstate.tag) > 0x000 || orphans >= 0
+lfs_tag_size(lfs->gstate.tag) < 0x1ff || orphans <= 0
+sp < 3
+pcache->block < lfs->block_count
+block == ((lfs_block_t)-2) || block < lfs->block_count
+off + size <= lfs->cfg->block_size
+pcache->block == ((lfs_block_t)-1)
+E (%u) %s: %s:%d:error: Corrupted dir pair at {0x%x, 0x%x}%s
+lfs->cfg->read_size != 0
+lfs->cfg->prog_size != 0
+lfs->cfg->cache_size != 0
+lfs->cfg->cache_size % lfs->cfg->read_size == 0
+lfs->cfg->cache_size % lfs->cfg->prog_size == 0
+lfs->cfg->block_size % lfs->cfg->cache_size == 0
+lfs->cfg->block_size >= 128
+lfs->cfg->block_cycles != 0
+lfs->cfg->lookahead_size > 0
+lfs->cfg->lookahead_size % 8 == 0 && (uintptr_t)lfs->cfg->lookahead_buffer % 4 == 0
+lfs->cfg->name_max <= 255
+lfs->cfg->file_max <= 2147483647
+lfs->cfg->attr_max <= 1022
+lfs->cfg->metadata_max <= lfs->cfg->block_size
+E (%u) %s: %s:%d:error: No more free space %u%s
+commit.off % lfs->cfg->prog_size == 0
+(file->flags & LFS_O_WRONLY) == LFS_O_WRONLY
+dir->count > 0
+!(hasparent && err == LFS_ERR_NOENT)
+lfs_tag_type3(lfs->gdisk.tag) == LFS_TYPE_DELETE
+block_count >= lfs->block_count
+cfg->block_count != 0
+E (%u) %s: %s:%d:error: Invalid version v%hu.%hu != v%hu.%hu%s
+E (%u) %s: %s:%d:error: Unsupported name_max (%u > %u)%s
+E (%u) %s: %s:%d:error: Unsupported file_max (%u > %u)%s
+E (%u) %s: %s:%d:error: Unsupported attr_max (%u > %u)%s
+E (%u) %s: %s:%d:error: Invalid block count (%u != %u)%s
+E (%u) %s: %s:%d:error: Invalid block size (%u != %u)%s
+!lfs_mlist_isopen(lfs->mlist, (struct lfs_mlist*)file)
+(file->flags & LFS_O_RDONLY) == LFS_O_RDONLY
+!lfs_mlist_isopen(lfs->mlist, (struct lfs_mlist*)dir)
+lfs_dir_open
+lfs_file_rawtruncate
+lfs_file_truncate
+lfs_file_seek
+lfs_file_rawwrite
+lfs_file_write
+lfs_file_rawread
+lfs_file_read
+lfs_file_sync
+lfs_file_close
+lfs_file_open
+lfs_init
+lfs_rawformat
+lfs_fs_rawgrow
+lfs_fs_preporphans
+lfs_dir_compact
+lfs_bd_sync
+lfs_dir_traverse
+lfs_dir_relocatingcommit
+lfs_bd_flush
+lfs_bd_prog
+lfs_bd_erase
+lfs_dir_orphaningcommit
+lfs_bd_read
+lfs_fs_demove
+?blk >= 0 && blk < EFUSE_BLK_MAX
+/IDF/components/efuse/src/esp_efuse_utility.c
+num_reg <= (range_read_addr_blocks[blk].end - range_read_addr_blocks[blk].start) / sizeof(uint32_t)
+"(Cannot use REG_READ for DPORT registers use DPORT_REG_READ)" && (!((((addr_wr_reg)) >= 0x3ff00000) && ((addr_wr_reg)) <= 0x3ff13FFC))
+efuse
+E (%u) %s: Range of data does not match the coding scheme
+bits_counter <= req_size
+"(Cannot use REG_READ for DPORT registers use DPORT_REG_READ)" && (!((((range_read_addr_blocks[blk].start + num_reg * 4)) >= 0x3ff00000) && ((range_read_addr_blocks[blk].start + num_reg * 4)) <= 0x3ff13FFC))
+esp_efuse_utility_read_reg
+esp_efuse_utility_process
+start != ((void *)0)
+/IDF/components/espcoredump/src/core_dump_common.c
+esp_core_dump_get_user_ram_info
+checksum_size <= 32
+/IDF/components/espcoredump/src/core_dump_flash.c
+Calculated checksum
+Image checksum
+esp_core_dump_image_check
+CORE
+ESP_CORE_DUMP_INFO
+EXTRA_INFO
+elf_write_core_dump_info
+elf_write_core_dump_user_data
+elf_add_segment
+elf_save_task
+elf_write_segment_header
+elf_process_note_segment
+elf_write_note
+elf_add_note
+elf_process_tasks_regs
+elf_write_tasks_data
+elf_write_file_header
+esp_core_dump_do_write_elf_pass
+esp_core_dump_write_elf
+stk_paddr != ((void *)0) && stk_vaddr != ((void *)0)
+/IDF/components/espcoredump/src/port/xtensa/core_dump_port.c
+task != ((void *)0) && reg_dump != ((void *)0)
+esp_core_dump_get_task_regs_dump
+esp_core_dump_get_stack
+cks_ctx
+/IDF/components/espcoredump/src/core_dump_checksum.c
+cks_ctx != ((void *)0) || chs_ptr == ((void *)0)
+checksum != ((void *)0)
+esp_core_dump_print_checksum
+esp_core_dump_checksum_finish
+esp_core_dump_checksum_update
+phy_init
+E (%u) %s: %s: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+cal_version
+cal_mac
+esp_efuse_mac_get_default(sta_mac)
+IDF/components/esp_phy/src/phy_init.c
+E (%u) %s: %s: calibration data MAC check failed: expected %02x:%02x:%02x:%02x:%02x:%02x, found %02x:%02x:%02x:%02x:%02x:%02x
+cal_data
+E (%u) %s: %s: failed to get cal_data(0x%x)
+E (%u) %s: %s: store calibration data failed(0x%x)
+E (%u) %s: %s: store calibration mac failed(0x%x)
+E (%u) %s: %s: store calibration version failed(0x%x)
+E (%u) %s: %s: store calibration nvs commit failed(0x%x)
+E (%u) %s: failed to allocate memory for RF calibration data
+esp_phy_load_cal_and_init
+store_cal_data_to_nvs_handle
+load_cal_data_from_nvs_handle
+esp_phy_load_cal_data_from_nvs
+NHB<84
+Init Counter
+Group key expansion
+IGTK key expansion
+SAE Hunting and Pecking
+SAE Hash to Element
+SAE Hash to Element u1 P1
+SAE Hash to Element u2 P2
+SAE KCK and PMK
+bc1E
+1/?cz&!t
+5mmQ
+vb^~
+I(fQ
+z|;A
+LA\>Up
+[^H_JI
+2cV]8
+h^j@GPm|_}
+.2!Zd
+H:XV`
+P~o]
+S<&A
+w!FF
+P~o]
+~Tb2
+/HK,
+zA0u
+u	Z}wSn
+ ( &
+M3[E
+tjFi
+p<5a
+,f>'
+xj)9
+=Mk`
+]o,&
+vr8^T:l)U
+U8*T
+^1kW3
+=*\\E)
+U#C9
+DPV2A
+I0$r
+SHA1
+SHA224
+SHA256
+SHA384
+SHA512
+x->n >= num_words
+/IDF/components/mbedtls/port/esp32/bignum.c
+mem_block_to_mpi
+vRQ>
+8STs
+LwH'
+D7q/;M
++Yo,
+&\8!
+* qW
+LwH'
+L*~e
+Dlnew_engine != NULL
+/IDF/components/mbedtls/port/sha/parallel_engine/sha.c
+engines_in_use <= 3
+uxSemaphoreGetCount(engine_state) == 0 && "SHA engine should be locked"
+esp_sha_block
+esp_sha_read_digest_state
+sha_get_engine_state
+esp_sha_lock_engine_common
+Invalid coexist adapter function md5, internal: %s, idf: %s
+coexist adapter function is NULL
+coexist adapter function version error! Version %x is expected, but it is %x
+coexist adapter function magic error! Magic %x is expected, but it is %x
+9da3695
+1ba8b6a
+coexist_core.c
+coexist_arbit.c
+OS adapter function is NULL
+OS adapter function version error! Version %d is expected, but it is %x
+OS adapter function magic error! Magic %d is expected, but it is %x
+Invalid OSI esp_wifi_os_adapter.h md5, internal: %s, idf: %s
+Invalid WiFi esp_wifi_crypto_types.h md5, internal: %s, idf: %s
+Invalid WiFi esp_wifi_types.h md5, internal: %s, idf: %s
+Invalid WiFi esp_wifi.h md5, internal: %s, idf: %s
+config is NULL
+WIFI_MESH_EVENT
+b50697a
+8308ba4
+26681ce
+05c2f7f
+ieee80211_crypto.c
+%c (%d) %s:
+bcn/probe
+mgmt
+amsdu
+action
+deauth
+assoc
+ap_tx
+sta_tx
+reorder
+ps_uc1
+psq_uc
+psq_mc
+psq_tx
+ieee80211_hostap.c
+ieee80211_ht.c
+ieee80211_input.c
+group cipher suite
+pairwise cipher suite count
+pairwise cipher suite
+AKM suite count
+AKM suite
+PMKID count
+PMKID list
+Group Mgmt cipher suite
+ieee80211_ioctl.c
+enabled
+disabled
+wpa_crypto_funcs_init
+opmode
+sta.ssid
+sta.authmode
+sta.pswd
+sta.pmk
+sta.chan
+auto.conn
+bssid.set
+sta.bssid
+sta.lis_intval
+sta.phym
+sta.phybw
+sta.apsw
+sta.apinfo
+sta.scan_method
+sta.sort_method
+sta.minrssi
+sta.minauth
+sta.pmf_e
+sta.pmf_r
+sta.btm_e
+sta.rrm_e
+sta.mbo_e
+ap.ssid
+ap.passwd
+ap.pmk
+ap.chan
+ap.authmode
+ap.hidden
+ap.max.conn
+bcn.interval
+ap.phym
+ap.phybw
+ap.sndchan
+ap.pmf_e
+ap.pmf_r
+ap.p_cipher
+lorate
+country
+ap.ftm_r
+sta.trans_d
+sta.sae_h2e
+sta.bss_retry
+ap.pmk_info
+ESP_%02X%02X%02X
+nvs.net80211
+@ieee80211_output.c
+lrbg
+lrbgn
+ieee80211_phy.c
+@ieee80211_scan.c
+unknown
+from beacon
+from user
+ieee80211_sta.c
+scan
+sleep
+H?ieee80211_supplicant.c
+Invalid supplicant md5, internal: %s, idf: %s
+25ec311
+ieee80211_send_beacon
+ieee80211_hostap_handle
+ieee80211_timer_connect
+ieee80211_scan_inter_chan
+ieee80211_scan_enter_op_chan
+ieee80211_csa
+ieee80211_probe_send
+ieee80211_beacon
+ieee80211_handshake
+ieee80211_chm_dwell
+ieee80211_auth
+ieee80211_assoc
+ieee80211_sta_try_sa_query
+ieee80211_sta_sa_query_timeout
+ieee80211_sta_retry_assoc
+ieee80211_coexist
+wl_chm.c
+wl_cnx.c
+active
+passive
+BW20
+WEP-40
+WEP-104
+Open Auth
+WPA-PSK
+WPA2-ENT
+WPA2-PSK
+WPA2-CCKM
+WPA3-SAE
+WAPI-PSK
+WAPI-CERT
+H?ieee80211_action.c
+6\6\6\6\
+lmac.c
+@lmacTxDone
+lmacTxFrame
+lmacProcessTxError
+lmacProcessTxRtsError
+lmacProcessAckTimeout
+lmacProcessCtsTimeout
+lmacProcessLongRetryFail
+lmacProcessShortRetryFail
+lmacProcessTxComplete
+lmacProcessCollision
+lmacEndFrameExchangeSequence
+lmacDiscardFrameExchangeSequence
+lmacProcessTxSuccess
+@trc.c
+rcReachRetryLimit
+rcGetRate
+rcGetAmpduSched
+wdev.c
+wDevProcessDirtyBuf
+wDev_AppendRxBlocks
+wdevProcessRxSucDataAll
+wDev_ProcessRxSucData
+sc_sniffer.c
+smartconfig errno %d@%s %u
+E (%d) %s: sc:malloc err:%s,%d
+E (%d) %s: promis scan ret %d
+E (%d) %s: malloc err %s %d
+E (%d) %s: malloc Err %s %d
+I (%d) %s: Start to find channel...
+I (%d) %s: scan status %d
+I (%d) %s: smartconfig restart
+E (%d) %s: config is NULL
+E (%d) %s: get mode err
+E (%d) %s: sys mode:%d
+E (%d) %s: smartconfig busy
+I (%d) %s: SC version: %s
+E (%d) %s: set promiscuous fail
+E (%d) %s: Smartconfig type is not ESP_TOUCH_V2
+I (%d) %s: Reserved data length:%d
+misc
+St9bad_alloc
+H?St9exception
+H?St20bad_array_new_length
+@__gnu_cxx::__concurrence_lock_error
+__gnu_cxx::__concurrence_unlock_error
+N9__gnu_cxx24__concurrence_lock_errorE
+H?N9__gnu_cxx26__concurrence_unlock_errorE
+@std::bad_alloc
+@std::bad_array_new_length
+basic_string::_M_create
+St11logic_error
+H?St12length_error
+H?bad_function_call
+St17bad_function_call
+@basic_string::_S_create
+basic_string::_S_construct null not valid
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/vfs_api.cpp
+[%6u][E][%s:%u] %s(): File system is not mounted
+[%6u][E][%s:%u] %s(): bad arguments
+[%6u][E][%s:%u] %s(): %s does not exists
+[%6u][E][%s:%u] %s(): strdup(%s) failed
+[%6u][E][%s:%u] %s(): fopen(%s) failed
+[%6u][E][%s:%u] %s(): opendir(%s) failed
+[%6u][E][%s:%u] %s(): Unknown type 0x%08X for file %s
+[%6u][E][%s:%u] %s(): %s does not exists or is directory
+[%6u][E][%s:%u] %s(): %s is a file
+/spiffs
+[%6u][E][%s:%u] %s(): rmdir is unnecessary in SPIFFS
+[%6u][E][%s:%u] %s(): %s does not exists or is a file
+[%6u][E][%s:%u] %s(): %s does not start with /
+[%6u][E][%s:%u] %s(): %s has wrong mode 0x%08X
+[%6u][E][%s:%u] %s(): Creating folder: %s failed!
+[%6u][E][%s:%u] %s(): %s does not exist, no permits for creation
+VFSFileImpl
+rmdir
+mkdir
+remove
+rename
+exists
+open
+C:/Users/41288/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp
+SPIClass
+@async_tcp
+.pio/libdeps/esp32dev/AsyncTCP/src/AsyncTCP.cpp
+[%6u][E][%s:%u] %s(): failed to start task
+[%6u][E][%s:%u] %s(): pcb == NULL
+[%6u][E][%s:%u] %s(): 0x%08x != 0x%08x
+[%6u][E][%s:%u] %s(): _pcb == NULL
+[%6u][E][%s:%u] %s(): bind error: %d
+[%6u][E][%s:%u] %s(): listen_pcb == NULL
+[%6u][E][%s:%u] %s(): FAIL
+[%6u][E][%s:%u] %s(): Failed to add async task to WDT
+[%6u][E][%s:%u] %s(): Failed to remove loop task from WDT
+_accept
+begin
+_poll
+_lwip_fin
+_async_service_task
+connect
+@0000000000000000                INF
+0123456789abcdef
+0123456789ABCDEF
+@0000000000000000                Infinity
+REENT malloc succeeded
+/builds/idf/crosstool-NG/.build/HOST-x86_64-w64-mingw32/xtensa-esp32-elf/src/newlib/newlib/libc/stdlib/dtoa.c
+Balloc succeeded
+POSIX
+ASCII
+ASCII
+/builds/idf/crosstool-NG/.build/HOST-x86_64-w64-mingw32/xtensa-esp32-elf/src/newlib/newlib/libc/stdlib/mprec.c
+[%Co
+O8M2
+vH7B
+W4vC
+@0000000000000000                
+@0000000000000000                wifi ipc: failed to post wifi task
+failed to post event=%d ret=%d
+wifi stop stage3: out of memory!
+wifi stop stage2: out of memory!
+wifi stop: out of memory!
+wifi deinit internal: wifi not stop
+alloc net80211 funcs fail
+MIC mismatch for the Bcast Mgmt frame(res=%d)
+MIC computation for BIP Failed(res=%d)
+BIP replay detected
+Invalid MMIE
+MIC mismatch for the Bcast Mgmt frame(res=%d)
+MIC computation for BIP Failed(res=%d)
+BIP replay detected
+Invalid MMIE
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+age_reorder: null rap
+%s %d
+%s %d
+%s %d
+%s %d
+rxa_eb mem fail tid=%d
+rap mem fail tid=%d
+%s %d
+failed to start addba timer
+addba index: unknow conn=%p
+tap to index: null conn
+tap to index: null bss
+addba response cb: status %d not success, no need to configure hardware
+addba response cb: ap bss deleted
+addba response cb: ap conn deleted
+addba response cb: bssid change from %02x:%02x:%02x:%02x:%02x:%02x to %02x:%02x:%02x:%02x:%02x:%02x
+addba response cb: sta bss deleted
+addba response cb: sta conn deleted
+addba response invalid param
+%s %d
+%s %d
+%s %d
+%s %d
+alloc challenge: out of memory!
+%s %d
+ioctl_process: invalid arg
+invalid ipc cfg
+wpa2 ent enable, invalid param(%p)
+wifi stop stage error, stage=%d
+In function %s, fail to register function!
+invalid core id %d
+rx ba window %d error
+management short buf number %d is out of range
+tx buf type %d error
+dynamic tx buf number %d is out of range
+static tx buf number %d is out of range
+dynamic rx buf number %d is out of range
+static rx buf number %d is out of range
+wpa crypto funcs expected size=%d version=%d, actual size=%d version=%d
+invalid magic number %x, call WIFI_INIT_CONFIG_DEFAULT to init config
+parameter config should not be NULL
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+sta is connecting, return error
+init nvs: failed, ret=%x
+wifi nvs cfg alloc out of memory
+nvs invalid min %d max %d
+invalid wifi nvs key index %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+%s %d
+setup rate: out of memory!
+%s %d
+%s %d
+%s %d
+null wpa_parse_wpa_ie
+null wpa_parse_wpa_ie
+null wpa_parse_wpa_ie
+SAE H2E disabled
+wpa_config_parse_string is null
+%s %d
+%s %d
+Mem alloc fail for SA Q req
+Mem alloc fail for SA Q req
+Set status to INIT
+Association refused temporarily, comeback time %lu (TUs) too long, max allowed 5000 (TUs)
+%s %d
+invalid ac=%d
+wpa michael mic failure cb empty
+%s %d
+%s %d
+%s %d
+fail to alloc timer, type=%d
+fail to post timer, type=%d
+timeout when WiFi un-init, type=%d
+timeout but fail to get lock, type=%d
+%s %d
+invalid channel info
+invalid channel
+%s %d
+%s %d
+%s %d
+%s %d
+cnx_bss_init: null bss
+%s %d
+null wpa_sta_ap_set_rsnxe
+sta_scan: STA not exist!
+ht2040 coex frame alloc fail
+%s %d
+Failed to encrypt CCMP frame
+CCMP replay detected: A1=%02x:%02x:%02x:%02x:%02x:%02x A2=%02x:%02x:%02x:%02x:%02x:%02x PN=%llu, RSC=%llu seq=%u
+CCMP mgmt frame from %02x:%02x:%02x:%02x:%02x:%02x used non-zero reserved bit
+Expected CCMP frame from %02x:%02x:%02x:%02x:%02x:%02x did not have ExtIV bit set to 1
+ebuf_free: invalid type=%d
+esf_buf_alloc: invalid type=%d
+esf_buf_alloc_dynamic: invalid type=%d
+set vif: invalid index=%d
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+%s %s %u
+Error! Should enable WiFi modem sleep when both WiFi and Bluetooth are enabled!!!!!!
+%s %u
+create wifi task: failed to create task
+create wifi task: failed to create sem
+create wifi task: failed to create queue
+create wifi task: failed to create queue
+%s %u
+%s %u
+%s %u
+%s %u
+invalid micahel mic failure cb
+%s %u
+%s %u
+wifi assert: %d
+%s %u
+update default trc: invalid ifx
+trc init fail, no mem
+rc_enable_trc fail, no mem
+%s %s %u
+sched is null, if=%d tid=%d flags=%x
+%s %s %u
+desc is null
+%s %s %u
+%s %s %u
+rcGet11BHighestRateIdx: invalid max rate=%d
+rcGet11GHighestRateIdx: invalid max rate=%d
+rcGet11NHighestRateIdx: invalid max rate=%d
+%s %s %u
+dirty buf %08x: %08x, %08x: %08x
+%s %s %u
+Expected to init %d rx buffer, actual is %d
+Failed to init rx desc space, buffer number=%d
+%s %s %u
+%s %s %u
+%s %s %u
+promis buf: out of memory
+>	I?
+{	I?
+	 I?
+, I?
+D I?
+X I?
+d I?
+p I?
+| I?
+!!I?
+(!I?
+D!I?
+S!I?
+W!I?
+h!I?
+l!I?
+x!I?
+T	@`
+! 4=
+@! "!<=
+@#&$#
+@$#%$D=
+@%$&%L=
+@&%#
+F?0=
+F?8A
+F? A
+F?HB
+F?`B
+F?(C
+F?@C
+F?dC
+F?xC
+F?t=
+F?4D
+F?H=
+F?8E
+F?4F
+F?HF
+F?tE
+F?X>
+F?lF
+F?0H
+F?PH
+F?dH
+F?xH
+F?4B
+F?xK
+F?dL
+F?XM
+F?4O
+F?LR
+@p<	@DJ
+@p<	@
+@p<	@DJ
+	@H}
+@P<	@p<	@
+@l:	@
+	@|<	@
+P<	@p<	@\<	@x
+048@DPT\
+048@DHPTX\
+l&	@h"	@
+%	@p%	@
+#	@@
+&	@T 	@\&	@
+L&	@T&	@P'	@Stack smashing protect failure!
+Tasks currently running:
+CPU 0/1
+CPU 1
+CPU 0
+Hl`dhTX\480<LPptx|
+E (%u) %s: Core dump write binary failed with error=%d
+esp_core_dump_common
+E (%u) %s: Incorrect size of core dump image: %d
+E (%u) %s: Failed to read core dump data size (%d)!
+E (%u) %s: Too small core dump partition!
+E (%u) %s: No core dump partition found!
+E (%u) %s: Core dump data check failed:
+E (%u) %s: Failed to read checksum from core dump (%d)!
+E (%u) %s: Failed to read data from core dump (%d)!
+E (%u) %s: Invalid flash partition config!
+E (%u) %s: Core dump flash config is corrupted! CRC=0x%x instead of 0x%x
+E (%u) %s: Failed to flush cached data to flash (%d)!
+E (%u) %s: Failed to flush cached data to flash (%d)!
+E (%u) %s: Failed to erase flash (%d)!
+E (%u) %s: Not enough space to save core dump!
+E (%u) %s: Failed to write data to flash (%d)!
+E (%u) %s: Failed to write cached data to flash (%d)!
+E (%u) %s: No core dump partition found!
+esp_core_dump_flash
+E (%u) %s: Failed to end core dump (%d)!
+E (%u) %s: Failed to write core dump header (%d)!
+E (%u) %s: Failed to start core dump (%d)!
+E (%u) %s: Failed to prepare core dump storage (%d)!
+E (%u) %s: %s(%u): Invalid input data.
+E (%u) %s: %s(%u): Version info writing failed. Returned (%d).
+E (%u) %s: %s(%u): memory regions writing error, returned (%d).
+E (%u) %s: %s(%u): ELF Size writing error, returned (%d).
+E (%u) %s: %s(%u): ELF header writing error, returned (%d).
+E (%u) %s: %s(%u): ELF header writing error, returned (%d).
+E (%u) %s: %s(%u): EXTRA_INFO note segment processing failure, returned(%d).
+E (%u) %s: %s(%u): Extra info note write failed. Returned (%d).
+E (%u) %s: Zero size extra info!
+E (%u) %s: %s(%u): Version info note write failed. Returned (%d).
+E (%u) %s: %s(%u): memory region write failed. Returned (%d).
+E (%u) %s: %s(%u): invalid memory region
+E (%u) %s: %s(%u): Interrupted task stack write failed, return (%d).
+E (%u) %s: %s(%u): Task %x, TCB write failed, return (%d).
+E (%u) %s: %s(%u): Tasks regs addition failed, return (%d).
+E (%u) %s: %s(%u): Task %x, stack write failed, return (%d).
+E (%u) %s: %s(%u): Task %x, TCB write failed, return (%d).
+E (%u) %s: %s(%u): PR_STATUS note segment processing failure, returned(%d).
+E (%u) %s: %s(%u): Task %x, PR_STATUS write failed, return (%d).
+E (%u) %s: %s(%u): Task %x, PR_STATUS write failed, return (%d).
+E (%u) %s: %s(%u): Task %x, PR_STATUS write failed, return (%d).
+E (%u) %s: %s(%u): Task %x, PR_STATUS write failed, return (%d).
+E (%u) %s: %s(%u): NOTE segment header write failure, returned (%d).
+E (%u) %s: Task (TCB:%x), (Stack:%x), stack processing failure = %d.
+E (%u) %s: Task (TCB:%x) processing failure = %d
+E (%u) %s: Zero size register dump for task 0x%x!
+E (%u) %s: %s(%u): Write ELF note data failure, returned (%d)
+E (%u) %s: %s(%u): Invalid data pointer for segment
+E (%u) %s: %s(%u): Write ELF note data failure (%d)
+E (%u) %s: %s(%u): Write ELF note name failure (%d)
+E (%u) %s: %s(%u): Write ELF note header failure (%d)
+E (%u) %s: %s(%u): Segment note name is too long %d.
+E (%u) %s: %s(%u): Write ELF segment data failure (%d)
+E (%u) %s: %s(%u): Write ELF segment data failure (%d)
+E (%u) %s: %s(%u): Invalid data for segment.
+E (%u) %s: %s(%u): Write ELF segment header failure (%d)
+E (%u) %s: %s(%u): Write ELF header failure (%d)
+esp_core_dump_elf
+E (%u) %s: Error while registers processing.
+E (%u) %s: Too small stack to keep frame: %d bytes!
+esp_core_dump_port
+%08x
+%s='
+E (%u) %s: Empty data to add to checksum calculation!
+esp_core_dump_checksum
+[%u] %s %u
+[%u] CO: create fwn mutex error!
+[%u] %s %u
+[%u] CO: init coex schm error!
+[%u] CO: create bb reset mutex error!
+[%u] CO: create semaphore error!
+[%u] Error! Should enable WiFi modem sleep when both WiFi and Bluetooth are enabled!!!!!!
+[%u] %s %u
+						
+[%u] CO: create schm semaphore error!
+[%u] %s %u
+[%u] %s %u
+[%u] %s %u
+[%u] Coex arbit init: no memory!
+[%u] CO: create arbit mux error!
+[%u] CO: create arbit mem mux error!
+[%u] %s %u
+REENT malloc succeeded
+/builds/idf/crosstool-NG/.build/HOST-x86_64-w64-mingw32/xtensa-esp32-elf/src/newlib/newlib/libc/stdlib/rand.c
+0123456789abcdefghijklmnopqrstuvwxyz
+rtc_clk
+E (%u) %s: invalid frequency
+E (%u) %s: unsupported frequency configuration
+%s failed: esp_err_t 0x%x
+ (%s)
+ at 0x%08x
+file: "%s" line %d
+func: %s
+expression: %s
+ESP_ERROR_CHECK
+abort() was called at PC 0x
+ on core 
+<cached disabled>
+assert failed: 
+set_chan error! %d
+debug mode FAIL
+error: pll_cal exceeds 2ms!!!
+i=%d, 
+0x%x, 
+@i2c_master_reset %d
+index: %d value: 0x%x 0x%x 0x%x %d %d %d %d
+max_gain: %d
+total_pwr=%ld, min=%ld, max=%ld, rftx=0x%x, att=%d, dc_i=%d, dc_q=%d
+rxiq: rftx=0x%x, rfrx=x%x, att=%d, bb=0x%x, %d, %d
+11:03:10
+Aug 16 2023
+450c73b
+%d,%s,%s,%s
+phy_version: %d, %s, %s, %s
+%d, %d, 
+cal_rf_ana_gain, rf_gain=0x%x, ana_gain=0x%x
+TX_POWER_BACKOFF, 
+TX_PWRCTRL_ATTEN, 
+BT_PA_GAIN, 
+BT_DIG_ATTEN, 
+BT_TX_BB, 0x%x
+bt_txpwr_atten, %d
+total_power=%lld, sig_power=%lld, dc_power=%lld, noise_power=%lld
+step=%d, %d
+%d-%d,
+o_zZiuUtTD`@ 
+1,target_power,%d, %d, p_error,%d, correct_v,%d, error_accum, %d, tot_p,%d, coatt,%d, rf_g,%x,%x, txq_rate,%d, %d, chan,%d, rate_att,%d
+T:%d,0x%x,0x%x,%d
+ (%d,%d) 
+%d,%d 
+stage %d: CGAIN=%d FGAIN=%d, (%d,%d) %d; 
+%d, %d; 
+reg_i=%d, indata=%d
+i=%02d  acc=%03d  tgt=%03d  err=%03d  ser=%03d att=%03d
+PG?82,E (%u) %s: no response
+memspi
+?`E	@
+E	@|L	@
+Q	@ R	@
+J	@<N	@
+TP	@<H	@(Q	@
+8J	@
+E	@@E	@
+K	@DI	@
+F	@gd
+E (%u) %s: configure host io mode failed - unsupported
+E (%u) %s: No response from device when trying to retrieve Unique ID
+out_write_protect!=NULL
+/IDF/components/spi_flash/spi_flash_chip_generic.c
+E (%u) %s: The flash you use doesn't support auto suspend, only 'XMC' is supported
+spi_flash_chip_generic_get_write_protect
+?tL	@
+E	@|L	@
+L	@`M	@
+J	@<N	@
+tG	@<H	@
+8J	@
+N	@\L	@
+K	@DI	@(O	@
+F	@generic
+chip_generic
+E	@|L	@
+L	@`M	@
+J	@<N	@
+tG	@<H	@
+8J	@
+K	@DI	@(P	@
+F	@issi
+?0P	@
+E	@|L	@
+L	@`M	@
+J	@<N	@
+tG	@<H	@
+8J	@
+K	@DO	@LP	@
+F	@mxic
+E	@|L	@
+Q	@ R	@
+J	@<N	@
+TP	@<H	@(Q	@
+8J	@
+N	@\L	@
+K	@DI	@
+F	@winbond
+chip_wb
+ 84@30@
+0"0 
+I@@IPPI``IppI
+	@K	P[	`k	p{	
+G?T}
+G?0A
+4H?53H?
+A3H?e3H?w3H?
+4H?L
+o4H?
+3H?/4H?
+3H?>4H?
+4H?U4H?
+KH?$
+OH?s]H?
+,QH?
+]H?4
+8UH?
+WH?(WH?
+?XWH?
+qXH?
+?EYH?
+@8^H?
+{H?||H?
+{H?9|H?n|H?`
+@@@@Uc
+JH?P
+?KLKL
++NH?
+OH?lNH?h
+wNH?
+NH?l
+NH?H
+G?$5
+H?X	
+H?<~H?D~H?o
+H?w~H?ff
+~H?x
+;H?z<H?0;H?
+<H?.8H?v;H?m<H?
+;H?\<H?
+6H?M9H?
+<H?A:H?
+:H?O<H?
+<H??<H?n5H?
+=H?4
+=H?I=H?
+K	@\G	@
+K	@DL	@
+?5uz
+L	@,L	@
+9aXD7
+XT8&Z3X69&W
+9488&
+	8H9
+Y1YAYQ&
+81f#)
+fS/2"
+@tG%"p3
+"/:6
+"1Yq
+2#)0BAPD
+0TA`U
+PD 0P
+PD 0VA`U
+PD ,
+0ZA`U
+PD L
+0\A`U
+PD 0>AR
+huVv
+B#)@SA`U
+F@UA`U
+@WA`U
+@YA`U
+P3 ,
+@[A`U
+P3 L
+@]A`U
+P3 @OAR
+@3 H
+R#)PdApf
+`" PvA
+p" PxA
+p" ,
+p" L
+p" PP
+& TA`U
+F VA`U
+  hA
+ jApf
+ lApf
+ nApf
+7(af
+pf0`D
+y&rf"rF
+`P``U
+@PP`R
+p300f
+qr#"
+rc"r#
+c!ySK
+wySx
+0P`0U
+@PP`R
+PPt|
+ `` f
+@```b
+PX0P"
+je+f
+@PP`R
+ '0 
+ZR+U
+B()@
+``t,	  tPPt
+8x-	P.
+PPt@3
+ 3 "
+"( &
+PPtY
+"K3f
+@9!L
+91@e
+*#Z"
+)G!'
+3XAI
+G8'  
+J300
+rZTy
+((C)H(C
+3*3Q}
+ JR!r
+@@tqo
+b'(7
+ r R%
+XC)!
+(!)c
+x%x'
+t	"(
+hw6$p
+zUpf
+peci!VJ
+1h(hF
+H!@uc
+81(#(R
+h"h&
+(1hRG
+ Vz	
+jj3(
+ZCxWG
+jz"W
+00TV
+J e|
+ M	 K
+ @* A
+  t`"
+:"""
+C04 2b)
+C04 2b)
+ R @@t"
+g7/  4
+3K"f
+Y@@4
+"0  t
+2&x	
+BG5,
+$@3 ;"|
+U 0U
+W9uKR
+U*zw
+W6 R
+U PT
+ B !
+ b@  
+  t00t@@tPPt
+ 02 
+X	P\A
+H	pD
+pU qd
+pf |
+02A06
+H	pD
+JRKDi
+3 f#3
+fSH%
+PTY1
+#?fs
+zMG9
+zNG9
+zFG9
+zEG9
+zxw93
+&%	Q&
+2Q 2a
+`U ,
+`U q
+[U U
+&"a(
+[" "
+Xq&%
+	@@@
+	@@@
+wz3I
+82@3
+h Bb
+PX i
+H('5
+`F P% f
+ !A0"
+HI!Y1iAyQ9
+I8A0
+)Q2a
+ D @
+*305
+D0BR
+@EPT
+D BR
+0EZ"
+302_
+0E@C
+X/Z$
+Hq8a"!
+  tba	ra
+b!	x
+I8@0
+I8@0
+I8@0
+u%c	f
+ e`	&
+eX	&
+) 90 
+i#y3
+h#x3
+" A I
+( 80
+9 I0 
+8 H0
+40042
+08 A
+0# V
+PV a
+  dAc
+m	H	
+)&0%A`
+(9 # )91
+?u?J?
+g*%8
+300t
+B$(X
+* e<
+w `o
+`U A
+PD I
+b@@t"&)
+zppt
+  tQ
+ # 2
+00tBa
+Z   tb
+``tB
+@w0A
+PPt%
+00tY
+  t@@t
+PPtb
+"  $ B!
+Z 1W
+  t00t
+  tB
+  tF
+ #S  t
+00t  t
+  t*
+**RH
+vppt
+wzsa
+  t@@
+@@tP
+  t0
+  t0
+00tB
+u)A=
+ t}	B
+@FAR
+`U @E 2
+a  J
+ $ A
+t00T=
+3 ps 
+`3 @U
+B?,k
+F?t=
+B?"CF?
+UF?e
+XHF?
+B?lG
+B?pG
+@h=G?A
+F?Q	H?
+B?4,
+B?4D
+B?1@
+B? :
+B?HE
+B?0@
+B?|5G?
+B?<#
+B?H#
+B?T#
+B?XQ
+B?LT
+B?<W
+B?,&
+B?p*
+B?H-
+B?`2
+B?,M
+B? 4
+B?d8
+B?<;
+B?xA
+B?x@
+B?,A
+JG?|D
+F?Tp@?-
+qH?8
+(B?XmA?,
+%B?LjA?x
+F? >
+@h=G?
+@h=G?
+Y@l?
+F?:G
+(knN
+?VUUU
+F?"iH?
+?O?/
+F?hy
+F?d@
+F?"iH?
+F?@@
+F?(K
+F?@K
+F?h=G?
+F?@L
+@gfff0U
+F?|P
+F? P
+/*4G?l3G?
+P4G?8
+?P<	@p<	@\<	@
+v5G? ]
+@D6G?	6G?
+6G?(6G?`6G?
+@|6G?
+6G?L
+6G?" 
+8G?$8G?(8G?
+@*8G?L8G?
+@T8G?
+@^8G?f8G?
+<G?l<G?\a
+k8G?
+F?(CG?|CG?
+BG? 
+(DG?
+4>G?
+@G?t
+AG?LAG?hAG?
+AG?HBG?dBG?,BG?
+BG?`CG?DCG?
+AG?0AG?hO
+?gffft
+@,=G?
+F?d 
+H?p=G?
+=G?hO
+@P>G?4
+@G?%
+ %)J
+ emJ
+ %kJ
+ %uJ
+ etJ
+ eXJ
+ %VJ
+ eOJ
+ %iJ
+ %}J
+ eLJ
+ %cJ
+ %GJ
+ eFJ
+ %^J
+ e]J
+ eAJ
+ e@J
+ %?J
+ %=J
+ eRJ
+ efJ
+ %MJ
+ eLJ
+ e0J
+ %/J
+ eGJ
+ e(J
+ e&J
+ %>J
+ e6J
+ e'J
+ %"J
+ %lI
+ eUI
+ %iJ!i
+ eJJ1
+ %mI
+ elI
+ egI
+ efI
+ %eI
+ %cI
+ exI
+ e.J1}
+ %mI
+ ePI
+ %hI
+ egI
+ eKI
+ eJI
+ %II
+ %GI
+ e\I
+ epI
+ %WI
+ eVI
+ e:I
+ %9I
+ eQI
+ e2I
+ e0I
+ %HI
+ e@I
+ e"I
+ e1I
+ %#I
+ %,I
+ %vH
+ emH
+s?f3
+7(Sf
+ e{HF
+ exH
+ %aH
+ e_H
+ e^H
+ %uH
+ etH
+ %XH
+ %qH
+ epH
+ %TH
+ %kH
+ ejH
+ eNH
+ %MH
+ eLH
+D#PP
+ eWH
+ e;Hf
+ %:HA
+ e0H
+ %HH
+ "a	
+ %DH
+ eCH
+ %'H
+ %$H
+ %#H
+ %;H
+ e7H
+ %-H
+ "a	
+ %)H
+ e(H
+ %	H
+ % H
+ "a	
+jD91
+j3J3
+ etG
+ ecG
+ %fG
+ %WG
+@@ta
+ %iHAl
+eHQ^
+bH1P
+ eGGq=
+:%nG
+ %oG
+ %lG
+ %eG
+ %|G
+ %`G
+ %_G
+ e]G
+ eWG
+ %qG
+ eTG
+ %'H1w
+ %kG
+ ejG
+ eNG
+ %MG
+ eeG
+ eFG
+ %\G
+ %6G
+ %MG
+ %1G
+ %0G
+ e.G
+ e(G
+ %BG
+ %VG
+ e%G1
+ %<G0
+ e;G
+ e6G
+ %-G
+ %'G
+%]*1,
+wcQ1
+@PtA
+30PtRD
+30PtRD
+400ta
+0Pt1
+ZfQq
+DJ3R
+wc:1r
+@PtAl
+0PtRD
+30PtRD
+c/Q:
+30Pt1(
+DJ3R
+00t2E
+"  t"H
+J%=G
+IqA7
+Xr$'Ph
+PfCi!b
+$/pu
+b%&r
+XB%'p
+qIAB%.@G
+*DIa
+aB%/
+:Dg)
+   tB
+  tR
+00t@@t
+  tV
+  tR
+00t@@t
+  tV
+PSA!J
+f#)a
+w#+3
+" "X
+" "X
+" "X
+ eSE
+ %mE
+ ePE
+0t2H
+ %IE
+ %`E
+ %DE
+ %CE
+ eAE
+b31R
+"G!*
+4BA 
+DBA!
+TBA"B
+ ekD
+ epC!A
+ ecD
+ %zD
+ %]D
+YD!V
+ eVD
+ %SD
+ egD 
+ eJD!
+"a	!
+ e6F
+I1A 
+ZXA[
+5RW4OV
+ e,D
+ %	D
+ ebD
+$&B$'@
+ %4F
+ e)D
+ %MDM
+ %'D
+ eHD
+$&B$'@
+ % F
+%w	  t
+PPtW6
+ egC
+@@tG5
+%nCe
+9&(c
+eJ	!
+e?	!
+<2Q	
+ exC1
+ %`B
+8B@3S9B
+82x"9a8
+82q?
+D82T
+ %4E
+ %1E
+PPt1
+RD8)
+ e%>
+ %*D
+ e+E
+ %5E
+ ezB
+ elB
+ %sBA
+I22R
+ eLB
+ eHB
+ eDB
+ %=B
+ e#C"
+ %!C
+ e0C
+|BVD
+ eoB
+ %hB!
+ ebB
+2T()
+"D@"DR
+I%I5IEIUIeIaIq
+ eAB
+ eXB
+ %WB
+ eVB
+%7D1
+@%-De(
+ %,B10
+ '80
+\;e6
+  t0
+eN#<,
+M"<,
+t%4#
+%m!<,
+%i!<,
+d!<,
+`!<,
+\!<,
+X!<,
+\;%W
+  t&2/
+e6"1
+eh <,
+( <,
+e$ <,
+iQIA
+I1IQ)AAF
+I!)a
+JHBb
+2b&2b'2b(2b)2b*2b+2b,2b-
+@S!e
+Rb 0S!Rb!
+Rb(R"
+Rb)R"
+b&Rb*
+b'Rb+Bb,2b- 
+2b$2
+9AB!
+AR"$`
+`UCYQ
+jji1
+h1ps!p
+`8S:59q
+,j;r
+0< ps!
+p3 2Y
+:DIa
+XA2b.B"
+3Rb/2b
+9!91
+9!91ei
+'8-&B$
+'81|
+D@EAB
+q  t
+1+U+f+
+D@EAB
+PPtJU
++f+w+
+D@EAB
+qPPt
+3*3r
+MziB
+PXAZZ
+PXAR
+F	+D+f
+J"AM
+t@@t
+@HAB
+!+U+f+
+3*3r
+MzlR
+t@@t
+@HAB
+"0  t"C
+ 2 e
+ R '
+APPt
+8#qN
+':?2
+300t
+`4VH
+ /AVx
+@ZR"
+ 3 00
+f``t<
+"  t
+2D@A3
+2D@A1
+:@HA:4A
+08AA
+@EAB
+3`gA:6
+:@HA:4A
+D@08AA
+@EAB
+3`gA:6
+:@HA:4Aw
+08AA_
+@EAB
+ZD@GA
+V	*2
+U8+U
+:J``
+&" &2
+B)&R
+  $QB
+)&)6)F)V)f)v)
+@t  t
+ (AG
+ptW7
+ 00tV
+#es<
+: V*
+  tF
+@00t
+BB4ep
+RB4YrY
+%y<=
+ 00te
+wKffg
+9!I1
+"*(*$  
+hsxc
+is)c
+:vw6
+Kfw6
+w px
+AHrAI
+Zzzrr
+704$
+00tB"
+2B,2B&1
+9Bj47
+B(bB'
+ps!p~ Pi
+bB,r
+rB*zfb
+qzfirz
+bB&F
+ZXJB
+JM2D
+pC!J
+@S!Z
+pC!J
+J3bU
++UBY
+:MRD
+ZVJI
+qjDJ
+pC!J
+,ra Ba!ba#Ra$
+ra(ra)
+UBa"ba'P
+Ps!G
+F`U 
+ba"b
++kRR
+:B0pt
+PY0`3
+xbG#
+zUYbZ^X
+@@$Y
+Xb@3!
+Z39b0>
+@@$2a	8
+z39b:98
+@@$9
+I;B!
+ eJ;b!
+b!@@t
+2b %<;
+32b 
+"2" 
+2"#0
+2""7
+ten:
+J:2R
+P`t  t
+YA)Qyqy
+300tF
+2BA-
+9(98
+00t 
+ DcBH
+Q00tP
+P00t
+qyQe
+"  t
+00t|
+00t0:
+jD%r
+P3 2D
+J3%h
+3 2D
+'<(,B
+@3S00tB
+ 3 2J
+00t%#
+P3 2D
+0" "I
+1PPt
+:D@@
+0" "L
+::00
+PD BC
+AJB@@
+P" "D
+**  
+twcQ2
+P3 2D
+#iDy$
+@3 2H
+@AA@J
+2JfJ
+PD bC
+xCV'
+iq:g
+``tW&
+300tW
+@" "C
+8B9!VS
+ tW"
+@3 2B
+300tW#
+T7VZ
+pD BH
+PPt2
+3#p3
+Z300
+@3 2E
+#ppt7(
+00tV
+HCV$
+f#bS
+3 2F
+wppt
+wppt
+7#pptW#
+ZTPP
+PYc@
+*PPt
+ PPt``te
+  t*f``tp
+@@" "C
+t00t9qR
+ppt-
+91I!
+P3 2D
+0U RD
+1p`t
+`D BE
+wh(R
+P3 2D
+3 2H
+@B!PR!ZTB	
+ZDpDcBI
+tAw6
+w rH
+tphup
+tpXA
+P3 2D
+8Rb+
+ %GB
+%FBa
+"91I!
+B"	 2 V
+C(;a-
+#	(3Hs*
+eY5-
+R"	W
+ e06
+ e-6
+ R "
+xE:f8
+i50w
+BirBh
+qppt
+/R!"B!EG
+R!$B!GG
+ %|5
+CfD	
+,#fd
+,S91
+$%2ee
+jh"D
+ `t1
+"a_"
+a1Ae
+Ba#Ba&
+lra$Ba)Ba*Ba+Ba-ra2
+Ba%B
+a&ra'Ba(Ba#B
+(hBC
+"a;e
+0"0  tF
+ ehI}
+rA@X
+p' 7
+pxAP
+xuPw 
+Pw Xq
+e|Yba
+P(uq
+f0Pf
+ e~4"
+ (A`"
+ %z4"
+ (Ap"
+"  w0
+ (A@"
+ (Ap"
+ %b4
+ ed4r
+`Huqf
+`hA D pf
+`d P(u
+PXApU
+@" PR 
+ %FI}
+(3)4(#)$
+05!75
+C2!6
+s(2!7
+ %hg
+J2!/V
+P% pPt
+a%%j
+Dra'e
+* &:
+)!)A)a)
+919Q9q
+f:r%
+@`tA
+e"Ak
+Adra
+"A Ra
+00t-
+(N@@
+ej3819b
+92%b3
+esOf
+Ke<d
+%G300
+eE3@@
+ ekf-
+ eef=
+ZHDF
+PPt``t
+3(1RG$)
+1@@tm
+ es3
+ %p3
+ %l3
+ %i3
+ eh3BB
+ ef3
+ eX3
+ %U3
+ eM3
+ e|3
+ eJ3
+ %b3
+ %E3
+$Bb&
+ %^3
+ e[3
+ %>3
+ ek3
+ e63
+ %P3
+ ef3
+ e33
+R")V
+ e?3
+ e=3
+ eS3
+ e!3R
+GR";
+URb;R
+ e*3
+ %~3M
+3BB8
+ %:3
+ e 3
+ et3M
+3+j<
+ ed3
+rF8<
+b;2b:
+2bMF
+f55&
+URb;R
+fE`,
+R";b
+URb;R
+URb;R
+ e03
+ e/3
+URb;R
+fbb;b
+fbb;R
+ e(3
+ e'3
+c2Rr
+URb;R
+wrb;r
+wrb;r
+wrb;r
+B"Mi
+BbM,
+fu{,
+R")r"(KePW
+URb;R
+fbb;b
+fbb;b
+fbb;b
+URb;R
+fbb;b
+fbb;b
+fbb;b
+xiqb
+b"/@@tPPt
+""/@@tPPt
+ eo2
+ e`2F
+ %^2
+ %u2
+ et2
+ %X2
+ ek2
+ %M28
+ eJ2
+ %G2
+ %B2!
+ eW2
+?+rg
+ %E2
+ e%2
+ e#2
+ %"2
+BBFa>
+ %*2<
+ e>2
+ %<2
+N2B")2"(7
+ %%2
+ e~2
+ e!2
+ e{2
+r""@
+(3)4(#)$
+B"*ZR
+"2BD
+4jcr
+z3pD
+pz0pptb
+wrb)
+b")V
+JCb")7
+fbb)
+"(hV
+2")JCBb)B")2"(7
+"2BD
+I%I5IEIu
+2U"2
+2EF2
+2e&1
+Be'Be(Be)Be*Be-9q
+<2e.2!
+ Be/Be22a
+<2e32!
+je2e2
+je2a
+<962!
+aBUrBe:Be;
+eM2d
+ %P1
+ %O1
+ %L1
+ %K1
+ %J1
+2"*VC
+2"/V
+Bb*B"-
+Bb/B"2
+he21
+X%21
+4e11
+ eD1
+ e'1
+ %W1
+ %%1
+ %"1
+J""e
+*DBe
+ e*1
+ e 1
+0@$ 
+Jhg:0
+ eG1
+ %61
+&7(Z
+(3)4(#)$
+00t!
+ %Da
+ %Za
+ %u0A
+ %s0
+ %r0
+ ee0
+ %}0
+ ea0
+ %z0
+ %O0
+ eN0
+ ee0
+ eG0
+%<01
+,``ti
+h7!v
+YWYg
+ %^0h
+ %J0
+ eF0
+ %)0
+h#bh
+h3bh hC8Sbh!b("g
+72h" 
++ $A
+ %H0
+ e40
+X"pU
+g5Y0W
+X"pU
+1jUY
+*SrE
+i*dr
+*crF
+HQh1
+4:6}
+9qX1z57
+GJU`
+IAY!
+GIAw
+!:FG
+81zDp
+DXQzDPtc
+h!J""e
+/(!B
+@"c:
+`D0@@t
+ e{/
+ %z/
+9q8!Y
+`yaql
+8aHq9
+ %|/
+ ez/
+ e[/
+ %Y/
+ %Q/
+ eO/
+ %K/
+ %I/
+4eA/ 
+ %X/
+ eW/
+ %</K
+ eT/
+,YQR
+iaax
+xQrd
+yaqi
+(3)4(#)$
+(3)4(#)$
+(3)4(#)$
+wf9m
+`" m
+ & W
+"!L91)A"!N2!M)a!(
+"aC=
+ # w
+ et.
+ %o.
+ %g.
+ %e.2
+ %X.2
+ eW.
+ eV."
+ eU.2
+ eT.
+ eS."
+ eR.2
+ eQ.
+ eP.-
+ %G.
+ e8.
+ eG.
+ %).
+ %#.
+ eR.
+ %~.
+ ez.
+ %y.
+ %z.-
+ %u.
+ %I.
+ %|.
+ %	.
+8Y1I
+"g%P
+ eG.
+ ef.2
+B9!8R
+BcUA
+5.V:
+ e'.
+r#PR#Tyar#QY
+yqr#Ry
+yQr#Sy
+B"&""%Ba
+911"
+<Y!jb"
+0%   t
+H1RdU
+ %{-Q
+PZ0PPt
+0:000tX!
+Hwd=
+ eT-
+ eJ-
+ ec-
+00tVB
+"*U 
+8#Vs	
+]H"B
+Hc@@U
+8f00U74
+86Z3F
+"PPd
+XdPPU
+9x"w
+)!IQ
+6h"(6
+)s(sA
+@" )s
+@CUG
+`F jUG
+Hqf4
+Q$RQ&bQ%e
+`D BB#
+BB"BB*BB6iB
+: <,
+RB*RB6e
+RB"F
+Hz7d7
+50U 
+60f 
+50U 
+4#A*
+U#JUP6
+"D""D*"D6
+:2<<
+8ML\
+D6FY
+" "D
+" "D	
+" "D
+Z#L,
+`PQ`P
+~```PR
+3#e8
+3#%5
+3#%0
+0 tF
+D#PPt
+@@tPPt
+@@tPPt
+!Y1e
+D#::JJ
+##)1
+$# h 
+bQ	b
+:DBW
+3#**
+w#w*
+0?1pu!07
+3#q|
+w#w)
+@O1pu!@G
+j'&:
+Ja&*
+jDJO
+aHq@9
+Z3:>
+3#`O
+jDzu@A!pq!pD
+3#2R
+1Fz08
+105!
+A6z@E
+P_1@E!PD
+$C0"S
+~ 2 PD
+D#I1)q
+*("S
+(1 @
+J#zt
+t!d~q
+q`~-
+(1``
+@qk{
+t&:C
+t&J<
+<y@H
+*#zr
+H!hA
+# (S
+"*DBS
+18}8
+15}B
+k8f+
+:5fk
+w#Zw
+D#pp
+w#JMp
+w#JMp
+!@A!@
+"00t
+{004
+"00t
+"00t
+z Z3
+#@*S
+ZVZ3}
+"#@"S
+xa6x}
+z Z3
+"#@"S
+`9A1
+D#@c 
+D#:6JG
+S0:C
+3#0:
+p/!p"
+0/!0"
+jURY
+*%"Y
+5#0_
+01!ZVz3PQ!P3
+*' !! 
+(a*VPZ
+U#Po
+ZVPQ!Z
+q`?!`
+3 0?
+zfbX
+!@F!
+ZYPP
+106!
+1pv!
+050R
+Z3`c
+x#ZWW*
+U#RT
+1pv!
+1pv!
+f#bT
+106!
+1PV!
+@B081jD
+:;:U
+U#RY
+106!
+1:52Y
+D#BU
+1 &!
+1 &!
+#zxw*
+3#2X
+1pv!
+1pv!
+1z32X
+U#RY
+1 &!
+1 &!
+X1 #
+@_!@U
+RwIAYa
+PD BR
+vJB(
+P" Q
+Q(tP"
+02 9
+08 9
+(!Vb
+QFvR
+qUszt
+w yh
+px yi
+P3 9
+`cUg4
+4A<D
+7$1H2
+@CA@H
+@C @@
+`cUg7
+kg<#b
+H3zD
+x*h"g
+w rR
+XZWP
+_rPQ!
+9*rj
+!}tYq)
+  `"a
+"A^(F)
+070m
+03U75
+`@tV4
+3 B 
+ B  
+H!&$
+&`U 
+rAC%
+f bADa
+hF`s
+pf bAL
+	y$pp
+w#rT
+J V5
+Pd V
+xra"r
+rA{bQ>b"
+)Dh3
+xrQ>b
+xFYQ<
+fCba
+nPQ!Ra
+jUPQ!
+PnSYaYq
+-A(q
+`"0  
+z}jmZ]
+QYaF
+f#W&$xC
+jo``
+9$Ff
+a1Yo
+ZDzD"
+jWZTR
+D@" "C(
+"O(!#o
+0:""
+0iQh
+XE8#PP
+0"C8k
+9&8"
+zxrQ
+8Q9"
+1'k9
+Z""a
+W#"Q:zy
+rQ;  t
+(s  
+hq"QG"
+"#"QH"
+`" "A
+"Q^"
+Jjba
+Zfba
+wrQ;
+U#RQ;
+RQ<`_
+PQ!jUh
+f`a!jUb
+U#bQCh
+RQ=RQDbQG
+f#`U
+U#RQ=b
+bQCRQG
+f ``
+jibQEb!
+abQR
+Z V*
+00`W#
+@J!@
+!@@t
+px!p
+0O10D
+y#w-
+  tVr	
+pU PPt
+Y#0w
+U@C0JUHV
+cZS8$
+JJJK@@
+#g*3
+Api]
+![iB
+U#ppt
+px 2R
+2R	BR
+0Q`@q`
+pf q
+bB(YrYby
+WVEW
+`j!bb
+0:!9b8rB
+2B(`2!
+`j!ib
+@J!Ir8b
+$@3 F
+D#``tW
+SW&\g(a
+R4RB
+f#`3C
+D#01!PPtG
+C#rR
+pU RB
+0dSY
+0wCyEYRF
+`T!r
++"**)3
+8#"U
+zJ  
+"!"a
+U#Yq
+`Z!G
+`oA+"
+U#RT
+*+RR
+[UZW
+U#Yq
+(QH1XaJ
+QX1Z
+XQBR
+JjrV
+JIRT
+Zg"V
+h#ZV
+fCbU
+D#``
+CPwS
+@wS0wSR
+PxCP
+S@wC@
+S0wC0
+ !:g 
+!:g 
+@@DG
+1"g0" )
+f#&B
+ Dfbv
+f\X"
+@S!@B0Z
+@@$R
+@R! D0@@
+@Q!@@
+ @twb
+;@&zYR
+PE P
+U@@$
+D0@@
+B:<2
+0@twc
+(")cF
+J VE
+ #AP
+" "Z
+("l	
+3 2X
+fK"F
+YQiara
+Y(Y8I
+300@
+@3 |
+3 2At1
+BQ)2
+2Q+2
+BQ+F
+0D0@O
+:I@e
+:60E
+!	pf
+UjiJF
+=R!!@3
+3#B!"9
+X2Q,2Q-
+00t2a
+ZD@C
+tr!"b!!Vz$B
+BE#F
+pD BU
+rQ0r
+rQ1r
+rQ2r
+D@A!
+6```
+f#g,
+f#g)
+qX^pz
+1pu!
+,zxpp
+g#@@
+ztrU
+`D0@@
+XqPD
++hQZ3:4B
+Z1rb
+2B<1hb
+#2B<1ab
+Z Vj
+xWVw
+aZD@
+*D@A
++DBS
+a918
+wpptrI
+(%JB($ 
+(%JB($ 
+AZa"
+:!Sa
+@I5&$0
+"AKar$
+" !A
+{" #A
+;" "A
+	A:a
+ )5 pt
+9a1%ah
+1"ai
+1!a"C
+1!a"C
+D#BS
+D#BS
+HF@i5B
+`D l
+b]X4B
+9"Y2
+_ 2 %
+* V*
+_`A^`9
+2B)|
+@"0"C
+z_LK
+	M	0E
+m	I1
+!?_ 
+* V*
+h"8R
+m#W&
+f#g%
+/#W"
+! !!
+"C@BC@@
+)a"Q
+jDBQ
+x#W'
+u#w)
+'#')
+g''b
+ *0  t
+JfbR
+!`b!
+A`e!i	9
+a'^1(^
+`j!jgbR
+0j!jeF
+`b1jgbR
+00t@
+ ( 0" 
+	 (t
+t&,,
+4 "T
+&< fL
+00t'
+300t
+00t'
+300t
+Ia8"Ha(#
+J")#
+qj3`
+f@fcia
+%(a)
+1=] @t
+7482
+\')	
+'=*'
+0" "H
+ R 0C 
+a7\ Pt
+A7\V
+q.\"
+Q1YW
+$[JE
+XI"Y2iBy
+'9U,
+,'8/
+,	'9
+f'9	<	
+7Z R 
+* V*
+!%Z"
+)!8!
+#A!Z1
+@@tQ
+:#xE
+Q|YM
+AsY=
+'8$ 
+" "A
+bV'8% 
+T  T
+TY'8) 
+   T
+@@tV4
+U#ppt
+@ tV2&
+"*IB
+9a 7
+99Q2
+P?!P3
+Ha00
+3#9a
+U#2!
+aHaBV
+I!9QIaY1Yq
+U#``tV
+Z"**
+U#YA
+W#YQ
+H1j4B
+J32R
+`a!"
+f#`p
+DJGZW(1BS
+q@O!
+h:>JN00
+0@t&
+#	&$k
+!01!
+C#00
+z @f
+@3 2B4
+h:wpp
+7#`d
+w#``
+zypq!
+00tV
+p"Sm
+`"SaMQ
+"#p"S
+"#P"S+"
+"#@"
+0"S"Z
+Ba'Ba
+BQRba
+ra#2a"e'
+3#p3S
+Ba#2QRba
+ra'ba
+YaeN
+"Q$P&
+&"Q%"
+'JH*%@@
+ZR`U
+  t)
+@/1@"
+`tiq
+1W'[
+Z" !!J"  
++"BS
+z" !!J"  
++"BS
+OHq"a?
+ "a3Ba4ba5%
+J""]
+"a?!
+"a4Ba6ba5
+# !!
+JHBQ(
+"JHBQ)
+`BQ+%
+Q-RQ/
+#P"C
+3 2B\00
+* %|
+D@" "S
+@" )
+"aO!kRR
+"aC,
+XBaD"aG}
+JHBQ(B
+Q*BQ+V
+qRaPee
+@I BHk
+D BHkB
+@H BA
+@H BA
+@H BA
+JI@A
+"   
+@"   
+@"   
+@"   
+ArNG
+Dzyp
+:+VPP
+0E!03!04 
+H!PD 
+S!PD 
+1qL7
+1lL7
+!@C!@H 
+1VL7
+gd#W
+ wd`2
+@8!@i!`3 
+@5!@C!@C 
+0D F
+fd32
+A4LG
+U!PD @@
+@3!@E!@C 
+0E!0s!pD 
+D#@A!JH
+D#]	
+D#@A!
+!:HpD
+A"KG
+F`U RW
+aPM\|
+r"	b
+0042
+<:5X
+3#PP4&
+#0:C
+<004
+300t
+R*	f
+h$Y$R
+WeXR
+ *0  t
+z32Q
+UPQ!Z300
+z32Q
+qpq!z
+f:#2
+4@3 2R
+%:R"	7
+"#"S
++#"S
+01!7
+01!7
+ZSRQ(R
+)ZRRQ)R
+*Z32Q*2
++:""Q+
+Q.I|
+P"0 P
+:52Q(2
+PzsrQ)r
+*zURQ*R
++Z32Q+
+301!00`00
+301!00`00
+bQ)b
+QbQ(b
+bQ*b
+bQ+h
+f bAdb
+jhbQ b
+jbbQ!b
+bQ"b
+bQ#h$
+%7)_i$
+ZXRQ
+3#0P
+I0O1
+:82Q
+JCBQ
+J32Q
+:92Q
+:82Q
+2R#%
+2R"%
+1iA0D
+#0D 
+C0D 
+!PQ!
+RA;R
+HPP$&%
+BQ>B
+BA~r!
+%PD BA~
+D @@t
+2A~R!
+@3 2A~ra
+BR"B
+QxDPZ
+BQ>B
+D#qUG
+2A~F
+U#w%
+e#Jv
+:#p3
+::rC
+p3 2BH8
+Z3rC
+;DZ3rC
+ZSrE
+0"S"Z
+0"S"Z
+$@f 
+D@f 
+0BQ#B
+BQ$bAM
+BALX
+DAcE\\
+(f$9B
+BALR
+PP$&5
+HPP$V
+Y#X#y#r
+Hpp$&7
+fbQ#
+bQ#h
+ zfr
+0zf0
+ bQ$%
+B"	V#
+@4 7
+H|t@3
+I!Y1iAyQ
+H|s0D
+D BBH9
+3 2BH 
+B f !
+R#-	*3
+2#0/
+! !!
+9QIa%
+B 3 
+ f&Z
+!`a!
+,bA+)
+(1@6
+ 2 -
+QMAW
+1sD2#
+@IS`eS
+jcPP
+ 2b	
+"Sp"S`"S+"
+? *S"S
+"a P"
+C !`0"
+C (A
+Ra!ba
+,j300
+:42Q
+jeYqR
+f#9a
+`iSZ3Zw
+f#00
+($<,
+P" )
+Ra_Q
+QbaTRaWi
+U#rR
+je`a
+i#'h
+`a!`i
+bQA7h'b
+f`a!pp
+f`a!
+f ``
+f ``
+f ``
+Gpf 
+zfbR
+ ba`raU%F
+QEbQG
+ZVPP
+#0C 0
+< @5
+@3 2BT
+P@,	
+UZSRQ
+!*@R
+$z$r
+V$RV%r
+"V&2V'z
+JUz"J3
+<JCV
+ 2R 
+"S )
+c	eB
+`|t@
+`'cP
+1J?8
+>I1H1JCB
+`'d3X
+`917d
+`'c[H
+8Q::2
+`'c 
+`'hW
+3#2Q
+B @@tW
+	AN:Rb
+@f bB`
+2B`Ft
+%P3 2AY
+ R =
+H#H$
+DH4H
+08 2B
+"#9qPP
+)a@@
+J"RW
+JCBW
+JJBW
+!JJBW
+!j(*
+h18A
+!jC@
+f#BW
+U#0*
+(Q81
+!JH:
+:62U
+9qY!``
+ ( )
+2#9aR
+q(88( (
+2a+"A
+U2Q 
+@"QN
+9`1Ap!AP3
+9Q)A\
+RQCR
+ RQD%4
+2QE2
+32QB
+8Q))&
+RQER
+ RQD%(
+""QB
+XQ9"&%
+2QB2
+2QE2
+2QC2
+32QD
+8Q))&3
+ 2QB2
+2QC2
+2QD2
+32QE
+1jcbQ"b
+Dj32Q$b
+jcbQ#b
+%j32Q%2
+1:22Q"2
+D:""Q$2
+:22Q#2
+%:""Q%"
+:wpp
+ *#"QD"
+""QDZ!
+(Q8A7
+P tXAf%
+!2QB"QC:8*(2QD"QEF
+""QD
+:%"QE
+RQER
+8QXAW
+ tg8
+XAf5
+"QB"
+3"QC*)2QD"QE
+"QB"
+""QE
+""QC
+RQDR
+2QB2
+(A&"
+8QXAW
+P0t R g8
+X!P#
+"QB"
+"RQC2QD"QEF
+2QB"QC
+XaP)
+!:XRQDR
+URQE%
+(A&2
+8QXAW
+g71\
+P t00t
+!2QB
+"RQC2QD"QE
+0c 2
+XJge
+*%*'
+"#"a
+,`hA
+VV3/r
+Dpf0
+"J39
+%T`"
+PD:"
+E07U 'E
+P\ PP
+KDK"
+f:>:
+:E:7
+KfK"
+&"6&2;&
+f+D]
+w+Dh
+&"D&2I&
+!25)
+D+U-
+D+Uh
+``t2Q62
+l2Q72
+2Q8"Q9
+8ab!
+(3Ra!  4"A
+ &0  t
+"a"Ba!
+"a""
+a$Ba&"A
+a"Ra$Ba!Ba&"A
+"*)2a&8
+a$ba"
+aaR38
+"#"a
+jU (
+1/37
+91Y!i
+ w0l
+Vc&R
+*&2Q;
+X#ZfX
+*YrE
+S#`U
+:2jURS
+7#:f2
+U#xqji
+7":h
+ [DpU
+Z3 UTpU
+f`gE
+`" PWU
+07EP" P3
+0" "Z
+A&0!q2@
+]0)#
+HBPD
+pA]2JU
+$"Q\
+(6BA
+*Jf``
+%B&24f"
+P_1PX
+Ba&Ba+B!
+8sBa'
+03%Ra)X
+?1@3
+32QC
+ji`3!:
+``$9
+00t09
+xJ=rC
+y9!2!
+ pxD@HTZ
+!@w 
+0w +
+00tf
+a:8r
+3#2QA2QCF
+03%2A
+)1IARa
+Cp"S*$"Q
+`%C`USh1@
+ZDBQ
+&I&hQ
+ uC %S
+j" *
+RQxR
+a:RI
+"Qv"
+@U0"A
+Qt !!PP
+'d;HA
+rQ^r
+Q_bQ`BQa
+	7c8
+BQ^B
+*3 d
+bQ_2Q`"Qa
+(19"
+"#Y!R
+JUPY
+) Q!
+Z" (
+RQxR
+ba:RH
+a=ba?
+CJJB
+?`G!@
+`h!@
+!rQ#
+A`Ra
+1"Q#
+""AX%
+)!9q
+  tPP
+Kwzt
+CpzC`kSPZS
+iah!I&b
+JCjc
+XAb!
+8a(!9"F
+9qXq01!9a
+'.D r
+`@`0D
+:f:w
+ fSv
+CX"i"
+BAJe
+f bA<b
+`ht`h 
+@IE@
+X3PX%V
+bA}BQ6
+A|ev
+#`a!B
+D#IA`O1`D
+Q ra
+zxra
+'rAtF
+DrQ"r
+rQ$`p
+ZWRQ
+Q!RA|
+AtrQ
+rQ!f
+)QYa}
+Q@W&ER
+RQ?'$D"
+"QAB!
+"Q>"
+"Q@g%	
+2Q.2
+2Q02
+  t)
+  tH
+  tb!
+PD0@@tBa
+A"Q.BQ0
+URQ/R
+"Q.RQ1R
+ABQ0
+RQ.R
+URQ.R
+RQ/bQ1%
+RQ.b
+Ha U
+"#)a
+XaW"
+ZV`g
+RQ/RQ1
+bQ/bQ1%
+"C"Q0P"
+D04S
+2Q."Q0
+RQ/RQ1
+ bQ/bQ1
+ RQ/RQ1
+ 2Q/2Q1
+ZTzD*Djh
+4zr@
+3 wC
+RQ>R
+Q?bQA*G%S
+@FABE
+,BQNB
+d#`O
+jD@A!Jw
+US`a!jdR[
+JHba
+%`DC
+a*"a(i
+VZ,R
+USBQ9RQ6
+"a(jeR
+rQ6r
+JIBQ6B
+BQ8B
+&BQ7
+D#PDC
+tBQ9
+JIBQ6B
+BQ8B
+&BQ9
+D#PDS
+tBQ7
+ba(b!
+bQ6b
+bQ8b
+TBQ8B
+PYSRQ6R!	BQ7
+%`HS
+tBQ9
+V#`D
+D#ZYm
+rQ6r
+"a(jeR
+rQ6r
+rQ7rQ9V
+rQ7rQ9V
+bQ7bQ9
+rQ7rQ9V
+U#jDhqJyg%
+-RQ6JH
+BQ7`ISBQ9B!
+tpUCRQ8X
+RQ6BQ7
+ZVJF
+)pUC
+tRQ8BQ9
+BQ6RQ9
+USptC
+tRQ7rQ8
+a"a(
+tzfr
+rQ6r
+jhrQ8
+JIBQ6B
+BQ8B
+lJIBQ7B
+-"a(
+BQ9B
+RQ8R
+rQ6r
+`````
+jURQK]
+*^PP`PP
+BQMB
+*$  
+bQ?JG
+D#bQM@
+!"Q@`
+rQAe
+e#PD
+jUZYY
+RQ7RQ9
+BQ7BQ9V
+rQ7rQ9V
+RQ7RQ9
+tZVb
+bQ6b
+bQ8b
+bQ7bQ9
+f#IqY
+B!0i
+Ra#a
+@`Ra'`T
+Ba$PR!@O1@U
+2!3"
+Ba%B
+Ba&B
+D#IQ`b!B
+1ba"X
+b"fB
+hQZD
+Ba2j3
+f@X!
+UPX!`
+!2P_
+zSbE
+U`h!PX!
+!2je
+jUZX
+zSbE
+E#g$
+fpH!
+D`h!@H!
+pxtzxpq!J
+#j30E
+%P3S|
+jh@C
+ZW08
+#``t
+aF%]
+Q/F8
+zVA/%R
+Q(%F
+DJI+UFR
+#Jib
+3:9+D
+VJ41
+pptV
+VT1q
+x$z3
+q:w2
+#Z32
+&=Jf
+z301!::
+1PU!
+1@E!
+zzJwPP
+JEBV
+JGBV
+JwrV
+wpq!z
+"#	2"
+JCJUH
+ #A0" 2
+"#"G
+ (t"G
+9b8R
+JCJUH
+ #A0" 2
+"#"G
+ (t"G
+hRxB"
+4qu"  
+`" q
+`" )
+0# F
+r!	f
+q?"0"   
+0" 2
+p3 q
+0" )
+0" ql!2
+0" )
+"a7"
+f i$
+f i4b
+U YT
+TYdX$
++fZXY
+pW -
+ji$b
+Tidh$
+!	&(
+|!bd
+4H&y
+WYwe
+P5 r
+06 00
+``tr
+g7Dr
+g7$r
+3zf``
+`3 2R
+`3 2R
+`3 2R
+A004
+76Mb"
+ w;]2
+UZDI
+@@t]
+)U"U
+8%r%
+p"   
+ (0  $V
+9QIqhq
+JcrF
+D8qHQ
+D9qIQf4
+(=	'
+@@tV
+32Q-
+32Q/
+V2Ab
+px!y
+ (!)	
+"(@v
+"8B"
+jK`k
+b(Bb
+bb K"
+'hgJ"HG
+ji ,!`"
+@aAb
+pz!1
+0:!0=
+:"B%
+jkba
+*w`h
+p*!`i
+0:!  ``j!
+P tQK
+BU	iUieiu"e
+;Jfe
+;Jf%
+;Jf%
+V6	H
+;*3ev
++*3%u
+*$B#
+*zU%
+KzUe
+{jB*
+zHB|
+D"%J
+D"HR
+ #A0
+"	RB/2R
+tw8g
+tg3i
+{G:2
+3KDF
+"cEe
+	  t
+``$&
+zU``
+ `h!jD
+zx00
+Z300
+:D`3
+A74	
+:#9Q2
+100$&
+f3)87H
+mHa8q@
+D@A!J
+Vd# 
+Y\X&9l8
+0AG?
+AG?d 
+F?`'
+B?gfff
+@(CG?
+DG?P
+@(DG?
+LDG?
+KG?(P
+IG?@;	@
+@DKG?	KG?
+@p<	@
+P<	@
+JG?(
+@lJG?
+IG?H
+?h=G?x4
+H?X}
+F?TI
+B?<I
+G?,k
+@\<	@l
+G?@B
+G?@p
+=G?T}
+HH?w
+?l:	@P
+?DDH?
+	@Pu
+G?\DH?R
+	@HQ
+?`DH?
+?8IH?H
+G?T}
+G?Pw
+G?Lx
+G?H*
+G?0H
+G?dN
+G?xD	@
+G?p9
++	@t,	@{
+	@4t
+	@ E
+X'	@
+)	@$+	@t+	@
+,	@`
+?h=G?
+G?4i
+%H?@$H?
+G?4y
+G?tb
+G?lo
+H?lo
+	H?T
+H?/	H?-
+S	H?p
+m	H?"
+	H?	
+H?"	
+H?]	
+H?($H?
+H?F	
+H? N
+H?w!H?
+H?T!H?
+ H?B H?
+ H?_!H?@;	@|'H?
+ H?+!H?
+!H?F!H?<
+!H?k"H?
+!H?t
+@,"H?X"H?
+?v"H?Q#H?
+"H?[#H?
+m#H?
+#H?y#H?
+#H?X$H?
+$H?x$H?
+$H?2%H?
+%H?[%H?
+m#H?
+%H?o%H?
+%H?=&H?
+&H?X$H?
+F&H?s&H?
+'H?l'H?>'H?
+@p<	@@
+)H?0
+@6(H?
+)H?`
+@X(H?
+)H?p(H?
+(H?z)H?<
+@c)H?
+(H?U)H?l
+?l:	@,
+(H?4
+)H?D)H?d
+H?"*H?
+)H?5
+@.*H?
+*H?q*H?t
++H?\
+@)+H?E+H?
+@@$H?
+@6,H?Y,H?
+G?v,H?t
+-H?8
+@6-H?H1H?C-H?a-H?
+-H?/0H?
+-H?61H?
+1H?2.H?
+1H??.H?
+1H?O.H?h.H?g1H?
+.H?9
+1H??1H?*/H?
+1H?$
+@6/H?(1H?\/H?
+1H?(
+0H?*0H?I0H?x
+0H?d0H?x0H?
+0H?#
+2H?b2H?82H?x
+4H?`5H?
+4H?Q5H?PBH?
+=5H?
+8	@P
+?H?8
+>H?<>H?R>H?H
+?|>H?
+>H?T}
+:	@ff
+JH?TJH?_JH?
+JH?`
+G?/KH?#KH?
+??KH?
+?@;	@P<	@
+T	@X
+LH?6LH?
+?aLH?IMH?
+LH?D
+MH?'MH?
+cMH?
+OH?$W
+COH?
+mYH?
+?$^H?
+l:	@
+H?[^H?
+tH?X
+@p<	@
+`{H?<
+j{H?s{H?
+{H?t
+?e}H?t}H?
+|H?T}
+:	@(
+@@;	@
+@@;	@l:	@
+"a39
+Qf*?
+!	j"
+haZR`%
+08!R
+tbQ(bQ'e
+"a*"
+T"a"Ra#"
+P tba
+&ba+  $
+"#)a8$(
+:Ra&
+Bb!	
+*fXa`a!j%
+"#)a:*
+@@$f
+"W>F
+BaT2aS2aHRaL2aO2aPe
+"aO"aP
+  $&
+h$)$"
+UPQ!
+CPQ!
+U RA
+U RA
+:2@H!
+.J3`c
+V#ba
+"#Ra
+00t-
+VR+2!
+301!
+"aS!
+baL"aG
+RbaJ"aH@A!
+RQJR
+RQO2a
+@?!@3
+#baH
+QP2aT"aObaP%
+RQKR
+@?!@C
+#j1W$
+f#bQJbQOaR
+&baH
+qBaT2aObaP
+2QT2
+2Qr2
+QBZSb
+2QC%
+32aH1
+2aSR
+12aL
+2aJ"aWY
+J32QQ2
+RQO@S
+J32QRRQPB
+aP2aIBaV
+?#91
+QBBa
+3#2QB2Q@
+32QBI
+BQO0I
+BQPA{
+$BaP
+2aTBaI
+jc1T
+)@H!
+fbQW
+B)&-
+" !!2
+`EC !!G
+@" "A
+0" "A
+  t=
+"QT"
+"Qr"
+"QB"QF(
+*'JU
+QFJE
+"aS!K
+2"aH
+!"aL
+!"aJ2aWM
+JEQ$
+jURQQR
+QPRQR
+"aIBaV%
+"QF"QG
+U#Ra
+BaOZ
+RQOR
+RQrR
+|RaOjQRaPR
+Q>2Q?`
+Q@2QA
+jbQ>
+Q?bQ@7h
+ 2QAe
+M&#g2
+$Sp"SP"S+"
+"#0"S"Z
+0@t&
+30CAPD
+0@t&
+30@tBA[F
+BQ,F
+30@tBAZF
+0Pt&
+d2AZ
+d2A[
+01`7%
+01`7
+2Q R
+f#00
+RQ bQ!
+sSPU
+ZVP3
+04 2B<
+3A`3
+@A!R
+D#ZTPP
+1P\!pU
+YAhA
+BQ,B
+{" %t
+"S0"
+#K%r
+DBB`
+JH@A
+JfbQrb
+bQs%
+raK2aQ
+3#0O
+3#0O
+:401!pA!04C0
+9%ie
+D#@_
+ZfJE
+2aJJ12aR
+z#01
+:DZ3p_
+raZRaR
+Q;RQ<
+r2aZ
+fbQ>b
+Q?rQ@
+bQAb
+jizyP
+QBbQDrQC%Q
+rQJr
+wrQ/r
+rQ0e
+wrQ1r
+brQ2%
+RaTen
+i#`_
+x#PQ!Pf
+zUPq!R
+bQEpU
+bQGRQH
+bQJY
+aTeR
+raZ2
+V'e3
+JJ@N!
+:DBV&2
+2V22
+2V3B
+0t@3
+08A2Fl
+A2aW
+BaS2aO
+DBV(
+V)2V'2
+@t0D
+4044
+h)A|
+"Q&!
+"C,f"
+0p`p
+@+SR
+#J( !!
+"SBU
+5#<,
+Q*RQ)
+a1Ba;
+ba2%n
+aJ3B
+2Q,J32Q.
+ZTPO
+UPQ!P
+!pq!p
+"#a;
+@U RB*0
+JCBR
+"c	"S
+f$4e
+*0D BB*
+8#04
+:D@A!2
+3#04
+3SG#
+2Q%b
+2Q$e
+3#r!
+fJ_V
+`@tV
+` tV
+<, .!
+2Q"2
+"Q!:""Q#
+Q (%
+zzp"
+RQLR
+RQMR
+RQNR
+f$8W
+BQLB
+BQMB
+BQNB
+t f bGt
+0'$_R
+6 !!Z"`S
+Z301!j3@"
+ !`01`
+" D F
+Z" !!:"2
+Z301!
+ !`01`
+jE@J
+f#`e
+"# &
+J" !!*
+ *SG
+"#ZVP"
+*$ *
+*301!:
+"   tG
+"GtBg
+PPtG
+"GtF.
+8a@A!0"S
+D#`"SP"S
++"z"@H!2
+"#0"S"Z
+  tV2
+@@tIaB
+@/1@"
+a4ra)"a*
+(QW"n
+"V0"
+`"V1"
+`"V2"
+"V3"
+Ra(Ba)"a*Ra4
+{" %t
+3#0f
+D#`h!G&
+08!G
+tP(t
+0t*)
+0:E *UP"
+3  # 
+3#  $
+	@T   $"
+0q! S
+pv0p%0
+(aQl
+@3 9
+	@T   $"
+@3SP% 
+;U@U
+ZR9*Y
+3#2R
+9R1-
+D#iA
+PPtB
+`"0  t
+UPPt(
+R)!Ra
+"Z"PP
+)a )
+  tVY
+)  t)!``tV"
+PPt(
+)!)a(
+iQZi0f
+t``t
+f#Yai!F
+Uj"  tPPt
+2#7%
+2#7$
+JIji
+PX!P
+08!0U 
+`h!@H!`
+ @U 
+08!09 
+2BD!P
+ "(Z D
+:4B(F
+08t02 0 
+d"(Z D
+"(G:2J32
+@" 00
+(Z"(H
+(K:D@A!JB"
+2"(]@"
+2"(^
+(D D
+"(G:D@C!JB"
+wc0"
+"(\02
+"(\00
+iQPP
+jdiA
+ahQ`
+*iBF
+"AM!
+Q02 !
+`b iA
+"GD!S
+fPQAf
+F"GEV
+"GD!G
+f``tPQA*
+8#02
+TJ3JF
+F"GEV
+"GD!
+9!@9
+01`h!91`1!|
+F2BE
+2BD!
+08!0= 
+2BD!
+2BD!
+2BD!
+``tpD I
+@@t00
+f&WA
+7'T8
+00t&&
+ki`c!i
+{400
+F2BE
+2BD1
+5bQ&
+pxAp{ 
+D`aA
+pxAp{ 
+ZDIqF
+I	HB
+@HA@E 
+2BD1Q
+bBEh
+U``ti
+PPth
+f``tj3
+3 00tV
+fiqF
+ZwJf
+D@@t
+F2BEV
+2BD1
+Y	X(
+Y	X8
+Y	XH
+Y	XX
+Y	Xh
+*3PD
+PXAPV PP
+P[ Y	K3K
+hr!D
+`b "
+ (A *   
+KUK3W
+D00t
+BD!G
+D00t
+BD!#
+D00t
+2BD1'
+2B%2
+2B%2
+BB%F
+2B%BB&2"
+#2B&2"
+2B%2
+300tg
+UPPtg
+w#JI
+RR"e"
+fRBDQm
+#2B%
+2B&F"
+2B%2
+2B%2
+2BD1
+D@DA
+b+P] PPt2J
+ PP4
+!jeg
+8g2B
+F2BE
+2BD!N
+F2BE
+:9ZY
+fJI`i
+PX!P
+08!05 
+)*00
+@H!`h!@C `
+j3b"
+jDb"
+fRBER
+RBDQ
+2BE-
+00tVx
+#2B 
+00T09 00
+00tVu
+f+6R
+b#2b"
+b#2b"2
+2"#X
+2b#8
+2b"B
+2"#J32b#
+2b"2"-
+32b#2
+2""J3
+""D"
+f#bbZ`e
+@A!ZT
+3#2bZ2b^03!P3
+8@@t
+D#PPt
+H""I
+bY2b^2b\2bZBb]Bb[2bWBbX
+3::2bJ
+2F8fI
+2"KV
+"\2B
+B"[R"Z@?
+J3PO
+ZD01!@A!BR02R1
+2bK2
+""DBB
+t0Ht
+"ZB" 
+"ZB" 00t0
+"G""]
+"Zl	
+9!@9
+01`h!91`1!|
+"Z`8A
+D`c 
+2"FJ3bS
+8`8Ar
+3 `c
+`3 JUW
+b"Z`
+ufH\ZT
+b2"Z
+"H04
+301!:8
+``4|
+72"Z
+"H04
+301!:8
+VD	r"
+:U=	Z
+%`HA
+`d :UW
+IB"Z
+"F@G
+JHbT
+1`HA
+"G:7
+fD_`@4
+:701!
+VP6 
+KpHA
+pt :
+j3b"F
+ApHAR
+PD ps
+2"Z01!:w
+spq!
+jd:XG
+piq9Q2
+`3000tV
+b"-V
+00tG
+PQAf
+3Zffc
+7#hQ
+``tpD I
+@@t00
+f&[A
+k403!9
+3PPt00tY
+f``t
+f``tjU
+D@@t7
+@@t@
+D@@t7
+300tZD:w
+300t
+2b92
+2b.2
+CBbC
++CBbC
+;CBbC
+BbC"
+~jjb
+Rdb"9
+aJ32R_2
+:802!
+8kDF
+9qba
+tjU`
+:f``
+&Ia&Y
+&y[&
+300t
+  t)a
+$#"g"
+%#"g#"
+&#Vf3
+%")A"%&0
+2%""
+`:""e""e%"e&F
+-B%#2
+"e""e%"e&2e#'
+ZBHA"
+`D0@@tIa
+/b%5
+/2%8J32
+3#00`2e"2e%2e&2
+2e#B%.
+/"%5:"
+"%8B
+Dj""
+"#*$  
+#)q"
+%%jb2
+D#I!
+/B%4h
+8q0"
+"#"a
+/B%5
+%" D
+B%6*DB
+E*D(
+	*%H
+/b%48
+/b%5
+1:ib
+/2%5b%"J32
+j3b%8JFB
+D#J3H
+2%#B
+_J32e#8a2e"2e%2e&2
+B%#2
+2e#2%"V
+/2%8J32
+3#00`2e"
+f#iQ
+/"%60"
+"%"0"
+"e"(a
+2%#"
+2"%":""e"
+%"2%&)
+2%""
+`:""e""e%"e&F
+,B%#2
+"e""e%"e&2e#'
+/2%5b%"J32
+j3b%8JFB
+D#@3
+2%#B
+2e#2
+2e"2e%2
+B%#2
+2e#2%"B
+2%8J32
+3#00`2e"2%.
+	iQg
+(2%9
+/2%5J3
+%#B%70
+2%8I
+3#J300
+3#IaI
+/b%6
+%%Jfr%"b
+f#ia
+/b%4
+EJfH
+B%%ba
+/b%5
+%"Jf
+b%6:
+EJfH
+	*%9
+/b%4H1zf
+/r%5
+QJyr
+Ji``
+/"%5
+V(qJ2
+1hAx
+Ah1x
+1(Ah
+/"%6P
+"%"0"
+2%#"
+2"%":""e"
+"E "E%"E&"e
+"e3"e4"e5"e6"e7"e8"e9"E
+)!)1
+"eC2e
+"e%"e&"e""e#"e$"E
+)E)e"e'"EF"
+"UQ!
+959UIu
+U""e)
+2E	2"C
+2R_02A2R`2
+Rd2B
+bE	BE
+,r"A
+Xqr"?Y$X
+Rb?R"@bb@YA9
+RBKe
+ B "
+)$!{
+00t)
+"T |
+Tp@tI
+PPt``t
+ %e3
+e#`T
+F#@g
+e#`T
+v#pd
+e#`T
+%H3IR
+BBB2"
+RBLB!
+KB{rR
+Y1I!yQ
+00`@
+  te
+  t%
+9QIa
+74oB
+@3 2B
+pD BB
+3@@dBB
+ R b
+wdZB
+  d"C
+1@@t
+wg*}
+wd9M
+@@t-
+	G5/R
+00t|
+we6]
+we(]
+we)]
+we#]
+EHUm
+h%J3iE@b
+E85j
+UHEm
+h%J3iU@b
+U85j
+)*9:
+`JC'
+'pQAaK
+PVAY
+00tG
+1IAIQIa*(
+(" '$)q
+M)A'c
+)Q7c
+D@" F
+ e\1"
+meW1"
+00t `t91@ t2
+jG1%
+ %K12
+"#)q
+##)a
+YQ"Q
+ %:1jg!
+ `t"
+s%,1|
+  tV
+x%&1|
+2a/2
+pptV
+H!Q3
+00tV
+@@tW2b
+BG2]
+PcAPq
+ 3A @$*("
+I1iAYQ9q%
+00tB
+  t74-0SA0@$@
+I!9AiQ
+* VJ
+``t`
+ `t00
+  u (
+	 b "
+hPPtY1)Q
+q``t
+I!Y19QIaRa
+I!Y1iAyQ9
+  t00t@
+tPPt``t
+:678
+:576
+eu/"
+em/"
+%h/"
+%S/"
+%J/"
+e?/"
+e6/"
+(a0"
+ &#"&3&&
+"'hUek
+*(""
+SJU|
+SJU|
+#eX+
+#+i#g
+bc/bc.
+bc1bc0Z48
+ ZD9
+9Qiq
+dG6#W6 
+c/Vj
+2b/2b.z&8
+2b12b0z&8
+B#,@
+Bc1Bc.Bc0
+zfA5
+PPt``t
+*%IR9b
+@ tAC
+hSg4
+dzf|
+zDq9
+i!Y1
+(1 D 
+H!@" 
+00t@@t
+ YA9QIq
+ YA9QIq
+YA9QIq
+8EfS;
+j"2B
+300t77
+B!/-
+	00t
+fPPD
+`h l
+h	@f
+eH-"
+%:-"
+e4-"
+%,-"
+(Bf" 
+h3X#e
+H"2"
+``DYq
+f(+1
+,	!T
+'3tb
+300t2H
+'3kR
+ee,"
+00t@@
+eW,"
+B)*@
+B)*@" 
+B)*@"
+eE,"
+"004
+ hrXb
+@3 |t
+2'<@3 
+2g<B
+ZW004
+@3 |
+`3 b
++8Zv
+020r'
+"'* 3
+ 0;0 3
+icaG
+2'*0"
+ezVX
+ PD R
+j$""
+"d "d!"d"
+PPtRa
+e~+F
+Be!2e"
+X`aA
+i%2E
+HqJ3
+re"rE
+el+"
+(q  t
+%_+"
+eU+"
+2*)0" 
+"j)-
+qx4p%
+x$p%
+(q -
+(	 +
+P"0)$
+e4*B
+I-Y=)]
+"(/')
+#pT#
+Y1KV
+K5j3
+">RB
+``u`e
+X6pU 
+rb3r"5
+rb5}
+b3rb6}
+w RF
+fv<|
+jUYR
+XAZz
+GgT|
+hAjU
+7`h 
+y9jux
+ppuVg
+K5J3|
+*(ZD
+"", 
+ey)|
+KBZD|
+KBZD|
+KBZD|
+%`)|
+KBZD|
+eZ)|
+KBZD|
+KBZD|
+%O)|
+KBZD|
+KBZD|
+%D)|
+KFZD|
+"),0"
+"i,(
+X2P3
+e<)|
+e9)"
+KD*D|
+R(02h/bh0"h."h-
+KbZf*U
+(4P"
+(3p" 
+iqZhx
+*1rJ
+*WK"z"
+X705 
+XQZ#(
+JEqx
+*$Aq
+KTjU|
+FKbJf`
+(40" 
+ B 0# 
+%x(|
+hqjix
+%G(-
+bi0bi-bi.
+iayq
+	2&?0
+0tVc
+Rf,i
+H3PD
+ha2#99
+KRJU|
+2(B)!"
+0# %
+:  t
+004]
+7; |
+3000
+Q:%"
+JB(d
+  B 
+I!ra
+H1*$
+008A0?000t7
+zrrd7
+ r -
+R"7,
+:R"7R
+ Rb7
+""7'
+'&((
+9000
+X1!\
+79 J
+773J
+7+qu
+ * F
+* VJ
+@@t-
+ %zh
+@@t-
+ %uh
+ %ph
+ e_h
+ %[h
+B	ya
+DhaI#B
+jDIa
+P00t@@t
+00t9
+p0t9
+wg:x
+wppt
+G0# 
+ierE
+ji``t
+* 1Z
+ r !A
+00tPPt
+VPPtg
+f``t
+wppt
+yq0pt@@t1
+00t@@t
+`tVf
+00t@@t
+00t@@t
+:20C G
+*'""
+ R @
+KwHE
+px rb
+xAz"
+0" q*
+p" "e
+IAIQIa
+*(1)
+)*):)J)Z)j)z"j
+ r @
+yJyZyjyzy
+8BiR
+iB8b
+39b-
+)#;(
+PR Y3
+"@ tPR (#
+"Y3)#
+9"92
+:92=
+@`D|
+@EA@`
+ :D8
+j3BR 
+00t@@t
+&	)|
+p0D0w
+(JH8
+Ha&$
+DBR 
+DBR!
+`& Q
+i19!=
+qhag
+9hqVF
+@PtA 
+t@@t
+f&yh
+f7Ki
+fbU!
+fbU 
+fbU!
+~06c|
+hqg3
+%8e]
+e4e|
+g3t|
+8H3&
+Zx!&'-x
+~Jww8
+ B !
+2IrRb
+ %edm
+8bib
+`v w
+c ZT
++hb:f
+.j39
+8a0U
+8$9*
+V3	8
+00tQ
+91)!
+050a
+@%0a
+81&Zl
+&jLfz
+3K"f
+929"
+3IB9
+  t0"
+JJQ^
+IqAX
+(	)#f
+"(& 
+Y004
+c@@@d
+~ 3 
+*(A)
+"c-Rc.rc/
+@G6s
+2%-78D
+R&/rH
+%	VH
+"#/"Z
+ 2 %
+)!  t
+)!  t
+{00t
+(1  t
+(! "
+(! "
+4@"CB!
+9*y:YJv
+t	%@
+ uAKg
+i&)C
+1&(h&8yV(
+::<*
++9b"
+* Vz
+*(@N
+ef"j
+%[f"
+jUJcX
+)!![|(
+)!!N|(
+!B|2
++1@|
+<r9!
+ B =
+!z{2"
+0# F
+!O{f
+82XB"
+4'HC!
+z"d7"
+t8BVx
+A9aIq
+my%O
+!ozf
+$(D9
+9"929B2B
+2B,2B09
+2BD2BH
+cze"
+KUf4
+B"1a1z8$X
+)!(c)
+"$2VR
+82HC!Ey
+"Vk	
+hTbb
+hDbb
+Bb	H
+.x%W
+MH2(
+* Vj
+f)n!mw&($
+!Swf
+!Jw&
+*<2'
+ (A`HA'
+" "C
+$@" 
+Y!i1
+B!K-
+R! {e
+%`cA
+2! 0 $
+A.v|
+*DQ+v
+a	v(
+I1Y!
+I1Y!
+ B -
+e+0-
+ B -
+e%0-
+e!0-
+0"0"E
+';8B
+*E*&
+@K0BL
+f0bB
+91I!
+zvW$
+zf@3
+@T `v 
+PP4RJ
+pp4rF
+iqpptapm
+"!$)
+2b 2b
+YBiR
+)!"!
+@HA@
+"0  
+"0  t
+-	0(
+2"eA
+2"{-
+f#+(
+$H4Ba
+qB#*
+" )1
+"c*"#
+B"|W
+6Q6qPT
+&r"zg
+R"EVE	Q
+lPV 
+0U P8t2G
+H2Ge2Gf
+pPV Vx
+2H]2H^
+ZR<L
+b"pW
+"|a7pg
+R"W2
+2"pV
+2"pV
+bbp2"|Q
+c)aw
+f7{B
+pxApx p
+ztpX
+Pu '
+ $  
+$r&|
+agi`g
+XQf5
+aOob&Z
+akog
+DbdE
+a"oB
+bXhq
+ax&h6
+a$ra%ba&
+b*{f
+&#r$|a
+P`$VV
+bCaRCb
+pr "!
+P" R$zf%
+ ge	R$
+2Be2Bf
+2G]2G^
+"  t"CG
+<L!$n
+"Me"Mf
+a&,	
+"G]"G^
+[me-
+D2bZ2bE
+t,L0
+m00t"h
+1*gF
+R(|@@tPQ
+Y1R*~Y!Q
+R"|G
+J R#
+F2"|&
+#|2*
+i1P`t@@tQ"fI!
+Ba'y
+FPZ0
+PPtA
+bdZi
+d{bd
+1"dy
+D2bF2b
+![k2
+"{R"|b"}
+ R	I
+XARC
+R"pV
+(u"E
+(A"E
+KU0%
+"{R"|
+|&"C
+BrC	bC
+f(8"C
+rC	bC
+|""C
+RrC	bC
+rC	bC
+f)O"C
+|""C
+|""C
+|&"C
+|%"C
+|B"C
+3@t 
+!=j'
+!3j'
+8,<z
+|r *
+00tm
+P(A 
+@`4@DA
+f0bI
+*d*ujcb
+f0bG
+8t2A*
+.2A,2
+,bA-
+"!")a!9b
+"AJ"AK
+L*t*h*IB
+`D0BG
+iQb! iab!#iAa
+-2A,
+bA:bA;
+)D)d)T,
+ f |
+ U |
++)**0
+k%*()q
+```2
+jwZYj3
+`" )D
+`" )T
+)T|r
+i$YDYdYTYt
+`U &
+ U "
++8::
++6*+
+PV kb
+#{kyz"
+0" )D
+I1YA
+lR!=
+a.``h
+`tV#
+eZZRc
+PPtV
+X"R%p
+49!8*
+bpr"o
+""p 4
+ R -
+YJI*9
+* V:
+RA%2A'
+d:4|
+ e`1Vj
+_1%S!%
+q;ch
+b B 
+b9!1
+}b9*
+m])!
+!5a2
+*a2B
+!#a9
+9"Y2IB
+)3!D])#
+)1(#)A(3)Q"
+)!)1
+ @$ %;
+91 r @4 
+:8RS
+f#bU
+]	bS
+(b"C
+w6FpUA
+Qt_B
+Pe %!
+0) "U
+h$Vv
+	hqh
+iT00
+1jh`
+')XaH
+7(4b
+1:^7
+g#[&F1
+g# 1
+ahX`h
+&fh&v
+&F$&V
+2#0a
+06AF_
+2#1F
+!H"r"
+af\g
+Q<]W
+G%+&
+G%;Q,]W
+1PV!pU
+QxWPW
+1PV!pU
+PD BF8
+dZ&t
+pD BF8
+ayqf4[
+jDhai
+&DM&T
+PD BV#
+G%ZR
+PD BF4
+JHi$h
+Y&Y6YFYVRF
+|t@"
+(!810" 
+1pWHA7
+	8Q"A
+AF[r
+!0[r
+zrB"
+H"IaH2IqHBI
+dBA,
+I"I2IBIR
+bA4"A8
+bA8i
+&#)&3
+%V]"
+eU]"
+H',L
+%@]}
+a9!I1)QYA
+9!I1iQYA"a
+#0" "H4
+&CW"
+"0" 
+@"0ej
+&8HfH
+9%I5
+QYXB%
+X (A
+B"D#
+300tz
+%*$R
+j3QOW
+$zsb
+PW+"`
+!<W:"
+A%W*
+zU*3
+W:D:U
+UPPtRH 
+UPPtRH!
+x	fk
+ednV
+fhG@
+fd$H
+H8I#HHBc
+"0 '
+:!Vz
+[w:Up
+yIy9y)rI
+ZU"H
+@@t"a
+``tRa	V
+V$>R
+A*('
+sp0t9QfC
+8aZR2J
+B"rB
+AbJ	
+fb#-
+i(4 
+  t'
+|T05
+XA1yTYQRC
+AWT*D
+300t
+1bT"
+%c	%
+ $Afb	
+2"?V
+b?V[
+S2Rv
+BHrb.}
+hy	y
+y)y9rI
+b0rRprB
+b-rb>rb?rb@rR
+spptRb
+)q)Q"
+Pt@d 
+QiAa
+QI!PD
+UPPtzBRA
+fe)812h
+8A2h
+8Q2h
+00t@@t
+gh	@
+00t2B
+D@@t-
+k2*B
+[QFD
+!IQi
+):iJiZ
+``tw
+  t@@
+j"`d
+``t@@
+G6Lm
+ *S  t
+@@te
+PTA&e
+Tfl*
+300t2B
+pptVw
+PPtV
+ 0t-
+t  t
+&H)&xN
+fjjR
+PPt2
+x#VW
+X#Y"X32
+Y22B
+fj8g
+(h#g
+8h3g
+1`MBR!
+929"9
+!NM""
+Q2MRb
+*:800
+ 2R*
+3 2R#
+2b.BBI
+ $cF
+PPt@@
+V%,0V
+fg1h
+irh#i
+0bB(BR"
+x*y"x:rb
+CKxb
+wrB(
+2RF2
++2R:
+pptF
+y2y"y
+ifhE
+%"#&
+Iqr"
+R"/h
+4A.K2$
+"  t
+ 0t%
+1HJ2RH
+1]J2b
+c2R62R5
+1lJ2b
+1gJ8
+1jJ2
+1hJ2b
+1gJ2b,1gJ2b01fJ2b1
+  te
+ PPt"
+"#,R
+DBS*
+#|37
+"#|8
+Bc)"
+ADI(
+#RBJ
+b")X
+!pI8
+3AsI9
+A/Ir
+nf% 
+pptR
+&1R&2P\
+wpptR
+r&/eV
+Q Izu
+UPPtRF
+R&'V
+4PS!
+ARV6
+UcPQA
+V.RV;
+300t
+I2FH
+1zHrFHrC
+y!rH"
+ ACH
+13HR
+A%H2T
+2" p
+G2RF
+b!r"
+/:700
+?2R:
+H	@3
+1YGr
+3#2R4
+503!
+G#@B!@G
+BR5:D
+R:rRK
+4ps!
+wrR6
+:rR7
+08c:900
+2"'0
+b&2R.rBH
+q"G2
+z32RH
+#qXAp3
+0xtH42e
+0pu08urD
+,jwZ5x3B
+%+jp
+*zDG
+$@3 2R#
+`3 2D
+D BG
+#04 2R#
+0s Vi
+@K r
+zDr"
+*J37
+#@3 2R#
+1VDR
+htbE
+`ubE
+htbE	
+`ubE
+ptQgDp`TbE
+acDV
+D@@tG
+fmMM
+300t7
+0f 2
+8j&o
+0@tF
+1IC8
+#@3 2Z#
+@@tG
+A6Cx
+m	@m
+#pU RZ#
+(hUrD,
+id&g
+heithui
+BRD(
+!RT!
+BRT"
+URd X
+2d*R
+02D0
+1SBX
+`3 b
+,2TF2TG
+/ffK
+i:i*i
+f)7!
+/"VF"VG
+"&&V
+" "C
+&'"VI
+#|2'
+"V."Fn
+"&*V
+"&*""
+#|2'
+" "V#
+" "V#
+A(	'
+" "V#
+"&&Vb
+" "V#
+@(	'
+"&&V
+@(	'
+#|2'
+*#|5W
+"f),
+P3 2B
+""V*
+#|2'
+0" "V#
+ 1	AH
+p3 R
+	Y4Q
+w rB
+"&)q
+#|2'
+oh3`M
+@d ``
+hPxtP
+PPt9
+GpqA2
+/0wc
+0s 8
+@3 2R#
+32"&
+Sc@UcP3
+p3cp
+ %lh
+P3 2R#
+2"'V
+2"&"
+V&	Bb&2""
+2b"8qBRH2RI
+2"'VS
+""&V
+6H8'
+ e8h
+?h00
+Z3X42T
+00tM
+0" "T#
+(:  
+"$&V2
+""d"
+#0" "T#
+2$''
+B$&VD
+B"&V
+@3 2R#
+P5 0
+b"&i
+Rb&a@7R
+#`U 
+3RR#
+jU83
+B"'"
+"c'"
+B"SJ
+""Cn
+1l=8
+x*y"x:y2r
+q08cx69q
+FHqG
+2"'V3
+BRf2B
+y2y"y
+#2"&
+@3 2R#
+bb'=
+i	b"&
+xgwZ
+	9*I:)
+(+H;
+"08s0"
+0@t-
+t:H9V
+dfkm
+!H9Vd
+	@fiO@@t
+ff/00tb
+#839Q
+:q.2B
+x#y"x32
+929"9
+iqb!
+87e*R
+U RF
+2(q)
+afe=
+  r %
+Ifi9h
+E1h$e
+  t@@
+)u(#)
+80" 1F9BU
+)u"E(
+"  t
+bfi+
+  t%
+b"2B
+DKUf6
+3+"RC
+"  t"C
+f4/2
+<SrF
+\72F
+05A2T
+2"2R
+"&2IA)Q
+*#)q
+';:f2
+'5,<5W
+  tV
+5::7
+ *c'
+B *c'
+!q52
+;5Z(
+!85ZR(
+feER!
+BB8I
+pu R
+pU 2
+P3 9
+';%f2
+QK-P
+I!&e
+IQIAI1
+p2"2G5
+DIwG
+2"2B#
+TYg&
+@3000
+Ae,@3
+05A2W
+Hw@3
+01A9g
+EIW&
+01A9W
+Q?3*C
+	I%-
+9!I1
+P3 f
+P3 &
+T2A/
+p3 &
+Qr_	
+Uzrf)
+,KDJ
+J Vj
+hAbG
+:02a
+,8G8
+D Iq
+DI!Y
+""3M
+eudV:
+A&0 
+WdO0
+A>.H
+eOdM
+!\/BB
+!7/(
+pDA&D
+`D b
+@F b
+@f A
+&0c 
+)$"T
+qPPt
+`h!"I	
+XuRI
+XQPbAL
+Pf (a``tbI
+ (! & 
+ 8t Xu"I
+"*#2I
+*# 0
+0"0  
+ (ARI
+ 3 "
+02 "
+0" )
+OLEb
+"&"L
+&2VfB
+W6;H+G66
+PD F
+pIaB
+iQY1
+<jRa
+!XAZh``
+Z^00
+ax+b&
+M&(Af
+AY+r
+"  t7
+AC*@;
+QC*W
+1B*0;
+fS2jH2
+  t'
+300t7
++x	w
+1z~x
+fS:zH2
+%H3PD
+h,X#W
+Xh<X3W
+h#X1`uC
+]#w%
+l5&f
+,wW7
+= 9u
+~Q#+PW
+	Xab
+f``tQ
+)bE<
+pz py 
+ %!cVj
+)5"U
+)U)e)u)
+"E$)
+a%)h
+A&(.&8
+PPt``t
+x$H4I
+1VJ/,z
+	RG!
+ RG'
+w yq
+1F'07
+QE'W
+1E'0w
+D@@tBA,
+PPt``tppt
+00t@@t
+	M	}	<
+30# R
+H!Jf``
+3H7@s
+""4M
+""42
+&%Tb
+3 V3
+3 V#
+Qw%P
+#839a1Q%I1
+1P%0D
+#839a1
+e(bM
+AZ%R
+!G%B
++UPp$
+PS!Zx
+Al&I<B
+i,BL
+aT&9
+1S&962
+03!:D
+	`cA
+%i$b
+83`3 942
+*3Qy%
+  t 0t
+:":4RR
+)#)3RC
+,  t
+ tf<
+ tf\
+ tfL
+XQ,tb
+@U B
+PT B
+PD I
+Pw R
+pu R
+pU Y
+ Pw R
+pu R
+pU Y
+$Pw R
+pu R
+pU qV"pt
+PPtq
+O"RA8
+@@tW
+@U B
+PT B
+PD I
+`U b
+PV b
+Pf ba
+U Ra
+arALIZijYz)
+twjce
+B"H$
+@U B
+PT B
+PD I
+Pw R
+pu R
+pU Ra
+w ra
+#2B$
+pD r
+@G r
+@w y
+ A.!@G
+(dXT U (t U (
+ U "
+(t)%(
+B"E$
+D@`t
+`@tf6
+`twjb%v
+D@@t
+IqHQ"
+tHQ"
+$BB$
+Ag"H
+AG""
+@f B
+`d B
+`D a
+Xp`t
+JCi$
+*#Bb
+ @U B
+PT B
+PD I
+$Pf R
+`e R
+`U Ra
+(Pf R
+`e R
+`U Ra
+,Pf R
+`e R
+`U Ra
+UPPt
+<RAL
+10!*#
+"!*D
+I"Bb
+YbYR"
+&D{&T
+4BB$
+zB:2`V 
+DK3f6
+<	Y3
+QV r
+A9 jdx
+C2B$
+idh$itha
+)$)4"D
+h	iTh
+idh)ith9i
+""J$
+@3 9;2
+B"/ 
+0(A"F 
+P(A2F!"F"RF#
+  `  t
+ `  t
+ R"2e._
+* e9_
+1  t
+2"2 
+ %1_
+e!_M
+2"-)JYZ
+Y!i1
+%PM)
+\32B
+<32B
+0xurB
+rB	0xArB
+@xu2B
+P"0@" 
+BC	 @u (u"C
+9&h-
+Y&bJ
+8qHq2
+74,2&
+D:2@@
+:TPP
+:gZRb
+@@tW
+jC@@
+!	V8
+8$b(
+D#fD(
+<S2B
+jC@@
+jC@@
+e5R$5
+7mw:j
+D0`D `
+w0pf x
+2b51
+300t
+:837
+M	Vc
+00t-
+ PPt
+)!RA
+9ABa
+	flH'
+#()'
+)!9A
+w pH
+)aRA$
+ tV2
+9!I1
+39rV
+8"Vs
+PtV5
+0U RB4
+)!9AIQYq
+)!9ABA
+t@@t
+a)1Yq9ABA
+@3 2B4
+YZYJY:
+00tV
+S#|(
+$fj8XhY4XxYDX
+YTYDY4
+XcHSG5
+0U 2"	PPt
+7**8dVS
+$@w 
+hdHTG6
+`D BB4
+HfhV`D
+00tG
+(9HV
+C@@t
+4Gh0
+#2Z"
+"	"*
+4Wd8
+H"B$
+PCc@
+"7i 
+"7i#
+  tB
+PXtPR 0
+ZZP 
+ZRP 
+P"0  
+]ZZP
+PXtpf0PX (
+"0  
+08t02 |
+0"0  
+\::0
+08tPD008 (
+404A
+	YBXRjU
+PPtV
+96IF)VYf
++hEG
+g##X
+q "g
+, $A
+3jh(g
+iWXWW
+Y"i2"
+J"@3
+PZ0PPt
+@@tW
+@3 f
+4I1r
+}	Ha
+pqEw
+JPpD
+*iZ `t
+pf |
+w rT
+HA"d
+pf i
+&#)&36&
+'3?2
+"  t
+%%&"
+:"1k
+*9:?
+wzy9
+8B(R
+zyzx
+82@3
+91IARa
+1 "1
+  T 
+I!iAyQY
+; AE
+3-	:4
+0/1:9
+*(*+
+@@;	@
+@p<	@
+@l:	@
+<	@p
+H?\<	@
+H?\S
+H?T}
+9	@@
+	@4i
+ELF4
+P<	@
+p09Y
+l>+k
+g&3g
+ptf$-
+'W7B
+i1hs2#
+ZSjcr
++UBJ
+ba'ay
+2!09Q2!19a2!2)
+HQ8a(qRa
+:,\X
+<)!"
+(yKr
+3 IaYqi
+Yqba
+8G3#
+8CP3
+eTF)
+eRF-
+%OF-
+baGVC
+""cO
+e<F9
+%:F2
+%6FM
+-&%*
+e,F-
+ r Ra
+%!F=
+ r Ra
+1BR8
+&4$\
+e"X-
+R#OW
+RcOR#OG
+baCVC
+)D!g
+JHJfF
+RaCVC
+8C0f
+srJt
+Ra>R
+Ba+2a?1
+2a@1
+2aD1
+2aE1
+2aF2
+ B 0<
+A (0  4
+ )#&
+YaR!
+z9QZ77
+7/p:
+8P3c
+<(CY
+Yqh3W
+ %#&
+ Dc@
+W4,P
+(a2!
+`@`P
+9q2!
+PVcm
+w rc
+zDpf
+!<"Z
+Y*i:yJ
+X*h:xJ(j
+qY*9ZX
+2!<RZ
+R!=9
+#)j(
+Ra8|
+"|"'
+h#(jjb
+efVm
+aG8E!
+HqI#
+)Qw3 
+Xfhv`Dc
+ejDPT
+Yqr#
+G73B
+cKwzhG
+pfcr
+pz0bc
+3Vn#
+YCR!
+YcR!
+!)ba
+pG m
+@"c"X
+Pe Rd
+XdYqXtY
+i1Pe Rd
+XdY!XtY1
+f"sp
+P% ra
+3c2b
+ B "
+SIcIs
+HBBc
+HRBc
+@" )
+@U PV
+i#VU
+ePU]
+eNUg
+@F V
+\%JU
+ eIUb
+\%HU
+I3B!
+icYs
+@fsr"
+@CApUc@Ecg
+ D I
+@" )
+PD I
+@UcB
+xtRa
+@@@`
+"X2Ba
+W8,R
+PTsY
+P" )
+`hsjdl
+AlZh
+V5-R"
+CI6B%
+DIQA
+I1I!I
+@@tV
+pptV
+xgpx
+yQI!
+`aAjU
+fPw pf
+PPtVe
+PD I
+)!91&
+:9"Bb
+evTVZ
+9a2!
+p0" `
+`S0PP
+@U Y
+ %4TV
+`d `
+PD I
+D Bc
+@9A2"
+8s9Q2"
+9a2"
+9q2"
+@T Ba
+SVz#G
+Z 2a
+ :#f
+IAY1
+p3 2b
+912"
+9!2!
+912"
+9!2!
+912"
+9!2!
+912"
+9!2!
+8sr!
+912"
+8s9!2!
+D IAB
+ ra*q
+@3 9
+ @@t91
+@fc`
+tlBg9
+ ezSV
+cG8l
+`D Ba
+PX H
+ %CS
+@:cA
+P"C U
+	 #!
+%C U
+&"'&24|
+@UcK
+G3BK2
+zfp3
+;epf
+B8"iQRa
+;DPD
+""U(
+IABa
+JHBe
+)A)Q"
+J""c
+D"A>BQ$
+%3R<L
+82Q2
+Q%2Q3
+$f#L
+<C :
+,9a9q
+-`& 
+L+jb
+8918
+Y!Ra
+(t"H
+ u"H
+(t"H
+(t"H!
+u"H""
+H#"H$RH%RH&RH'
+(t"H)
+u"H*"
+H+"H,RH-RH.RH/
+(t"H1
+u"H2"
+H3"H4RH5RH6RH7
+(t"H9
+u"H:"
+H;"H<RH=RH>RH?
+(t"HA
+u"HB"
+HC"HDRHERHFRHG
+(t"HI
+u"HJ"
+HK"HLRHMRHNRHO
+(t"HQ
+u"HR"
+HS"HTRHURHVRHW
+(t"HY
+u"HZ"
+H["H\RH]RH^RH_
+(t"Ha
+u"Hb"
+Hc"HdRHeRHfRHgP
+P(tRHh"HiP uPXu"HjRHk
+X)"DJ
+"DKP(t"DMP u"DNP(u"DO
+HHbHI
+ubHJ
+"	L"D\
+"	M"D]
+"	O"D_
+DP"DQ
+DT"DU
+DX"DY
+u"DZ
+P(tRDL"DMP uPXu"DNRDO
+(t"DI
+ u"DJ
+DH"DK
+X)P(tRDL"DMP uPXu"DNRDO
+(t"EI
+ u"EJ
+(u"EK
+EL"EM
+u"EN
+EP"EQ
+u"ER
+(t"EU
+ u"EV
+EWbDI
+ubDJ
+(t"EI
+u"EJ
+u (u
+"  t"D
+ R 1F
+E)q"
+D)a"
+O)Q"
+N)A"
+M)1"
+L)!"
+te2#
+6  t
+ 2 e
+fJiB
+,Bj/
+/1R%
+B%=BA
+JEKT
+%H5""
+`3 2D
+JB2"o
+\912"o
+"o1a
+Ob"oAY
+3 2D
+DBc=
+TBc>
+f(@B#
+#=Bc2Bc
+H3Vd
+ Rc2
+"!'i
+8R#o!
+"#n"
+P" "
+!'@I 
+c`(t
+"GabGb
+d""#E
+qji"F
+qP(t"GaRGb
+Bcp 
+"mf)U
+`3 X
+b"mf
+2ba2b
+2a	9
+"mf-K
+"xepp
+rA"BA#
+$8eR
+""mf"
+YQYq
+H:5Xe
+%PD BC
+Rh2Xb
+U RC
+RbEY
+U RC
+RbdR
+R%2V
+XBfU
+eyf%
+U RC
+U RC
+W8$fe
+Ve	X
+U RC
+"HYB
+U RC
+eo!Fe
+PX RC
+R"m&
+U RC
+%YRR"
+U RC
+5YRR"
+08 00t
+b06 b
+RgfR
+lXQ)
+'mf)
+ PPt
+pf r
+pf r
+pf ``
+pf `xAbJ
++jrJ
+k&JC'
+Kf0&
+2a'2
+|'rD
+kHRH
+)xBw
+"cn"
+#kbcm
+"#lW2%
+	Rcl
+3@t 
+0# 2
+etN]
+``tV
+`i V
+0%BN
+&  t
+'*)(Q
+V("2
+0?100t
+3005
+0:0b
+0 `1U
+px0pu
+`PX 
+Z{:05
+03!R
+1 !Az"
+e[MM
+W9aIq
+ 2  b 
+Ia9q
+Ra+R"
+!PPt
+g`aAe
+MzfH
+Haba
+hQ9Q9
+eCL}
+h#V6
+hCVf
+P@3 2BP
+J b#
+P``t
+J3b! 
+jG@C
+JwpC
+jD@s
+<+tps
+f``t
+jD@3
+3H12d
++tps
+@@tb&
+JfJG
+PP`PP
+P_1P
+  tV
+ 2 -
+j Vt
+0"A*f
+0;s0
+@@t0UA
+"00DZX|
+	,	v
+@bAjU
+0EA0PD
+78&Vu
+p0t}
+P0tK
+%%K]
+J```
+|C)!Ra
+Uh!'
+u)q!
+*U`e
+a(Qw
+)!)Q
+@@tm
+@P`@U P_1
+ R @@t7
+@``@f 
+`o1e
+ )0`"
+X	PQ!
+U0PP
+`h i
+*:h2F
+w0rF
+P% Q
+"ac"
+w<1p
+W9+P
+9b2"
+w(G'(
+"  t 
+*3 D
+"8a)Q'
+wpptF
+I(eV
+%sIiag
+)A(aIQ
+"  t
+XAPf
+KfXqW2
+q``t
+ %RI-
+``t`
+%.IV
+:I&*
+{D@CA
+J K"
+%"IVz
+e IV
+B!XI
+iAhA&
+9A78p
+%iH-
+eaHF`
+(1)c
+shf3
+Y2Q-
+9r2b
+74Ifs
+Y2Q>
+YbQ>
+I"IRI
+9B9r2b
+I"Bb
+9B9R9r9
+Rb	Q
+9r2b
+9r2b
+9r2b
+9r2b
+dY2Q
+I"Bb
+9B9R9r9
+tY2Q
+9B9R9r9
+I"IRI
+9B9r2b
+I"IRI
+9B9r2b
+2a#2
+zr%8
+w%H@
+wpptrA
+w:+zf
+|tav
+@AA@f
+G2g"
+g2^"'
+$c%D
+*3 D
+XI&86&H<
+YR&9
+&H!-
+X/&8
+&H!-
+X-&8
+y1Ra
+jB!0V
+!0Jw@
+D@@t@
+ @CABB
+(:8#
+&X1ZW
+U0Y'
+U0Y7
+P309
+P309
+X$8'P309'X487P3097
+9aba
+F`3s
+|+g7
+ApuAm
+PqAm
+!Y1I
+@DA{D
+Y	G8F
+ ( B
+@" B
+@" B
+PD R
+PD R
+PT r
+@w B
+@w B
+@G b
+@f B
+@f B
+@F Y
+@U B
+@U B
+@E Ba
+PD R
+#PD R
+@I I
+:mjUZD
+0XqP
+K@@T
+`}0:
+B@@D
+@u0:f
+d0:U
+]0:Jzf
+0:OjUp
+K@pg
+B@pw
+K@`V
+B@`f
+K@PE
+B@PU
+B@@D
+t0:o
+@w0:[
+H0:v
+K@pg
+L0pD
+K@`V
+B@pw
+0@"0
+O@ "
+K@PE
+B@`f
+B@PU
+O@03
+B@@D
+w0 w0
+O@pw
+O@`f
+O@PU
+D0pD0
+O@@D
+p,0Pw0
+O@ "
+`*0@f0
+O@ "
+O@`f
+O@PU
+ZX0D0h
+O@@D
+K@PE
+B@ "
+0 E b!
+@J :
+B@PU
+K@pg
+Pl  f
+0@K 
+B@pw
+*+*D
+:jZV
+K@ b
+jUpo 
+@f ZV
+B@ "
+:Izt
+JG u 
+`w h
+B@PU
+K@pg
+O@@D
+:D*$
+K@`F
+G PD
+B@pw
+0p& 
+B@`f
+ZXZ"
+B@@D
+0@( `R
+0 % 
+:[zUZ"
+:-`o J
+B@PU
+`$0PI
+O@ "
+@-0h
+O@ "
+:.ZRz%
+@w *w
+0 & R!
+K@pg
+K@`&
+B@pw
+*Dp& 
+O@PU
+B@`f
+3:U"!
+0`'0@"0
+B@@D
+z3P"0:"
+B@PU
+K@0#
+B@03
+O@@D
+0J0 D0
+B@ "
+O@@D
+B0b!
+30z3
+"0B!
+K@pg
+*f2!
+.0p"0H
+B@pw
+K@`V
+0/0H
+O@ "
+p-0`"0
+B@`f
+K@PE
+*D2!
+O@ "
+`'0P"0
+B@PU
+K@@4
+.z"@
+K@0#
+B@@D
+0@u00w0
+B@03
+00t0h
+ w0`
+B@ "
+^ c0JE
+K@pG
+0pU0H
+B@pw
+K@`6
+O@03
+3*3p/0`"0*#
+K@P5
+B@`f
+0L0`70P30
+B@PU
+O@@D
+K@ 2
+B@ "
+")M81jc(AZRy-Y]im
+P`TJU`w
+vw4%R
+JFz3m
+BIA"
+ XA)q
+`" b
+`" b
+`" )
+Pf0X
+w0ZfzfJF
+pf jeJ
+`U0Z\
+B@@d
+F@@d
+pf j
+w0X"jU
+`U0Z_
+pf j
+w0X2jU
+`U0Z^
+pf j
+w0XBjU
+`U0ZX
+pf j
+ZDhS
+z0@w
+w0XRjU
+F@@d
+K@@T
+I@@d
+`U0ZY
+pf j
+hc@{0
+w0XbjU
+`U0ZZ
+pf j
+@w02
+ Xr"
+`U0Z[
+pf j
+A@0#
+C@0c
+`b00*A f08
+:"*fX
+G@P5
+B@P%
+ #0P3A0"0*&)1
+"0*#2&
+:"81:"*D
+`3 h
+A@`v
+C@`&
+ w0`*Ah
+JCjU '08-Z"
+B@0s
+G@0S
+pu00SAPw0X
+f0r%
+z\*UZV
+M@@T
+A@`f
+i!h1
+C@`V
+h!PV0h1Y!`ZAh!PV0h
+j3:Ux=
+G@p7
+B@pg
+`c0p3A0f0jUh
+30b&
+C@ b
+A@ 2
+M`c08
+ *A f0
+3A0"0zf8!*f
+(00"
+I@0#
+p3 :
+C@P5
+A@P%
+020(
+PZA**P30*3x]
+G@pW
+B@p'
+!pSAP"0
+Y0*3
+U0"*
+C@`&
+ *0`jA`"0h
+zvz"Xm
+G@Pu
+B@Pe
+!PsApf0j"
+j0@f
+pf j
+A@0s
+00:A0
+G@`v
+8}ZS
+B@`6
+070`sAp30ZZ:U
+s02*
+U0:U
+A@ r
+C@ R
+PW0 *A U0(1jbjU8
+G@0c
+B@0#
+ &0h
+03A0"0*U
+40r&
+"0:"
+P3 :
+)aV2
+8AHQ(
+KD:"XAhq)
+KUYAIQW
+P`TJU`w
+vw4%R
+JFz3m
+PXARC
+JA)1]
+ D r
+pD r
+p" r
+p" r
+ @FA`
+`fA@L 
+jnX"x22"
+J3jh:=M
+:4PAA@
+pAA@
+PHA@H 
+0PWAp
+@M0P\ PT0pwAZVp
+3:4Rb 
+	XEh1
+1(1H1Ra
+a+"a
+Ba,Ra h1
+"!+2!
+B!*ba-
+"a%2a
+!(r!
+0e  D 
+P3 040 V0
+)A`"  %0@C0
+	:;jb::
+	:4"!
+::B!
+!&Z3
+j:<-
+B!'J3:R
+!%Z-*+ 
+p,5 
+p"A0" 
+ K0p'A0" p
+3 0:0 $0
+@L JC
+2(#*%
+Q83W2
+M	:::4B!
+D0JE
+"  \0ZT
+`,5 
+ `"A0" 
+ L0`'A0" p
+3  $0HA0;0
+@M JC
+O(C**
+qHS=
+=	JKJC
+"  =00:
+P,5 
+ P"A@" 
+qP'ApM
+@"  *0
+@L0(q 
+	JLJJ
+*DJJ
+ .A 
+!	w:
+AJ{z"
+rA"a
+0,5 
+"  ,0
+ pr0
+}	*+*'
+w0zz
+a*$M
+Q*ojd
+AHai
+ba'h
+ABa&
+BApD 
+A@K0`bA 
+gAp{
+0pf 
+w `d0
+ pz0
+@J w>
+QJK}
+y *DJ
+y JJJG
+ w0z{
+	*Jh
+(a b
+M	(q
+XQP,5
+"A@"  
+u pN
+'A@" 
+ %0p
+GAp|0XA
+P\ ZT
+Y JGJEX
+Y b!
+jDJE
+f0jg
+U0w6
+P,  _
+P}0 YA
+Z-*$ 
+"AHq@<5@rA
+0o  4
+0"  
+'Ap6
+G 0" `7Apj
+@L0`3 
+Q040 /0
+@G JC
+}	jb
+	Zfj
+M	*&*$
+M	2!
+:"*$X
+HaP40
+30:6
+H g3
+I Z"h
+PG  V
+pU Pm0@|0
+YA@U 
+D @G0J
+Pf0]
+Y jb(Aje
+j$*#
+<5"a$0m  ?
+BA0D 
+7 020@
+GA D pk
+'A`"  #08Q@M0
+z 0w
+q07 
+IA'3
+HAjdjg7<
+fj"2!
+@b!#
+f)A2a
+h1B!(*$*#
+B!*hqj4:"
+OJ3b!
+B!-X
+Z4:"
+!"2n
+8a"n
+R!/h
+jEJ3
+2b4f
+2b5-
+Bb5B"5f
+vw4%R
+JFz3m
+GRC0
+#RC1
+PXARC2
+CRC4
+!RC5
+PXARC6
+ORC8
+'RC9
+PXARC:
+KRC<
+%RC=
+PXARC>
+2"5f
+2b5-
+H?6A
+*(2B
+ B 2"
+300t2D
+* VZ
+B&"<
+07	I08 2R
+07	,08 2R
+09 2R
+B&">
+09008
+09008
+09008
+* 2H
+E Pt00t
+HxRH
+)5)EX
+D BR?
+D BR?
+ 2 "
+H?6A
+300t
+3J?6A
+H?6A
+H?6A
+3J?j3J?
+* Vj
+:f3	%
+,c2J
+"J	"J
+H?N3J?03J?
+@T 2$
+&37f
+%z	=
+H?6a
+#'2#(
+eO	-
+J,R"J
+%E	-
+0?1 %!0"
++J?6A
+"J	"J
+):)Z
+e)	M
+D@@tr#'2#(
++J?6A
+):9Z
+ 2 !N
+"X|t@C
+BJ	2J
+ 0t!
+0# 2J
+H?6A
+ R !
+rd!B
+H?6A
+ B 00t"
+"J	"J
+I:)Z
+"J	"J
+Y:9Z
+)19A
+(^"A
+"J	"J
+"c""c#"c$"c%"c&"c'
+"c2"c3
+HC(S
+BjSb
+BFhB
+"#;9
+#;b&,
+HBVD
+	BjSb
+iBj&A
+BFhB
+"#:9
+#:b&,
+: f"+%
+H?6A
+H?6A
+l9Q+:
+=G?6
+LR"A
+\r"A
+LB1p
+"A \b"A!
+G6]@q
+"Vb"Tr
+*5J?<
+?!5J?@
+07 A@
+ B$;
+XRb%;77h
+	r#)
+7r(m
+rGHC!
+JNR"TPT
+04 92
+J?u4J?
+T4J?
+Ra.ba-
+b!,`
+2!,"#&&R
+a/<$
++30w
+!,"!/
+B!,2$&&S
+!5Vj\
+8y0:
+!6R!,
+URA%
+ b!,p
+"&;"
+!,2(&&S
+2a3}
+2a22a02a-2a/
+XB!-
+04 2b
+0twj
+!,2);7
+2))X2
+$@5 
+B!,2$&&S
+	912
+!12D%
+H?6A
+)t)d
+ ) "H
+(2fj(4
+")4(
+ r XC(e  
+)Q(T
+``tVvP
+PPtV
+ge	QG
+(6 +0W
+R')G
+D !h
+gd<B
+0XAJE
+9"')Gb3
+" % "C
+'"'&
+"CW"
+ "Ch
+U $ "CU
+H?6A
+D@@t
+HRb$)PV
+b$;RD
+$TY6W
+(""mW
+RdT2
+" "CH
+]5J?6a
+py y
+pxA8
+pxA8
+pxA8
+pxA8
+PR4 U
+is2&
+@E IS
+H?6A
+ R$S
+*Xgx
+08A2B
+5J?6a
+U#P`
+`r4 7
+ Vx	`fAL
+@F b
+d@w rFd
+(27r
+ $ "S
+'6J?6A
+H?T5J?6a
+`i i
+`ht8
+PXA8
+XCPS
+Ve	8C
+	)1"
+LB $ 
+2bV1 
+b"VQ
+PV RbV
+b"V1
+06 2bV
+R"V1
+05 2bV2"V
+RbXQ
+R"X1
+05 2bX"
+05 2b
+BR.2R2
+2Bg2Bf
+66J?6A
+5J?6A
+H?6A
+H?6A
+05 0R4
+iajbr&
+Ba	H
+ B$,
+D @DAy
+$@G 
+HABH&
+DpU RTD
+P@t0Tc0E
+$@F 
+04 2Q
+H?P"
+00t"
+$ #!
+00tB
+PV RT
+ZXPU!pU
+3 00
+p3 2Q
+2#:p
+07 2T
+H?6A
+f2&K
+PX0P3
+H?6A
+20: 
+$V92Gy
+0: 92gy	H21
+04 92
+K3H2
+  t'
+x5J?+
+J?4(
+HSR#
+%5	=
+pptw
+V	!F
+wpptw
+pptw<
+V2A 
+V2A 
+9a)A
+&,J?
+,J?6A
+7	/2
+3 2b
+08 922
+00d2Hb
+209 92
+@H Bb
+20@tBB
+%Xwy
+H?f5J?6A
+@$GY
+H?6A
+H?6A
+H?6A
+H?6A
+Pf i
+H?6A
+`h ir
+x&(#
+fsPPt
+J?6a
+$BB2
+$B$&fT
+H?6a
+H?6A
+53fY
+fX!`
+C0" 8
+0" 8
+0" 2$
+0" 2
+ # f
+"0 /
+00t@@t
+#H21
+D I2
+J?x6J?X
+Kp/1p"
+"0&>-
+h	"%n
+Gh	"%n
+2"F|
+O6J?6
+:D""
+&u2&
+Tf5f"
+H?V7J?6A
+@@tVd
+zu"E
+2"UM
+*rB`
+:rpw
+:203
+ @t!_
+@@t-
+  t1@
+XCVB
+  tBA
+: Q{
+ t"C
+ "Dh
+  tR
+J?6a
+(*""
+  tV
+J?6A
+C"*&
+hB$<
+HC"D|
+J?6A
+8J?k8J?T8J?58J?
+7J?6
+l**=
+P%  pt
+a:{g
+fcbc
+dbU|
+J?6A
+J?6A
+00tPS RDE
+FP3 2DF
+J?6A
+H?6A
+ey>1G
+Xeu>17
+H?P!
+&"=&2_
+&#	&3I
+H?O?/
+H?6a
+79C2
+2")9
+2" 982"!9H2""9X2"#9h2"%9
+""1"h
+H?6A
+* VJ
+J?6A
+7J?6A
+$'RBD
+H?6A
+f#b!T
+J?6A
+J?6A
+,J?g
+J?6A
+n,J?`,J?
+7J?5,J?6
+H2hRe
+R*LV
+0Rc 
+&8)&HO
+"";"
+"";"
+"$-'
+UPPt(
+ r B
+Pe "#
+""&&R
+Rb0b
+ &c)
+J"'$7
+""mVb
+820 
+";% 
+300t(
+H?6A
+H?6A
+7J?6a
+t 0t
+s:&R
+8&BS
+H21Y
+"  t'
+17J?
+7J?t
+ $ "C
+ $ "C
+f2/!,
++@@tPP
+2J )
+BJ!RZ
+H? $
+H?!$
+H?"$
+H?#$
+H?*$
+H?,$
+H?-$
+H?.$
+H?0$
+H?"'
+H?c'
+H?((
+H?)(
+H?*(
+9J?x
+H?{9J?`9J?99J?
+9J?6A
+ `t,
+H?6a
+ `t!a
+"#R$	W"
+  t2#,
+H?6A
+)%L9
+Bh%8
+8J?f
+H?6A
+* Vz
+  t1M
+  t9
+RC	|
+<ERC
+@HA@H BC
+H?6a
+ `F }
+ $ )
+ $ )
+8C7s
+TfddB
+BcQ2
+H?6a
+1Bn0
+09 09%
+ <(B
+H?6A
+L2B	
+00409 
+c-AD
+D@@tK3V
+X09 9X
+@F BG
+l@F 
+(2ej-
+H?6A
+ * ,
+"   
+H?[:J?
+H?x<
+;:5XQ
+:5:?:7:9:8:>00
+Ar(V
+fh)x
+Ab()
+("f"
+H?G:J?Z
+YJLJMJHJBJNJKJI@@
+3 2J
+2&V7s
+!2&)
+=:J?
+)1"&Sq
+&,RZ
+PY Y
+09 2E
+2*(2
+P3 9F
+hCQW
+@$ 2'
+H!:49!
+1:J?6a
+@E I
+#:J?6a
+@E I
+(&&Y
+b"(9
+@@t  tVT
+'Gj$
+2.(8
+`" )C")
+j0& 
+05 Q
+R%Sf
+@" )
+HD@C
+aHig
+jUPP
+3:=:<:?:;:9:200
+r%mx
+zxy!r
+!B$)
+:J?6a
+:J?`
+9J?6a
+  tXDf
+XTVe
+h`g 
+h`g 
+v`g i
+pf iHb
+`h i
+R"%9
+XRRg
+8T0:
+PY Y
+  4@R
+P" )H
+g04 
+:J?6
+(2fj-
+o:J?6
+pptB
+Zf`j
+f`h 
+a%f`h 
+fhE &
+0" )E
+H?6A
+zxpp
+(Bej-
+9J?s
+ZDR&
+GR&"
+:600
+e@F 
+e@F 
+9J?6
+ Pt-
+B&97
+04 ,
+b&HJ
+H?Q	H?+
+H?6A
+H?6A
+H?6A
+ B Vb
+(R@"
+2$)!
+2$)!
+"d)!o
+J?6A
+(2ej2"C
+32bC"
+32dO
+"";e
+ B !*
+")X")
+hbXTV
+(rdjx2
+wy2r%O
+wreO
+wy"r%N
+wreNx
+ibxbV'
+8SB#;
+(2Gb
+(402
+00thE@@t
+K&1/
+z[DW
+:J?6A
+ 0t"
+(&fY
+VUUU6
+`o1`e
+iAhG
+B#$VD
+B&&B
+"#$&
+"&&"
+@G?6A
+"  t
+ 0te
+"0  
+?Q0J?
+H?70J?w/J?a/J?D/J?6
+b%!'
+B)mb$
+0J?6a
+JD2E
+(=2jD
+2bi2
+:22bj"
+H)!(
+i{f2
+T&{T
+$0J?
+J?6A
+  tAM
+diVX
+2$iV
+J?6A
+  t@@tPPt
+G<>q
+*#RB
+4/J?
+.J?d.J?6
+"#9"
+JHKD
+300t
+j504
+ppt2
+-J?4.J?6
+PPtYQ}
+00t@@tm
+JHZD
+(QRD
+J?6A
+_00t
+  tVR
+aXAhq
+QhA`U 
+ZhA`U hq
+uRB.
+b%mb&
+T&U#
+#AaaQaa
+p0t@@t
+@B$^9a
+"$M9
+2dMA#
+:J?<"
+r#	p
+'   tV
+b()`i
+f bh)
+')`h bg)
+')`h bg)
+xAfW
+x	r',
+')`h
+bg)"C|
+	J?6A
+bLVX
+"LVZ
+/J?C
+JDRJG
+""E9A"A
+f2 e
+;J?=
+J?lh
+DBHE
+-J?6A
+u-J?h-J?6A
+/J?6a
+[r'l
+@9;J?
+;J?6
+LyAY
+Y-J?6A
+  tA
+J-J?6A
+J?6A
+(&fXO
+ ( "c
+	J?x
+?,-J?
+	J?J	J?
+	J?6
+@@tI
+HEBa
+hV`o
+$b&;
+B$oH
+B$mB$
+Gr$n
+TfXwr'9
+9r# 
+# V>
+8"#:
+TfV!
+%b1hc
+(i  
+84 #
+C8F03
+(&fX"
+;J?6A
+H?b!J?
+G?B!J?
+r"&Ra
+R"92b&
+R":f#
+Xr'l
+BA7b
+V$/HCB
+Tf^#
+FHCB
+	B$m
+"9ea
+f(Jb#
+?WB$l
+@@t&
+TBA7
+HxCr
+Vr'l
+(p2(>
+L@H!
+Ur'l
+1BA7
+wUb&l
+#pb#>
+/	Au
+""E$
+m1J?Y1J?B1J?6a
+h&f&'!
+jhr"9
+"  t
+Kr&n
+$f"$!
+f"+".m
+H?6A
+2"&&#
+J?6A
+r#)G
+kR#&&%
+&(+&H
+"c,V6
+"#&f"-
+H?6a
+p@GA
+H?2<J?#!J?
+ J?Z J?(
+@) J?6
+N@@t)
+	2%:
+J?(v
+IaYqi
+IQIAI
+I1I!I
+a{:7
+VJ	p
+e+r%)
+'px 
+R%V7u#
+R04 
+1^R04
+J?6A
+R$UP
+*2BT
+U # "DU
+J?6A
+J?6a
+J?6a
+;J?J
+"#9V
+g;J?
+J?Hv
+"$9V
+32T~
+R'&&%
+A?RG
+OB$l
+"pB">
+"'&f"
+ba1r"9
+!0BX
+@JS@ES
+"9K=
+f2"&&S
+05s2A
+2"92
+8DRC
+b"92
+~ppt1E
+w8Tq
+,*"A
+""92
+ R!0p
+"'m""
+""9""
+gb(r
+VB.ei
+!0@H
+!3V*&Q
+j""9(2
+b/gh!r
+VZ#"
+*$"a0
+"!0@B
+R!0@
+""&fR60
+J?6A
+(   
+  t00t
+72I5
+H?6A
+H?6a
+H?6A
+2#&fS0
+ t  `
+pptp
+tppt
+N"c(Bc&Rc'
+"c(0
+fB !
+:4"d(
+-)!(
+ `t@@
+PPt!
+I:2j
+H?6A
+):9Z
+H?w!J?6A
+!J?6A
+!J?6A
+!J?6A
+H?%"J?6A
+H?H"J?6A
+"J?6A
+"J?6A
+"J?6A
+""9VR
+H?0#J?
+#J?6A
+""9VR
+H?S#J?6A
+H?v#J?6A
+#J?6A
+#J?6A
+"J?6A
+H?k"J?6A
+_<J?N<J?6A
+PJ%+
+H?6A
+`200t
+gfff0
+8"#<
+82#;
+ `t]
+H?6A
+1J?{1J?6A
+00t7
+2EO2
+$b&=
+8B%=
+#2J?
+1J?6a
+2HRhB
+$R%;
+$B$:
+8R%;
+82$:
+I8YXihyH
+1J?6a
+(#'j
+*(0"
+IAIQ
+2$mrHy
+2E52E72E82E92E:
+&J?t
+hSQI
+hCB%0i
+<B%3"
+@ $ 
+_"e3
+2#m2#
+300t7
+00t79#2
+J?6A
+J?6A
+"&&^
+J?6A
+J?p$J?6A
+(&&^
+J?!=J?
+<J?6
+D`U F
+hB$;
+"pB">
+8&J?
+J?4"
+?_2J?6A
+B#.F
+i$b#.
+"Bc."C
+J?6A
+2".Ag
+2".V
+2J?P8
+VJ	%
+m	M	"
+}	ZS)
+` tw2
+zK3W
+J?6A
+#  t2
+J?\&J?M&J?o
+2J?6
+ & )
+BAGbB
+"AG"
+A"AH
+B2#l"E|
+	Y1R
+050Q
+R$32
+@05 2d3
+J?6A
+j2A'
+"  t"F
+zc@f
+&Zc@f
+300t
+J?(9
+  tVR
+r%)`g
+PV Y
+A 3 
+J?6A
+J?6A
+@@tR
+")nV
+	]VY
+p' R
+"#R!
+J?6a
+300tB
+8BB#91G
+T8BBC
+32J|
+J?6A
+b&;V
+300t7
+"&K02
+300t7'
+@@tI
+R$0 E
+PPtb$
+r&&fW#b&9
+x2`g i2
+R%V7u
+r%9w
+%J?6A
+H@`tR
+D#I1B
+JCIAB
+J?C2J?
+J?6A
+Rf0|
+h3PV
+2b9(
+J? N
+J?0u
+J?6A
+h&f&&
+g3n1U
+`30V
+H?1%J?
+$J?6
+2$;7
+)a9A
+RA&R
+2$;7
+H204
+BA2BA1
+`pDw[
+iQb!
+`h bG
+922$T
+32&m
+22&m
+"L2#
+"$;"
+J?R$J?
+J?6A
+(BAg
+""9:2
+I?|&J?6
+C04 2b
+G?h<J?
+J?6a
+"$9V
+R%0%
+LbAl
+&(fK
+f i8
+AbA@
+TbAG
+"#m(2
+  t0C  I
+I?6A
+ & b
+`b "
+ f "
+ ( i*):@U
+5WKT"
+D 2H
+2"'2H
+""' (A"H
+:R"(
+H%*$B
+PV b
+`U b
+`U b
+`g 0z
+ 2#,
+Y'i7
+	)1"
+HH1M
+=J?6a
+9)R#
+JU+Uh
+i%y5R"(h
+H%*$B
+H?6A
+@@t-
+h'BJ
+"(&"J
+2(&08A2J
+"('"J
+2('08A2J
+:R"(
+H%*$B
+")'"H
+@@t-
+2)&08A2H
+")&BH
+=J?6A
+ R !
+I?6A
+I?6A
+I?6A
+>J?6A
+?|'J?L'J?''J?	'J?
+&J?6A
+@BSN
+@BSX
+ BS&
+  t "
+  t "
+00t 
+ ``t
+iq  tiaiAbQ
+I?6A
+  t``tpptf#
+06005
+ 2D1
+'J?6A
+  t "
+00tVS
+#8h0
+@@tPPt
+BH	RH
+BH	RH
+P)pf
+s)b#
+'J?6A
+I?6a
+&b "
+  t00t
+*FPD
+*&P"
+@@tPPt00tW
+07 2F
+3 2G
+D3"a
+I?6a
+  t0
+"  t
+*3"a
+I?6a
+00tW
+`c bE
+f bH
+I?6a
+ R 2#
+I?6a
+  t0
+u2"a
+k2"a
+`2"a
+I?6a
+@22a
+I?6a
+t00t@
+'J?d
+"  t"D
+0 `0"
+@  `"
+D0%D
+*$0"
+!.2H
+ $ )
+'J?f>J?;>J?6A
+ e/+
+f"(!c
+e8,2
+1?J?
+JHR"
+ZWBf
+JFr"
+zhBe
+#D""
+ r';
+(Dr(>
+&Dr&g
+"DR%
+(s"(r
+%e@T 
+""HV"
+`6 R
+  t00t@@t
+eF*1]
+#D"D
+32D	
+YQ  
+A"(n
+Cd"C
+x(J?6
+"G	"G
+/"g"!V
+2g#8
+(erC
+,b&l
+?J(J?
+,B$l
+0C b
+eG+RB
+2" 0:
+2Eh2E
+2"HV#
+PPtV
+B" @J
+2"!G:
+"#@o
+R""PT
+""@#
+jy!I
+bc2R
+Bb	BB
+I?6A
+=	R	
+%	+B
+ (A ) 
+I?6A
+00t@@t
+I?6A
+ *0 3
+"0*3
+ *0*3
+7 *0*3K
+*J?6A
+9"!(
+`3 9
+f|x9
+@@tr'
+@@t'
+  t00t
+@@tF
+1<*09 I
+  t "
+*(2B(
+(*f2X
+*J?6A
+(	 ,
+I?h*J?6
+j 2"
+*e`&0"
+ee&-
+RH,BH-2H.
+h	 & )	
+"  t
+300t&#
+8	 #
+") V
+JZ*:
+7Yl0
+0090
+) @t-
+@U A
+Y3BC
+HY"C
+I?6A
+8c9b
+  t 
+YJ"K""h
+%`d5
+Q&h"x
+`i i
+00t]
+	HD@D5
+  t0"
+H?6A
+H?6A
+H?6A
+H?6A
+00t2B
+@@tPPt
+1u'2R<
+1f'2R<
+,2R?
+I?6A
+I?6A
+I?6A
+"&N*
+2&."
+@@t0
+?~@J?
+@P@J?
+00t@@tPPt``t
+0t03
+B&2B
+00t7
+%8$2B
+I?6a
+I?6a
+H?6A
+t00t
+  t2
+  t2
+H?6A
+00tB
+#00tBB
+300tB"
+H?6A
+0tg3
+w6~b"
+w3-F
+I?6a
+-	  t
+004:22
+?;@J?
+  t`"
+(V@B
+  t00t
+(R7R
+(R7R
+I?6A
+"H&"H
+"J&"J
+I?6A
+"K3V
+I?B@J?6A
+@@tpt
+ `tPPt"'
+xXGW+
+w yX
+ RB%
+@J?6A
+  t1,
+I?6A
+F+J?3+J?6A
+8f00
+00t"a
+x	PP4p|
+1R%[
+8!Rb
+@J?6A
+*J?6A
+Y&X!i
+PD X
+   t
+H00t
+3`h i3
+080(r 3
++J?X2
+PPt``
+pptra
+  t00t0
+Yappd0w
+D @3 A
+d+J?6a
+  t00t@@
+PPd0U
+X+J?6A
+K"K3KD
+K"K3KD
+ ;D@
+"00t@@t
+PPt 
+  t00t
+  t (
+  t (
+  t (
+?				`
+00t  t
+H?d0
+ `t|
+ # `0
+" ( 
+02 !
+#02 |
+AJ?\B
+PPtW
+b&" 
+b&"0F
+D@I F 
+B$;"H
+ R%;2H
+B$;2H
+B$;2H
+ B$;
+1Sz8
+  t (0
+ 3 2I
+:	@`Q
+H?L	
+++CCUNG\
+@p<	@\
+?P<	@
+H?h=G?
+H?T;
+H?p;
+S>U2l>
+@@O8v?
+r1?L
+<	@8
+H?|<	@
+?aCoc
+@@;	@T)
+<	@Z
+<	@.
+G?l:	@5
+6H?{
+@%6H?Y6H?
+,	@X8H?
+@$7	@
+,	@47	@
+?o2H?
+?P:	@>
+9	@D
+:	@6!
+I!Y1
+I!Y1iAyQ9
+I!Y1iAyQ9
+I!Y1iAyQ9
+I!Y1iAyQ9
+PPt@C
+"Vpe
+0S G2
+0CDB
+dAJ?
+H?EAJ?6A
+  t1
+8""K
+#/2#.
+Z"".
+b""*
+300t
+b  tB$)
+d""(
+d""(
+j""(
+bb&)
+"#)!F
+"#)!=
+UPPt
+  t "
+  tr
+"K3  t
+""*I
+b""*
+h""&
+ $ )
+\V0g
+9AG6
+KfKwg
+[U@0thQPPtg
+ # 1
+DIQ0@D`D
+Y!ba
+30Pt
+p0t0#A
+040  4
+0  4
+XQPe 0S @1A7
+wp@t
+" Pt
+ha2!
+prA&
+prA&
+"  t
+;00t
+300t
+ 0t0bA&
+v&&i&6nF
+`j 1
+(*iA)
+dr'&
+jmrK
+jmrK
+jmrK
+hQrF
+jmrK
+  t "
+  t;B1
+q @@tb
+"  t
+d9!)
+,9!)
+P2 9
+  tbH
+f``tV
+8A!;
+  t00t
+Z"  
+R#00t
+h"X2H
+Ba "a
+R! W
+,"a"
+Ra"R
+,"a"
+Ra"]
+,"a"
+Ra"R
+"!" 
+""a &
+x *S
+x #S
+w  `
+2"/"".
+ $ )
+w+f'
+ # )
+p t=
+00t:iB
+300t:hB
+@@t'
+3#PPt"a
+d""*
+& VD
+2"/"".
+ Ptx
+xPRC
+ZR%.
+''0F	
+xPRC
+x 'C]
+300t&#
+""Y9
++URa
+Zr'.
+KD p
++f"U
+300t
+S#PB
+30@t@0t
+@C I
+ Ptba
+0`t=
+#  t
+"+3=
+``tG
+d""*
+:"".
+  t)A
+00t=
+  tm
+)a0g
+(A G
+@@t-
+z"  t
+p$p"
+D@@t
+"  t
+Q``t
+  tppt
+ ( "f
+g2#)
+%/b%.
+&/b&.
+Y1Y!y
+PZ 0
+<)!=
+00t"
+PR PPtY
+0PtP
+PZ !
+'($"
+'""!
+  tB#
+  t8
+f``t
+PR Y
+0:  
+* 3S00
+>00t
+0" )
+300t
+04 9
+04 9
+@@tBC
+JHBI
+ RCD
+ RCJ
+RCNBS
+S&"CO
+\Sp5
+x  t
+D@@tKw'
+[H@@tI
+zxa(
+UKfKw
+KfKw
+KfKw
+Xzsa
+ $0  
+`& b
+c2#&
+@t``tI
+  tf
+<0: 
+g"#*
+T2$*
+:2#.
+3S&%
+D@@t&
++$ "! 
++502!0
+KDI1&5
+ZYPP
+D#BR
+" "!BS
+00t  t@
+ 00t`
+ #   4
+  t)q"
+3#p"SPPta6
+YQra	
+QR%N
+PU!RD
+UPPt
+ZPPt
+#R%P
+u#+wpr!
+X#+UPR!P3
+  t00t
+wppt&w
+#R%J
+ppt  
+PPtIQ
+``tAT
+$/B$.
+ 2$7
+D@@tV
+f#0fC
+05 =
+QHA2Y
+S2)]
+PPt``t=
+""/Ba
+Z3 !A00tV
+@Ft"".
++$ 0t
+  t+"
+#00t=
+k)  t+"2a
+	@@t
+KfB!
+@Ft2#.
+00t2aO
+raW=
+RaS=
+!LR!L
+2#/R
+"aC"aD"aE"a@"aA"aBBaR
+aIRaJ
+d"aUv
+Z"  t
+8"aU
+  t=
+90PtF
+"  t
+U#2aK
+!K"aQ0 tBH
+aM"aV
+2!I00
+!L2aN=
+2!J"".
+(&2!U"aP
+!D2!A
+"B!V8
+!C2#P
+!D""P
+!E<4
+%4"'
+!C""P
+!D2#P
+!W"I
+B!N04
+3#2aI=
+!J (
+"#"aJ"
+!J2aM 8C )C@3S@"S
+aK2aI"aJ
+"!Of
+)#'#
+2!P7
+2aI2
+<"aH
+2!L"S
+!L2Y
+!Q"".
+jb&*
+jR&*
++R%*
+hR%*
+jR%*
+jR%*
+jR%*
++R%)
+;b&*
+hRBP
+8b&*PPt
+PQA`
+APSA
+@F RBYI
+tB$(
+XB$(
+tB$(
+g2#(
+)Q9A
+$  t
+A)Q=
+(A Pt(
+="")
+,"")
+8!)12G
+-	H1&
+300t&#
+!&%5
+=""*
+(Q&2
+,""*
+kB$*R
+UPPt
+US@@tPPt
+PPtF
+PPtF
+G2#IBBKbBIRBJ
+@3 9
+@@tPPtBa
+t  t
+p)qp 
+"# #
+f#9Q
+D#0DS
+DC@@t
+T#""
+A""^
+*#K" #!
+ _! U
+ R!P
+I@@t8
+"#P"S
+3#q.
+*00t
+  tVr
+:" !!
+"  t
+:20!t
+wpptf
+" !!
+ @t!|
+#00t
+fd1%
+D@@tr'c
+G7&q
+:f``t
+6#q:
+@H !
+f#`h
+	b&.
+&/b&.
+	b&IrXH
+	b&.
+r&/b&.
+	2#*
+K" #
+B	@6A
+"#+" "t
+ % 06 "d09
+9BIRe
+  `)X"
+@@t-
+2!	""
+2IAZX
+UZRY
+  t"a
+(A'<
+c#&)
+fIvY
+XbH2
+@@t-
+:f`r
+gCC0D
+E@ 7
+  `00`
+KJ`D
+`w b
+pv b
+pf i3
+DJER
+h2xB
+92Bb
+dPqA
+PStP
+fDkB
+	]	m	
+PStP
+PStP
+xBp`
+pKAV$
+XBpt
+xBX2
+I2HB
+PD IBH
+ypqA
+JEH$
+vpqA
+*%H"
+(!'3
+` 4F
+JEH$
+i"i2iBbB
+y*q!
+Iq``tV
+accB
+PPtV
+XqPZ
+D@@t
+hC;E
+00t@@tPPt``tV
+2B	BB
+00t-
+00t-
+9*BZ
+9*BJ
+)12A
+B	eN
+d."d0|
+RA BQ
+i19QBa
+b.@@
+b.RB
+I1B"
+9*I:RJ
+BA Y
+qBA 2A$
+b.2B
+2"#)
+I!I1R"
+"9"8a
+8QR""2b"8aYQR"#
+2b#Ya
+@f8.
+00t@@t
+LYLhF
+&#5&3J
+91 `t@@tPPt
+@@tPPt|
+9h&$J&4_
+*DPD 
+ 0J3A
+ 0Z0
+@g1 D
+*f!H
+D*DPD
+@#ZC
+`@J!>
+P*Pb
+dJ!/
+dJ!8
+dJ!6
+dJPD
+0CJP
+@#J#A
+0RJC
+pU P2
+!^uP#
+@%*P
+1&u3A
+@ *P
+`@J1
+(ApU
+zu"$
+f bS
+g8<(
+j"`h
+91@5
+9A9!
+IaYqi
+9QIaYqba
+xjVW
+(6&$
+&$JK
+%P3 
+3#Rb
+pf bR
+`D BR
+YR04
+PP`9"Yb
+9"2"
+ba$ra%
+Ra#ba$ra%
+!Ra#ba$ra%
+Ba"B
+Ra#ba$ra%
+)!Y1(
+PtV%
+t<z  D
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+RY$W,
+RY$W,
+KRY$W,
+wb.(H
+BaD"a
+*DBa
+ZQRa
+,Fbg
+,Fbh
+`hSba
+,C2b
+  tF
+,C2b
+{3P3
+,C2b
+,C2b
+,C2b
+00tF
+,C2b
+,C2b
+,C2b
+0_1Ba
+o	00`
+{3@3
+2BR1
+Lr2a
+"CPR
+BCQba
+0" "Y
+ # "a
+ $0Ra
+b:Ra
+900tW
+LeB!
+LfJYg
+Ls"!
+`@t2a
+D@@t
+BF7,
+0_1@B!PD
+::ZZ
+"F9J+"
+G*!2!
+:""a
+jURa
+02 2a
+fZ2:DBa
+,C2b
+,C2b
+0?19
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+Pf ba
+{3P3
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+rFPr
+"rFQa
+ZY"a
+,C2b
+2BR"!
+Pf ba
+{3P3
+*&Fl
+,C2b
+,C2b
+,C2b
+00tF
+,C2b
+,C2b
+,C2b
+{3P3
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+rFRBa
+&	&r!
+03A"
+006 PSA"H
+Pc V
+JA &
+	0B!
+0 4*$"
+04A"H
+02 PTAP# VB
+	2BR
+m	=	]	-	
+V:|b
+Vjub
+ ) `P
+P" 2
+ R )
+00` r 
+V*l"
+V:h"
+*+2!
+=jdi
+`DS@B
+i	b!
+zvra
+pfSr	
+Jfba
+j"Po1Pf
+0o10f
+J90"c2!
+j32a
+Z#"a
+V*6B
+JABa
+ 3SR!
+VJ-"
+*32a
+j32a
+j32a
+@#S*U"!
+JABa
+)!Y1(
+PtV%
+t<z  D
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+RY$W,
+RY$W,
+KRY$W,
+BaDQ
+:;2a
+*DBa
+*fba
+,Fbg
+,Fbh
+`hSba
+,C2b
+  tF
+,C2b
+{3P3
+,C2b
+,C2b
+,C2b
+00tF
+,C2b
+,C2b
+,C2b
+0_1Ba
+}	00`
+{3@3
+!L~1
+2BV1
+Lr2a
+"CTR
+BCUba
+0" "Y
+ # "a
+ $0Ra
+b:Ra
+900tW
+LeB!
+LfJYg
+Ls"!
+`@t2a
+D@@t
+BF7,
+0_1@B!PD
+::ZZF
+"F9J+"
+G*!2!
+:""a
+jURa
+02 2a
+fZ2:DBa
+,C2b
+,C2b
+0?19
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+Pf ba
+{3P3
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+rFTr
+"rFUa
+,C2b
+ZY"a
+,C2b
+2BV"!
+Pf ba
+{3P3
+,C2b
+,C2b
+,C2b
+00tF
+,C2b
+,C2b
+,C2b
+{3P3
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+rFVBa
+&	&r!
+03A"
+006 PSA"H
+Pc V
+JA &
+	0B!
+0 4*$"
+04A"H
+02 PTAP# VB
+	2BV
+m	=	]	-	
+ ) `P
+P" 2
+bb"!
+ R )
+00` r 
+*+2!
+:jdi
+`DS@B
+VjZB
+i	b!
+zvra
+pfSr	
+Jfba
+j"Po1Pf
+0o10f
+J90"c2!
+j32a
+Z#"a
+JABa
+ 3SR!
+*32a
+j32a
+j32a
+@#S*U"!
+:URa
+JABa
+a%ra>
+" "S
+YAiQra
+j@Rh f"
+"*A@B BjA(
+*f9&
+HC(B
+IAYQ"!)
+(B!(!
+HAXQ
+R!(a
+`S 2
+2JBhA@
+W3.1
+Yaba
+&&1|
+&U*|
+q )S
+p  4
+ha!d
+:"`4!H
+"Gc?!b
+@`@P4
+0c @A!
+HAXQ
+8aHq
+)A9QHa
+HAjcXQiAF
+<c 3
+8qR!
+ _1 U
+`_1`U
+`RCP
+hD;f
+ia%K
+P"0)a(
+]	F_
+fia<
+`& b
+!(2B
+89	2!*
+R!*I
+b!*)
+)J):-
+H#G&9
+(jsm
+hCXDW
+PE xChD
+ & )
+p7 @A!
+)JYZ
+KD-	
+:" 01
+01  
+9bIB=
+U<SY
+GhFx
+"00D
+)!Y1(
+PtV%
+t<z  D
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+RY$W,
+RY$W,
+KRY$W,
+PQ!j
+CYSJ
+@" "S
+wb*(H
+BaD"a
+:DBa
+Jfba
+bC:z
+,Gre
+JORa
+,DBe
+@@`Ba
+,DBe
+@HSBa
+ztB!
+,C2d
+@0tF
+,C2d
+{U`U
+0JJI
+,ERc
+,ERc
+,DBc
+,ERc
+``tF
+,DBc
+0JOI
+,ERc
+,DBc
+,C2b
+,C2b
+ /1)
+0JJI
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+0JFI
+,C2b
+,C2b
+{U`U
+0JJI
+,ERc
+,ERc
+,DBc
+,ERc
+,DBc
+0JOI
+,ERc
+,DBc
+,C2d
+,C2d
+$@3 
+RC8R
+,ERc
+,DBc
+RD:B!
+{U`U
+0JJI
+,ERc
+,DBc
+,ERc
+``tF
+,DBc
+0JOI
+,ERc
+,DBc
+{3`3
+0jki
+,ERc
+,ERc
+,ERc
+,ERc
+0jhi
+,ERc
+,ERc
+RC8BC9
+RC:&	&R!
+`@$`cA
+0`h psABC
+`@4JEB
+`dA@G
+`d ptApF V
+2B:-
+`TSb
+V:'r
+j32a
+PVSZ
+*>Ba
+)!Y1(
+PtV%
+t<z  D
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+,B)$(
+X$Z""
+X$Z""
+,B)$(
+RY$W,
+RY$W,
+KRY$W,
+(2"a
+":;|
+BaD2a
+:DBa
+bC>z
+,Gre
+JORa
+,DBe
+@@`Ba
+,DBe
+@HSBa
+ztB!
+,C2d
+@0tF
+,C2d
+{U`U
+4JJI
+,ERc
+,ERc
+,DBc
+,ERc
+``tF
+,DBc
+4JOI
+,ERc
+,DBc
+,C2b
+,C2b
+ /1)
+4JJI
+,C2b
+,C2b
+,C2b
+,C2b
+,C2b
+4JFI
+,C2b
+,C2b
+{U`U
+4JJI
+,ERc
+,ERc
+,DBc
+,ERc
+,DBc
+4JOI
+,ERc
+,DBc
+,C2d
+,C2d
+$@3 
+RC<R
+,DBc
+RD>B!
+{U`U
+4JJI
+,ERc
+,ERc
+,DBc
+,ERc
+``tF
+,DBc
+4JOI
+,ERc
+,DBc
+{3`3
+4jki
+,ERc
+,ERc
+,ERc
+,ERc
+,ERc
+4jhi
+,ERc
+,ERc
+RC<BC=
+RC>&	&R!
+`@$`cA
+0`h psABC
+`@4JEB
+`dA@G
+`d ptApF V
+2B>-
+`TSb
+V:(r
+PSSZD2!
+VZ	2
+*>Ba
+a%ra>
+" "S
+  $ 
+:200
+(r (
+@@tPPt``tppt
+P" @Q!P@tVE
+*H:[7
+0@tV
+`"   tF
++`. rH
+:{ l
+`" "E
+`" "E
+0" "E
++DFR
+(f&H"
++*hrF
+z3:;r
+;D7&
+z3:;r
+KD7&
+Z3RF
+;D7'
+Z3RJ
+KD7'
+@@tPPt``t
+@HAPXA
+:9:8
+JCRD
+*3bC
+@@tPPt``tppt
+@HAPXA`hA
+:7:8r
+zsBG
+JCRD
+:2:8
+@8u2I
+:2:8
+3s2X
+@@t00tPPt
+0D I(
+988$9H
+08000t\B72
+30" 
+V00t
+@BA(
+"  t
+@@t2H
+JB00t-
+0"0  
+8(h  
+8(h (4
+	  `
+:" 'u
+8,&2l
+;&" 
+&B@fR
+U#PD
+:401!"
+J32V
+3#P3
+3#2W
+U#P3
+x&4'
+A00$
+U:"P
+@E BB
+E&d(ft
+:DBR
+:42R
+:DBR
+0"0  
+S0DS
+t&$4
+";3|
+ *A*)
+t00`'
+"  t,
+"  t
+:"Gh
+,	G9
+T+JBG
+S+:2
+3,	|
+S,:2|
+@qAP
+@L0@@
+" !!'
+3 2BT
+8b0D
+02!J39
+XBP3
+XRPD
+J3Hb(
+0:!*3
+*(:"
+&Td&dEfD
+U#RY
+U#P/
+Z" !!"Y
+ZIZ7
+f``t
+jX"2"
+D `aA
+y 'h
+08A"
+ 30@3
+08A2E
+  `  t02
+ !`0~
+)Qpq`'
+ !`PP
+a7.S
+3#``
+D#``
+f#pp
+f#pp
+00t@@t
+:""U
+(102
+*32T
+:""T
+3Sw%
+j2bOBbPRbQbbR
+BbO2bPBbQ2bR2"O2bS2"P2bT
+t"WB
+% % 
+& & 
+g "G
+g (12g
+Z3jD2g
+92IBRB
+@ t00tB
+A (A
+ (   
+:4B"F
+:4P" "S
+"Z""G
+:2J3P(Al
+@" PS
+P" "C
+"Z""H
+PP4:D@A!JB"
+  4 U RD
+"^""G
+:D@C!JB00$"
+%08 2D
+"\08
+"]00
+(2 (e
+2s0"
+78J0
+404A
+IkI1
+~G6h
+77$e@
+`dAg
+(" $
+	09 
+"  t
+&#	|
+ t':
+|""H
+ (A (   
+PPtW>#
+"   t
+08s7
+*30 
+ (t #   
+_'(-
+*)  
+ 3 9
+30bP
+(  /
+` ( @30 /10"
+PPtP
+"00t
+@CA|
+  t|
+t&Y4
+Y&)#
+00t"
+)  t
+h@H 
+CjBCk
+`ej0Q
+`Tj0
+`4j`
+"0*(J"
+K"K3
+#@B Ra
+2&{_,
+sA`w
+jww3L
+JA`w
+  j0
+j@bj0C
+0j Fj`'
+jptj
+H?P 
+2%Sf
+0; 9
+880U
+))Gj.b
+h8``
+0< 2E
+0; 2E
+2*VG
+'cY2
+dGSw1Ws0> 
+K32W
+K300
+TW2W
+0D BE
+@K X
+0: 2D
+2&(2
+"hJ06
+@3 9J
+"hD06
+yHSPD IS""
+aX{g
+ahfiTH
+wt'B
+HS $ )S-
+A-	H
+ q3%zzp.
+q1%zzp.
+(4Gb 
+"$ji
+("dj
+H?6A
+300t7
+H?6A
+Y  t "
+fG-:u@w
+Ee"a
+xpz y	 
+py y
+:u@w
+00tH
+!0Y@
+@@t0
+4503
+gu2B
+Xd"a
+00tXTaYX
+X  t "
+"H("H)
+@  `"
+ #0 
+"*( !!
+" !!
+ PtfE
+p0`p3
+@00`"
+ZT"E
+ #0 w
+@0`@3
+@00`r
+ZTrE
+ps0pD
+!yp # )H
+r # )
+J	1o
+04 2E
+ 0# 
+I?6A
+a ( 
+@J?(
+?J?6A
+{V8C03
+8C03
+pptX
+8C045
+jUBEL
+BEABE@
+t`ld
+ @t@
+  tV
+i	"#
+  tQfU
+G4*d
+jj*D
+(Ba!
+Ra R!
+PD0@@t
+Af*!
+UPPt
+A5RA=
+PW Y
+i	*f
+I?6a
+]""&
+01A2b
+01A2b
+Z32b
+J32b
+wppt
+JUPR!RB
+iw53
+Z302A0Pt
+00t@@tJC@A!BB
+1Jc2b
+h ( 
+!^Q8
+h ( 
+1;Q8
+Rk  t (
+$00t
+00t:""
+H?L 
+H?6A
+B]%z
+JUPP
+H?6A
+@@tV
+JH@@
+H?6A
+PPt@@
+`U0ZT
+r`F 0B
+xT $A
+wyTx
+gh	r
+0J?6
+)A(d  
+3)Q(A9
+L""9
+A"(:
+Wc"R
+(Q7"
+7c$ :
+2(:'
+"(&fR&!
+8qV3
+!&S 
+"">F
+  t00t
+aMY]
+N8C`3
+D1ALO"
+Qi!%
+DabXBV
+]  t@"
+)100
+!\Lx
+h!P6
+00t9a
+qW:w
+9!2&
+	*()	
+jhPf
+R%[:
+ ) "e
+z(:w)
+j(p"
+jhpf
+(c2#>
+>J?6
+aVPq
+2@J?
+?!@J?6A
+;" "!
+F@" "CF
+H?6A
+*&fX"
+!rH X
+:7aLH`S
+06 9
+05 9
+CH03
+?*J?
+)J?k)J?1)J?
+(J?6A
+DQoNb
+a`i`
++fj" 
+1TNV
+j!Ei
+(eRc
+B"HV
+1xM"#	
+1nM"
+APM  t00t@t R
+1oO"#
+@Lc"#g
+1EO(3
+N"";
+/O"";
+fiCP
+1sN"V
+I?6A
+] D 
+@J?6
+00ti! 
+!,F2"
+-2B	
+04 9
+ $ )
+jeqJapy
+4&Jkf
+aqb`
+ a g`
+>Gb(*
+fbh*
+9Gb(+
+fbh+b
+-Gb()
+fbh)
+* 1	EQ
+I?P	
+8"y"9'
+(#)'y#
+0pt1
+(3)7y3
+/e%L
+H'I1H
+YqVB
+1gd|
+q^dps
+HRyRI'
+H%I'y%
+``tiAVB
+H&I#
+8&2b
+9Q8"Ba
+ Ht D
+1dc0
+1Dc0
+A3c@3
+A0c@3
+A-c@3
+Ak]@3
+b@3 
+AE[@3 
+a@3 
+1P^0" l
+(	0"
+(	0"
+XbV$
+1Tb"
+(B .T (
+  `0"
+nT`D
+Yb(r
+8B0>T7+
+8B00D7*
+A=am
+!:a]
+!<a(
+!<a(
+  $G
+A&a8
+00$@3 2e
+:0 $8
+ 3 9
+i!y1
+f""*
+(( W
+Tb((
+tr'(
+g""(
+g2#(
+g2#(
+g""(
+f2#&
+#""&
+q2A	BA
+2A	BA
+RA	R
+a@U "A
+ * 1
+D#  t00
+1`e!
+!`nA
+"#:"
+ * A
+  tV
+ * 1
+ * 1
+??@Pd0
+ * A
+0: Q
+R * Q
+ * 1
+ J !
+ * 1
+0J 1
+ * 1
+0: A
+ * 1
+ * A
+00t!
+00tQ
+fK"fV
+  t2#(
+0: A
+`U b
+  t0
+  t0
+  t0
+*$ w
+w``tpp
+x02S00
+0:  
+gfff
+300t
+01! #
+"  t
+"#02
+0?1 "!0"
+"  t
+?wwww@P
+wwPP
+  tV
++3KU00tg
+ * 1
+**f9
+"A**"
+3#00t
+f(x*
+4';[
+.  4
+. $AF8
+/  4
+/ $A
+0  4
+0 $AF/
+1  4
+1 $A
+2  4
+P';m
+ *cF
+ *cF
+ *cF
+  t 
+h``t
+ZwrR
+  tr
+zaB$Z
+	Sf(R
+k""C
+  t L
+PPte
+xup d1
+ "Ap
+pptzxr
+pptf8
+pptF
+:02!00`00t
+2!09
+02!00`00t
+9 P;
+3#0:
+0?100t
+v	aQ
+)QI1=
+a)Ay!I
+00tR
+J3RB
+00tB
+JC*3BF
+  t00tB
+02TK
+t"((
+t"#(
+HbVD
+E#PP
+@" "S
+GX?A
+D#BS
+@F BS
+@" "S
+2b6I
+Ib2b72b8
+XI22b
+9B9R9b
+	=	]	
+(0~cP
+$zUp3
+y$V7
+$z3p
+0" "V
+PD BS
+ D BS
+00tJB
+K"K3B
+@tA 
+x3i%2
++3bU
+h 'd
+K3`g
++3bE
+p3 ]
+@tAv
+9%95R
+ D BS
+|uPD
+EPD BS
+00tF
+K"K3G
+ K"K3v
+;3 #
+;3 #
++3 #
+,BW2
+,")	-
+D BS
+)#(S  `)c
+HSI#HC
+H#wh	L
+ D BS
+K"fS
+  t00t
+':# 
+#)3-
+&$0!
+ ,A 
+&"#B
+@@tf
+"*)'
+Z`-A
+"*&@
+0" 2
+8"'cZ
+3 2o
+I !A;"1l
+941k
+9D1k
+9T1k
+*D!j
+#9$"
+941\
+9D1X
+9T1X
+9d!Y
+#9$1W
+941V
+9D1V
+9T1V
+9d!U
+E8"P3 9"I
+E8"P3 9"I
+YAiQb
+jbyq
+@?1@3
+(" "
+@@t}
+h!00t
+#(1)
+)!p.
+)Q9aIqY
+8aHqX
+K"72
+Z3KC
+K3G3
+ 309
+@$ P&
+  te"
+040 3
+UPPt
+$00t
+2BE@
+2BD@
+300t
+300t
+  te
+$ R b
+PPt%!
+"  t
+RBE@
+Z V:
+RBE@
+DPPt
+0# @%
+UPPt
+s9S9
+ jD%
+'6( 
+(282
+'5I0
+3 2b
+'8!0
+T``tf
+:"Bb
+::(#
+*$(2(2
+b	R"
+(	(r
+BcT0
+Q(z9
+)Q)a
+)Q)a
+(2KR
+(!b"
+(2(2K
+$'h,
+ PPt
+-	0'
+ 2 K
+9()C
+29"-
+UZT|
+"   tF
+h%x5i$y4
+1Wi,
+1Wi,
+;tprA
+@S PP
+`bAR
+ZZP;
+UPPt!
+81 3
+(!0"
+I1fY
+(!1J
+(!1.
+UPPt
+	@``
+"(>  $
+"(#A
+"(#A
+"(#A
+"(#A
+"(#A
+@" |t
+PR B
+"(#@" B
+"(#@" B
+"(#@" 
+"(#A
+"(#A	
+"()0" 
+"h)|
+(1  
+PP$&
+&#M&3n%
+2(#@U
+2(#pU
+&#zf3
+((![
+((!G
+"(# /
+J3:;
+0>T0
+0>T0
+@,	@
+3;<@3
+@DG)
+X3H#
+Y4I%
+5PT 
+^TPD
+I*):
+XBPGuG
+P^TPD
+X>H.
+@,	@
+PU$@
+Y4I%XBP^T
+Hrjd|
+P^ Y
+XBPGuG9
+P^TPD
+X=H-
+Y4I%XBP^T
+XrJE|
+XBPGuP
+PU$@
+PU$@
+I*):
+XBP^T
+Xb`U Yb(r
+ R "
+)A!S
+ 2A9
+* ( 
+8JQK
++D`#
+0Dc@"c
+B ( 
+iq2Q
+, fc
+zp"c@r
+8!GS
+YA2Q
+8r@3 9r8
+8r@3 9r8
+8r@3 9r8
+9r`a
+F`dc
+B ( 
+1PX W
+H VW
+I!G8
+9!79
+B ( 
+0"  0` 3
+i#y3 aA
+i#y32
+)-9=2
+i#y3
+8R0 
+8b0!
+8r0"
+9B0 
+9R0!
+9b0"
+9r0#
+ #  
+ 4  300
+/c^@f
+300t
+01! #
+"  t
+"#02
+0?1 "!0"
+"  t
+?wwww@P
+wwPP
+  tV
++3KU00tg
+ * 1
+**f9
+"A**"
+3#00t
+f(x*
+4';[
+.  4
+. $AF8
+/  4
+/ $A
+0  4
+0 $AF/
+1  4
+1 $A
+2  4
+P';m
+ *cF
+ *cF
+ *cF
+  t 
+h``t
+ZwrR
+  tr
+zaB$Z
+	Sf(R
+k""C
+  t L
+PPte
+xup d1
+ "Ap
+pptzxr
+pptf8
+pptF
+:02!00`00t
+2!09
+02!00`00t
+9 P;
+3#0:
+0?100t
+v	aQ
+)QI1=
+a)Ay!I
+00tR
+J3RB
+00tB
+JC*3BF
+  t00tB
+02TK
+t"((
+t"#(
+HbVD
+E#PP
+@" "S
+GX?A|
+D#BS
+@F BS
+@" "S
+2b6I
+Ib2b72b8
+XI22b
+9B9R9b
+	=	]	
+(0~cP
+$zUp3
+y$V7
+$z3p
+0" "V
+PD BS
+ D BS
+00tJB
+K"K3B
+@tA 
+x3i%2
++3bU
+h 'd
+K3`g
++3bE
+p3 ]
+@tAv
+9%95R
+L+e!
+ D BS
+|uPD
+EPD BS
+00tF
+K"K3G
+ K"K3v
+;3 #
+;3 #
++3 #
+,BW2
+,")	-
+D BS
+)#(S  `)c
+HSI#HC
+H#wh	L
+ D BS
+K"fS
+  t00t
+':# 
+#)3-
+&$0!
+ ,A 
+&"#B
+@@tf
+"*)'
+Z`-A
+"*&@
+0" 2
+8"'cZ
+3 2o
+I !A;"1_
+941^
+9D1^
+9T1^
+*D!]
+#9$"
+941O
+9D1K
+9T1K
+9d!L
+#9$1J
+941I
+9D1I
+9T1I
+9d!H
+E8"P3 9"I
+E8"P3 9"I
+YAiQb
+jbyq
+@?1@3
+(" "
+@@t}
+h!00t
+#(1)
+)!p.
+)Q9aIqY
+8aHqX
+K"72
+Z3KC
+K3G3
+ 309
+@$ P&
+  te"
+040 3
+UPPt
+$00t
+2BE@
+2BD@
+300t
+300t
+  te
+$ R b
+PPt%!
+"  t
+RBE@
+Z V:
+RBE@
+DPPt
+0# @%
+UPPt
+s9S9
+ jD%
+'6( 
+(282
+'5I0
+3 2b
+'8!0
+T``tf
+:"Bb
+::(#
+*$(2(2
+b	R"
+(	(r
+BcT0
+Q(z9
+)Q)a
+)Q)a
+(2KR
+(!b"
+(2(2K
+$'h,
+ PPt
+-	0'
+ 2 K
+9()C
+29"-
+UZT|
+"   tF
+h%x5i$y4
+1Wi,
+1Wi,
+;tprA
+@S PP
+`bAR
+ZZP;
+UPPt!
+81 3
+(!0"
+I1fY
+(!1=
+(!1!
+UPPt
+	@``
+"(>  $
+"(#A
+"(#A
+"(#A
+"(#A
+"(#A
+@" |t
+PR B
+"(#@" B
+"(#@" B
+"(#@" 
+"(#A
+"(#A
+"()0" 
+"h)|
+(1  
+PP$&
+&#M&3n%
+2(#@U
+2(#pU
+&#zf3
+((!N
+((!:
+"(# /
+J3:;
+0>T0
+0>T0
+@,	@
+3;<@3
+@DG)
+X3H#
+Y4I%
+5PT 
+^TPD
+I*):
+XBPGuG
+P^TPD
+X>H.
+@,	@
+PU$@
+Y4I%XBP^T
+Hrjd|
+P^ Y
+XBPGuG9
+P^TPD
+X=H-
+Y4I%XBP^T
+XrJE|
+XBPGuP
+PU$@
+PU$@
+I*):
+XBP^T
+Xb`U Yb(r
+ R "
+)A!F
+ 2A9
+* ( 
+8JQK
++D`#
+0Dc@"c
+B ( 
+iq2Q
+, fc
+zp"c@r
+8!GS
+YA2Q
+8r@3 9r8
+8r@3 9r8
+8r@3 9r8
+9r`a
+F`dc
+B ( 
+1PX W
+H VW
+I!G8
+9!79
+B ( 
+0"  0` 3
+i#y3 aA
+i#y32
+)-9=2
+i#y3
+8R0 
+8b0!
+8r0"
+9B0 
+9R0!
+9b0"
+9r0#
+ #  
+ 4  300
+9:U~
+_\i_\
+_\&_\
+_\P_\
+_dN_\
+_\ _\r_\
+_\r_\ 
+_\A_\r_\
+_\r_\A
+Sending notification to clients
+ Descriptor read
+Client ID: 
+ Address: 
+ Unsubscribed to 
+ Subscribed to notfications for 
+ Subscribed to indications for 
+ Subscribed to notifications and indications for 
+Notification/Indication status code: 
+, return code: 
+text/plain
+Upload successful!
+getstate
+Bad Request
+ledBrightness
+speed
+true
+false
+%02X:%02X:%02X:%02X:%02X:%02X
+Connection
+close
+Update Failed
+Update Start: %s
+Error: Filename must contain 'HG6'
+Update Success: %u bytes
+text/html
+Content-Encoding
+text/css
+application/javascript
+: onWrite(), value: 
+: onRead(), value: 
+theme1display
+fun_0
+%.0f
+%.1f
+Temperature in Celsius : 
+Temperature in Fahrenheit : 
+Relative Humidity : 
+Hello, ESP32!
+Invalid number
+GIF opened successfully
+Failed to open GIF
+theme0
+theme1
+theme2
+alarm clock
+%02X%02X%02X%02X%02X%02X
+licence
+Device Key: 
+active_hg6
+/style.css
+/home
+/submit
+basic_string::_M_construct null not valid
+Descriptor witten value:
+/start.jpg
+open image file: %s
+/jpg/mode10_
+/jpg/mode
+enter func_index: 
+menu %d %d
+up func_index: 
+down func_index: 
+/jpg/mode9_
+/littlefs
+An error has occurred while mounting SPIFFS
+/jpg/
+/gif/
+/javascript.js
+/photo-setting
+/update_ota
+/upload
+/Uploadgif
+/display
+/themeselect
+/giflist
+/year
+/month
+/day
+/Hour
+/minute
+/second
+/switch12_24
+/timefromt
+/Celsius
+/Alarmopen
+/alarmhour
+/alarmminute
+/lightmode
+/Ws2812
+/Ws2812Speed
+/updateLEDBrightness
+/sendColor0
+/Nightmode
+/starttimeh
+/starttimem
+/stoptimeh
+/stoptimem
+/NightBrightness
+Deafult free size: %d
+PSRAM free size: %d
+V1.0.8
+Star Wars Yoda Jedi
+LVGL disp_draw_buf allocate failed!
+Failed to create BMP file.
+BMP file saved.
+File already exists, deleting...
+Failed to open file for writing
+Starting upload: 
+Writing data to 
+Upload complete: 
+/gif/0.gif
+/gif/1.gif
+/gif/2.gif
+/gif/3.gif
+/gif/4.gif
+/gif/5.gif
+keepalive
+' ).;<
+SZ]pw~ylkbeHOFAT
+7FLUa
+pYN9
+,DLU_
+w[PF
+,ADJ
+"AJNYa
+t_UL
+9HNU_
+ULF.
+$FLYl
+aWH$
+AFJf
+(FLYr
+p[RH=
+?HRf
+"HRc
+R&HUh
+]RH?
+AJU_
+aYRJA
+ALWn
+.FN[
+;HR[
+_WNJA
+[RLF3
+;HNYl
+l[PF
+=DJNU?
+"AJR]
+DLW}
+n[RJ
+]PH&
+"AHNU_
+nYND
+9HUc
+_UH,j
+&FLUa
+;FLU[t
+l_U3
+?HWr
+&?DJJPW[_
+?HR[
+JPW]c
+?FLUa
+aUL*
+}NYf
+]RHp
+?JU_
+*FNYr
+f]Y=
+(?DJLRYa]
