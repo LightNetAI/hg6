@@ -236,12 +236,16 @@ static void GIFDraw(GIFDRAW *pDraw) {
     gifFrameBuf[y * 80 + x + i] = pDraw->pPalette[pDraw->pPixels[i]];
   }
 }
+static int gifPanel = 0; // animation travels one panel at a time
 static void blitGifFrame() {
   const int oy = 40; // centre the 80x80 frame on the 160-high panel
-  for (int pi = 0; pi < 6; pi++) {
-    csSelectOne(CS[pi]);
-    tft.pushImage(0, oy, 80, 80, gifFrameBuf);
-  }
+  // Clear the previous panel, then draw the frame on the next one so the
+  // animation appears to run across the six panels.
+  csSelectOne(CS[(gifPanel + 5) % 6]);
+  tft.fillScreen(TFT_BLACK);
+  csSelectOne(CS[gifPanel]);
+  tft.pushImage(0, oy, 80, 80, gifFrameBuf);
+  gifPanel = (gifPanel + 1) % 6;
 }
 static bool openGif(uint8_t idx) {
   if (gifOpen) { gif.close(); gifOpen = false; }
@@ -251,6 +255,8 @@ static bool openGif(uint8_t idx) {
   if (!gif.open(path.c_str(), GIFOpenFile, GIFCloseFile, GIFReadFile, GIFSeekFile, GIFDraw)) { Serial.printf("gif %s open failed\n", path.c_str()); return false; }
   Serial.printf("gif %s opened\n", path.c_str());
   gifOpen = true;
+  gifPanel = 0;
+  for (int pi = 0; pi < 6; pi++) { csSelectOne(CS[pi]); tft.fillScreen(TFT_BLACK); }
   return true;
 }
 static void playGifFrame() {
