@@ -303,16 +303,29 @@ static void drawGauge(int cx, int cy, int r, float frac) {
 // the small seconds digit below each.
 static void drawSecondsDash(int pos, int digit) {
   if (pos < 0 || pos > 5) return;
-  // Seconds digit in the selected theme (full-panel JPG), then the
-  // gauge icon overlaid on top — as in the stock firmware.
-  if (!drawDigitJpg(pos, digit)) {
-    csSelectOne(CS[pos]);
-    tft.fillScreen(TFT_BLACK);
-    tft.setTextColor(TFT_WHITE, TFT_BLACK);
-    tft.setTextSize(4);
-    tft.setCursor(28, 96);
-    tft.print((char)('0' + (digit % 10)));
+  // Seconds digit in the selected theme, scaled to 50% and drawn in
+  // the lower half of the panel so the gauge above stays readable.
+  if (fsOk) {
+    String path = String("/jpg/mode") + cfgTheme + "_" + digit + ".jpg";
+    if (LittleFS.exists(path)) {
+      csSelectOne(CS[pos]);
+      tft.fillScreen(TFT_BLACK);
+      TJpgDec.setCallback(jpgBlock);
+      TJpgDec.setJpgScale(2); // 80x160 -> 40x80
+      TJpgDec.setSwapBytes(true);
+      if (TJpgDec.drawFsJpg(20, 80, path, LittleFS) == JDR_OK) {
+        csSelectOne(-1);
+        goto gauge;
+      }
+    }
   }
+  csSelectOne(CS[pos]);
+  tft.fillScreen(TFT_BLACK);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(3);
+  tft.setCursor(20, 96);
+  tft.print((char)('0' + (digit % 10)));
+gauge:
   csSelectOne(CS[pos]);
   tft.setTextColor(TFT_CYAN, TFT_BLACK);
   tft.setTextSize(2);
