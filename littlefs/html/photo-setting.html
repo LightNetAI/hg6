@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Weather clock</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="icon" href="data:,">
+		<link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #747b7f;
+        }
+    
+        #segmentedControl {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        
+        #segmentedControl a {
+            display: flex; /* Use flexbox for the anchor */
+            flex-direction: column; /* Stack children vertically */
+            align-items: center; /* Center items */
+            position: relative;
+            width: 80px;
+            height: auto; /* Set a fixed height for the container */
+            cursor: pointer;
+        }
+        
+        #segmentedControl img {
+            width: 100%;
+            height: auto; /* Maintain aspect ratio */
+            object-fit: cover; /* Cover the entire space */
+            flex: 1; /* Allow image to take available space */
+        }
+        
+        .image-upload {
+            display: none;
+        }
+        
+        #status {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Nixie</h1>
+    <div class="WiFi-settings">
+		<p class=p_style>Custom picture updates </P>
+        <div id="segmentedControl">
+            <a href="#" onclick="document.getElementById('upload0').click();">
+                <img src="/jpg/mode10_0.jpg" alt="P1 Image" id="img0">
+                <input type="file" id="upload0" class="image-upload" onchange="uploadImage(0)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload1').click();">
+                <img src="/jpg/mode10_1.jpg" alt="P2 Image" id="img1">
+                <input type="file" id="upload1" class="image-upload" onchange="uploadImage(1)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload2').click();">
+                <img src="/jpg/mode10_2.jpg" alt="P3 Image" id="img2">
+                <input type="file" id="upload2" class="image-upload" onchange="uploadImage(2)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload3').click();">
+                <img src="/jpg/mode10_3.jpg" alt="P4 Image" id="img3">
+                <input type="file" id="upload3" class="image-upload" onchange="uploadImage(3)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload4').click();">
+                <img src="/jpg/mode10_4.jpg" alt="P5 Image" id="img4">
+                <input type="file" id="upload4" class="image-upload" onchange="uploadImage(4)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload5').click();">
+                <img src="/jpg/mode10_5.jpg" alt="P6 Image" id="img5">
+                <input type="file" id="upload5" class="image-upload" onchange="uploadImage(5)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload6').click();">
+                <img src="/jpg/mode10_6.jpg" alt="P7 Image" id="img6">
+                <input type="file" id="upload6" class="image-upload" onchange="uploadImage(6)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload7').click();">
+                <img src="/jpg/mode10_7.jpg" alt="P8 Image" id="img7">
+                <input type="file" id="upload7" class="image-upload" onchange="uploadImage(7)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload8').click();">
+                <img src="/jpg/mode10_8.jpg" alt="P9 Image" id="img8">
+                <input type="file" id="upload8" class="image-upload" onchange="uploadImage(8)">
+            </a>
+            <a href="#" onclick="document.getElementById('upload9').click();">
+                <img src="/jpg/mode10_9.jpg" alt="P10 Image" id="img9">
+                <input type="file" id="upload9" class="image-upload" onchange="uploadImage(9)">
+            </a>
+        </div>
+		<p class=p_style>Custom animation updates </P>
+		<div id="segmentedControl">
+		<a href="#" onclick="document.getElementById('upload9').click();">
+		    <img src="/gif/0.gif" alt="P10 Image" id="img9">
+		    <input type="file" id="upload9" class="image-upload" onchange="uploadImage(10)">
+		</a>
+		</div>
+        <div id="status"></div>
+		<a href="/index.html"><button type="submit" >RETURN</button></a>
+    </div>
+
+    <script>
+       function uploadImage(index) {
+           const fileInput = document.getElementById('upload' + index);
+           const file = fileInput.files[0];
+           if (!file) return;
+       
+           // Preview image immediately
+           const reader = new FileReader();
+           reader.onload = function(e) {
+               const imgElement = document.getElementById('img' + index);
+               // Only update if the source is different
+               if (imgElement.src !== e.target.result) {
+                   imgElement.src = e.target.result;
+               }
+           }
+           reader.readAsDataURL(file);
+       
+           // Create FormData and upload
+           const formData = new FormData();
+           formData.append('file', file, 'mode4_' + index + '.jpg');
+       
+           fetch('/upload', {
+               method: 'POST',
+               body: formData
+           })
+           .then(response => response.text())
+           .then(result => {
+               document.getElementById('status').textContent = 'Image ' + (index + 1) + ' uploaded successfully';
+               setTimeout(() => {
+                   document.getElementById('status').textContent = '';
+               }, 2000);
+           })
+           .catch(error => {
+               document.getElementById('status').textContent = 'Error uploading image ' + (index + 1);
+               console.error('Error:', error);
+           });
+       }
+
+    </script>
+</body>
+</html>
