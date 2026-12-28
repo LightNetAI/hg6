@@ -303,32 +303,34 @@ static void drawGauge(int cx, int cy, int r, float frac) {
 // the small seconds digit below each.
 static void drawSecondsDash(int pos, int digit) {
   if (pos < 0 || pos > 5) return;
+  // Seconds digit in the selected theme (full-panel JPG), then the
+  // gauge icon overlaid on top — as in the stock firmware.
+  if (!drawDigitJpg(pos, digit)) {
+    csSelectOne(CS[pos]);
+    tft.fillScreen(TFT_BLACK);
+    tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    tft.setTextSize(4);
+    tft.setCursor(28, 96);
+    tft.print((char)('0' + (digit % 10)));
+  }
   csSelectOne(CS[pos]);
-  tft.fillScreen(TFT_BLACK);
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
-  // Time+Dash: panel 5 (index 4) shows a temperature gauge, panel 6
-  // (index 5) a humidity gauge — circular arc with the value inside,
-  // as in the stock firmware. Small seconds digit below each.
   tft.setTextColor(TFT_CYAN, TFT_BLACK);
   tft.setTextSize(2);
   char buf[16];
   if (pos == 4 && !isnan(lastTempC)) {
     float shown = cfgCelsius ? lastTempC : (lastTempC * 9.0f / 5.0f + 32.0f);
     float frac = constrain((shown - (cfgCelsius ? 0.0f : 32.0f)) / (cfgCelsius ? 40.0f : 104.0f), 0.0f, 1.0f);
-    drawGauge(40, 42, 34, frac);
+    drawGauge(40, 28, 26, frac);
     snprintf(buf, sizeof(buf), "%.0f", shown);
-    tft.setCursor(30, 32); tft.print(buf);
-    tft.setTextSize(1); tft.setCursor(30, 50); tft.print(cfgCelsius ? "C" : "F");
+    tft.setCursor(30, 20); tft.print(buf);
+    tft.setTextSize(1); tft.setCursor(30, 34); tft.print(cfgCelsius ? "C" : "F");
   }
   if (pos == 5 && !isnan(lastHum)) {
     float frac = constrain(lastHum / 100.0f, 0.0f, 1.0f);
-    drawGauge(40, 42, 34, frac);
+    drawGauge(40, 28, 26, frac);
     snprintf(buf, sizeof(buf), "%.1f", lastHum);
-    tft.setCursor(24, 32); tft.print(buf);
+    tft.setCursor(24, 20); tft.print(buf);
   }
-  tft.setTextSize(4);
-  tft.setCursor(28, 96); // small seconds digit, below the readout
-  tft.print((char)('0' + (digit % 10)));
   csSelectOne(-1);
 }
 static void drawTempHumMode(bool force) {
