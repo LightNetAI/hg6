@@ -288,6 +288,17 @@ static void drawTimeMode(const struct tm &t, bool force) {
   for (int i = 4; i < 6; i++)
     if (force || d[i] != lastDigits[i]) { drawDigit(i, d[i]); lastDigits[i] = d[i]; }
 }
+// Circular gauge: arc from -225deg to +45deg (270deg sweep), filled
+// portion in cyan, remainder dim, value printed inside by the caller.
+static void drawGauge(int cx, int cy, int r, float frac) {
+  for (int a = 135; a <= 405; a += 6) { // 270deg sweep starting at 7:30
+    float rad = a * PI / 180.0f;
+    uint16_t col = ((a - 135) / 270.0f <= frac) ? TFT_CYAN : TFT_DARKGREY;
+    tft.drawLine(cx + (int)(cos(rad) * (r - 5)), cy + (int)(sin(rad) * (r - 5)),
+                 cx + (int)(cos(rad) * r), cy + (int)(sin(rad) * r), col);
+  }
+  tft.drawCircle(cx, cy, r + 2, TFT_DARKGREY);
+}
 // Time+Dash: panel 5 shows temperature, panel 6 shows humidity, with
 // the small seconds digit below each.
 static void drawSecondsDash(int pos, int digit) {
@@ -295,18 +306,25 @@ static void drawSecondsDash(int pos, int digit) {
   csSelectOne(CS[pos]);
   tft.fillScreen(TFT_BLACK);
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
-  // Time+Dash: panel 5 (index 4) shows temperature, panel 6 (index 5)
-  // shows humidity, small seconds digit below each.
+  // Time+Dash: panel 5 (index 4) shows a temperature gauge, panel 6
+  // (index 5) a humidity gauge — circular arc with the value inside,
+  // as in the stock firmware. Small seconds digit below each.
+  tft.setTextColor(TFT_CYAN, TFT_BLACK);
   tft.setTextSize(2);
   char buf[16];
   if (pos == 4 && !isnan(lastTempC)) {
     float shown = cfgCelsius ? lastTempC : (lastTempC * 9.0f / 5.0f + 32.0f);
-    snprintf(buf, sizeof(buf), "%.1f%s", shown, cfgCelsius ? "C" : "F");
-    tft.setCursor(8, 16); tft.print(buf);
+    float frac = constrain((shown - (cfgCelsius ? 0.0f : 32.0f)) / (cfgCelsius ? 40.0f : 104.0f), 0.0f, 1.0f);
+    drawGauge(40, 42, 34, frac);
+    snprintf(buf, sizeof(buf), "%.0f", shown);
+    tft.setCursor(30, 32); tft.print(buf);
+    tft.setTextSize(1); tft.setCursor(30, 50); tft.print(cfgCelsius ? "C" : "F");
   }
   if (pos == 5 && !isnan(lastHum)) {
-    snprintf(buf, sizeof(buf), "%d%%RH", (int)lroundf(lastHum));
-    tft.setCursor(8, 16); tft.print(buf);
+    float frac = constrain(lastHum / 100.0f, 0.0f, 1.0f);
+    drawGauge(40, 42, 34, frac);
+    snprintf(buf, sizeof(buf), "%.1f", lastHum);
+    tft.setCursor(24, 32); tft.print(buf);
   }
   tft.setTextSize(4);
   tft.setCursor(28, 96); // small seconds digit, below the readout
