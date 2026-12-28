@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Weather clock</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<h1>Smart Weather Clock</h1>
+<div class="WiFi-settings">
+<form action="/submit" method="get">
+<label for="mac">Mac:</label>
+<input type="text" id="mac" name="mac" value="mac"><br><br>
+<label for="licence">licence:</label>
+<input type="text" id="licence" name="licence" value=""><br><br>
+<button type="submit" id="submitButton" >Save</button>
+</form>
+</div>
+</body>
+<script>
+		function updatetext(status,inputId) {
+			const text = document.getElementById(inputId);
+			text.value = status;
+		}
+	
+        function fetchtextStatus(num,inputId) {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "/home?num="+num, true); // Replace with your ESP8266 endpoint
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === XMLHttpRequest.DONE) {
+                    if (xhr.status === 200) {
+                        updatetext(xhr.responseText,inputId);
+                    } else {
+                        console.error("Error fetching checkbox status from ESP8266");
+                    }
+                }
+            };
+            xhr.send();
+        }
+	window.addEventListener("load", function() {
+			setTimeout(() => {fetchtextStatus(13,'mac');}, 0);
+		});
+</script>
+</html>

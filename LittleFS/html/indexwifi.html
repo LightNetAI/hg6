@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- 
+  Rui Santos
+  Complete project details at https://RandomNerdTutorials.com  
+-->
+<html>
+<head>
+  <title>Smart Weather clock</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+  <h1>Smart Weather clock</h1>
+  <div class="WiFi-settings">
+  <h2>WiFi Settings</h2>
+  <form method='get' action='/connect'> 
+  	<select id="wifi_list" onchange="document.getElementById('new_ssid').value=this.value">
+  	  <option value='wifi1'>wifi1</option>
+  	</select>
+	<br>
+  	<button type="button" onclick="refreshList()">refresh</button>
+	<br>
+    <label for='new_ssid'>Wifi SSID:</label>
+    <input type='text' name='new_ssid' id='new_ssid' value='{{befun}}'><br>
+    <label for='password'>Password:</label>
+    <input type='password' name='password' id='password' value='{{password}}'><br>
+	<button type="submit">Connect</button>
+    </form>
+    </div>
+
+  <div class="city-settings">
+	<h2>City Settings</h2>
+	<form method='get' action='/updateCity'>
+		<input type='text' name='city' id='cityInput' onkeyup='showCity()' value='{{city}}'>
+		<button type="submit">Submit</button>
+	 </form>
+	</div>
+	
+	<div class="led-settings">
+		<h2>LED Settings</h2>
+		<form method="post" action="/led">
+			<label for="brightness">Brightness:</label>
+			<input type='range' name='ledBrightness' min='2' max='100' value='{{ledBrightness}}' onchange='updateLEDBrightness(this.value)'><br>
+		</form>
+	</div>
+</body>
+<script>
+	function showCity() {
+      var cityInput = document.getElementById("cityInput");
+      var cityValue = cityInput.value;
+      var cityDisplay = document.getElementById("cityDisplay");
+      cityDisplay.innerHTML = cityValue;
+    }
+	
+   function ssidChange() { document.getElementById('new_ssid').value = document.getElementById('ssid').value; }
+	
+   function refreshList() {
+     var xhr = new XMLHttpRequest();
+     xhr.onreadystatechange = function() {
+       if (this.readyState === 4 && this.status === 200) {
+         var select = document.getElementById("wifi_list");
+         select.innerHTML = this.responseText;
+       }
+     };
+     xhr.open("GET", "/scanwifi", true);
+     xhr.send();
+   }
+   
+   function Connectfun() {
+     var xhr = new XMLHttpRequest();
+     xhr.open("GET", "/connect", true);
+     xhr.send();
+   }
+   
+   function selectWifi(ssid) {
+     document.getElementById("ssid").value = ssid;
+   }
+  function updateLEDBrightness(value) {
+	var xhttp = new XMLHttpRequest();
+	xhttp.open("GET", "/updateLEDBrightness?ledBrightness=" + value, true);
+	xhttp.send();
+  }
+
+</script>
+</html>
