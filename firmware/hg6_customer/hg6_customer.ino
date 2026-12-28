@@ -223,21 +223,24 @@ static int32_t GIFSeekFile(GIFFILE *pFile, int32_t iPosition) {
   pFile->iPos = (int32_t)static_cast<File *>(pFile->fHandle)->position();
   return pFile->iPos;
 }
+// Buffer the 80x80 GIF frame, then blit the identical frame to all six
+// panels at once (line-by-line per-panel draws left panels out of sync).
+static uint16_t gifFrameBuf[80 * 80];
 static void GIFDraw(GIFDRAW *pDraw) {
-  const int oy = 40; // 80x80 GIF centred vertically on a 160-high panel
-  int x = pDraw->iX, y = pDraw->iY + pDraw->y + oy, w = pDraw->iWidth;
-  if (y >= PANEL_H || x >= PANEL_W || w < 1) return;
-  if (x + w > PANEL_W) w = PANEL_W - x;
-  static uint16_t lineBuf[80];
-  for (int i = 0; i < w; i++) lineBuf[i] = pDraw->pPalette[pDraw->pPixels[i]];
+  int x = pDraw->iX, y = pDraw->iY + pDraw->y, w = pDraw->iWidth;
+  if (y < 0 || y >= 80 || x >= 80 || w < 1) return;
+  if (x < 0) { w += x; x = 0; }
+  if (x + w > 80) w = 80 - x;
+  for (int i = 0; i < w; i++) {
+    if (pDraw->ucHasTransparency && pDraw->pPixels[i] == pDraw->ucTransparent) continue;
+    gifFrameBuf[y * 80 + x + i] = pDraw->pPalette[pDraw->pPixels[i]];
+  }
+}
+static void blitGifFrame() {
+  const int oy = 40; // centre the 80x80 frame on the 160-high panel
   for (int pi = 0; pi < 6; pi++) {
     csSelectOne(CS[pi]);
-    if (!pDraw->ucHasTransparency) {
-      tft.pushImage(x, y, w, 1, lineBuf);
-    } else {
-      for (int i = 0; i < w; i++)
-        if (pDraw->pPixels[i] != pDraw->ucTransparent) tft.drawPixel(x + i, y, lineBuf[i]);
-    }
+    tft.pushImage(0, oy, 80, 80, gifFrameBuf);
   }
 }
 static bool openGif(uint8_t idx) {
@@ -252,8 +255,10 @@ static bool openGif(uint8_t idx) {
 }
 static void playGifFrame() {
   if (!gifOpen && !openGif(prefs.getUChar("gif", 1))) return;
+  memset(gifFrameBuf, 0, sizeof(gifFrameBuf));
   int delayMs = 0;
   if (gif.playFrame(true, &delayMs) == 0) gifOpen = false;
+  blitGifFrame();
   if (delayMs > 0) delay(delayMs);
 }
 
@@ -277,25 +282,25 @@ static void drawTimeMode(const struct tm &t, bool force) {
   for (int i = 4; i < 6; i++)
     if (force || d[i] != lastDigits[i]) { drawDigit(i, d[i]); lastDigits[i] = d[i]; }
 }
-// Stock "Time+Dash": small seconds digit at the top of panels 5-6,
-// temperature / humidity readout below it.
+// Time+Dash: panel 5 shows temperature, panel 6 shows humidity, with
+// the small seconds digit below each.
 static void drawSecondsDash(int pos, int digit) {
   if (pos < 0 || pos > 5) return;
   csSelectOne(CS[pos]);
   tft.fillScreen(TFT_BLACK);
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
-  // Stock layout: temperature/humidity readout on top, small seconds
-  // digit below it (see stock photo: icon/value top, digit bottom).
+  // Time+Dash: panel 5 (index 4) shows temperature, panel 6 (index 5)
+  // shows humidity, small seconds digit below each.
   tft.setTextSize(2);
   char buf[16];
-  if (!isnan(lastTempC)) {
+  if (pos == 4 && !isnan(lastTempC)) {
     float shown = cfgCelsius ? lastTempC : (lastTempC * 9.0f / 5.0f + 32.0f);
     snprintf(buf, sizeof(buf), "%.1f%s", shown, cfgCelsius ? "C" : "F");
     tft.setCursor(8, 16); tft.print(buf);
   }
-  if (!isnan(lastHum)) {
+  if (pos == 5 && !isnan(lastHum)) {
     snprintf(buf, sizeof(buf), "%d%%RH", (int)lroundf(lastHum));
-    tft.setCursor(8, 42); tft.print(buf);
+    tft.setCursor(8, 16); tft.print(buf);
   }
   tft.setTextSize(4);
   tft.setCursor(28, 96); // small seconds digit, below the readout

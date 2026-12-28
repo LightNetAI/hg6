@@ -106,15 +106,15 @@ static const char JS_PATCHED[] PROGMEM = R"HTML(	function openConvertedGIF() {
       var cityInput = document.getElementById("cityInput");
       var cityValue = cityInput.value;
       var cityDisplay = document.getElementById("cityDisplay");
-      cityDisplay.innerHTML = cityValue;
+      if (cityDisplay) cityDisplay.innerHTML = cityValue;
     }
-   function ssidChange() { document.getElementById('new_ssid').value = document.getElementById('ssid').value; }
+   function ssidChange() { var n = document.getElementById('new_ssid'), s = document.getElementById('ssid'); if (n && s) n.value = s.value; }
    function refreshList() {
      var xhr = new XMLHttpRequest();
      xhr.onreadystatechange = function() {
        if (this.readyState === 4 && this.status === 200) {
          var select = document.getElementById("wifi_list");
-         select.innerHTML = this.responseText;
+         if (select) select.innerHTML = this.responseText;
        }
      };
      xhr.open("GET", "/scanwifi", true);
@@ -330,19 +330,19 @@ static const char JS_PATCHED[] PROGMEM = R"HTML(	function openConvertedGIF() {
 		}
 		function setSelectedOption(value,inputid) {
             const selectElement = document.getElementById(inputid);
-            selectElement.value = value;
+            if (selectElement) selectElement.value = value;
         }
 		function updateCheckboxStatus(status,inputId) {
             const checkbox = document.getElementById(inputId);
-            checkbox.checked = status;
+            if (checkbox) checkbox.checked = status;
         }
 		function updatetext(status,inputId) {
             const text = document.getElementById(inputId);
-            text.value = status;
+            if (text) text.value = status;
         }
 		function updaterange(status,inputId) {
 		    const range = document.getElementById(inputId);
-		    range.value = status;
+		    if (range) range.value = status;
 		}
 		function fetchselece(num,inputid) {
 			const xhr = new XMLHttpRequest();
