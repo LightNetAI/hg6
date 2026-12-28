@@ -37,8 +37,9 @@
 #include <AnimatedGIF.h>
 #include <Adafruit_NeoPixel.h>
 #include <TFT_eSPI.h>   // pins/freq from User_Setups/Setup99_HG6.h
-#include "hg6_patched_js.h" // null-guarded stock javascript.js
-#include "hg6_patched_index.h" // stock index.html + Time+Dash option
+#include "hg6_app0_index.h" // V1.0.9 index.html from app0.bin
+#include "hg6_app0_js.h" // V1.0.9 javascript.js from app0.bin
+#include "hg6_app0_css.h" // V1.0.9 style.css from app0.bin
 #include <esp_ota_ops.h>
 #include <time.h>
 #include <sys/time.h>
@@ -276,8 +277,9 @@ static void drawTimeMode(const struct tm &t, bool force) {
   d[4] = t.tm_sec / 10; d[5] = t.tm_sec % 10;
   for (int i = 0; i < 4; i++)
     if (force || d[i] != lastDigits[i]) { drawDigit(i, d[i]); lastDigits[i] = d[i]; }
-  // Panels 4-5 (seconds) in Time+Dash mode: small seconds + temp/hum.
-  if (cfgDisplayMode == 4) {
+  // Panels 4-5 (seconds) in dash modes: small seconds + temp/hum.
+  // 4 = Time+Dashboard (gauge arcs), 5 = Time+Digital (text readouts).
+  if (cfgDisplayMode == 4 || cfgDisplayMode == 5) {
     if (force || d[4] != lastDigits[4] || d[5] != lastDigits[5] ||
         (millis() - lastSensor < 6000)) {
       drawSecondsDash(4, d[4]); drawSecondsDash(5, d[5]);
@@ -330,6 +332,21 @@ gauge:
   tft.setTextColor(TFT_CYAN, TFT_BLACK);
   tft.setTextSize(2);
   char buf[16];
+  if (cfgDisplayMode == 5) {
+    // Time+Digital: plain digital readouts above the small seconds digit.
+    tft.setTextSize(2);
+    if (pos == 4 && !isnan(lastTempC)) {
+      float shown = cfgCelsius ? lastTempC : (lastTempC * 9.0f / 5.0f + 32.0f);
+      snprintf(buf, sizeof(buf), "%.1f%s", shown, cfgCelsius ? "C" : "F");
+      tft.setCursor(8, 20); tft.print(buf);
+    }
+    if (pos == 5 && !isnan(lastHum)) {
+      snprintf(buf, sizeof(buf), "%d%%RH", (int)lroundf(lastHum));
+      tft.setCursor(8, 20); tft.print(buf);
+    }
+    csSelectOne(-1);
+    return;
+  }
   if (pos == 4 && !isnan(lastTempC)) {
     float shown = cfgCelsius ? lastTempC : (lastTempC * 9.0f / 5.0f + 32.0f);
     float frac = constrain((shown - (cfgCelsius ? 0.0f : 32.0f)) / (cfgCelsius ? 40.0f : 104.0f), 0.0f, 1.0f);
@@ -371,7 +388,7 @@ static void drawDateMode(const struct tm &t, bool force) {
 static void drawDisplay(const struct tm &t, bool force) {
   if (cfgDisplayMode != lastModeDrawn) force = true;
   lastModeDrawn = cfgDisplayMode;
-  if (cfgDisplayMode == 0 || cfgDisplayMode == 4) drawTimeMode(t, force); // 4 = Time+Dash
+  if (cfgDisplayMode == 0 || cfgDisplayMode == 4 || cfgDisplayMode == 5) drawTimeMode(t, force); // 4 = Dashboard, 5 = Digital
   else if (cfgDisplayMode == 1) drawTempHumMode(force);
   else if (cfgDisplayMode == 2) drawDateMode(t, force);
   else { if (force) for (int i = 0; i < 6; i++) { csSelectOne(CS[i]); tft.fillScreen(TFT_BLACK); } playGifFrame(); }
@@ -709,33 +726,40 @@ static void handleStaticFile(const char *path) {
   if (LittleFS.exists(path)) { File f = LittleFS.open(path, "r"); if (f) { server.streamFile(f, "application/octet-stream"); f.close(); return; } }
   server.send(404, "text/plain", "not found");
 }
-// GET / - patched stock settings page (Time+Dash option added), else form.
+// GET / - stock V1.0.9 settings page from app0.bin.
 static void handleIndex() {
-  server.send_P(200, "text/html", INDEX_PATCHED);
+  server.send_P(200, "text/html", INDEX_APP0);
 }
-static void handleHomeNum() { // stock JS polls /home?num=N
+static void handleHomeNum() { // app0-extract JS polls /home?num=N
   int num = server.arg("num").toInt(); String out;
+  struct tm t = {};
+  bool haveTime = getLocalTime(&t, 10);
   switch (num) {
-    case 1: out = String(cfgTheme - 1); break; // stock select values 0..9
-    case 2: out = cfgCelsius ? "true" : "false"; break;
-    case 3: out = cfgHour12 ? "true" : "false"; break;
-    case 4: out = "false"; break; // Mile-switch (vestigial)
-    case 5: out = "false"; break; // sync-with-phone (vestigial)
-    case 6: out = String(prefs.getUChar("gif", 1)); break;
-    case 7: out = String(cfgDisplayMode); break;
-    case 8: out = String(cfgBrightness); break;
-    case 10: out = prefs.getString("city", ""); break;
-    case 11: out = cfgSsid; break;
-    case 12: out = cfgPass; break;
-    case 13: out = WiFi.macAddress(); break; // device key
-    case 14: out = cfgNtp; break;
-    case 15: out = prefs.getString("owmkey", ""); break;
-    case 16: out = cfgNightMode ? "true" : "false"; break;
-    case 20: out = String(cfgLedMode); break;
-    case 21: out = String(cfgLedSpeed); break;
-    case 22: out = cfgAlarmOn ? "true" : "false"; break;
-    case 24: out = String(cfgAlarmH); break;
-    case 25: out = String(cfgAlarmM); break;
+    case 1: out = String(cfgDisplayMode); break; // display 0-2
+    case 2: out = String(cfgTheme - 1); break; // theme select 0..9
+    case 3: out = String(prefs.getUChar("gif", 1)); break; // gif 0..6
+    case 4: out = haveTime ? String(t.tm_year + 1900 - 2000) : "0"; break; // year-2000
+    case 5: out = haveTime ? String(t.tm_mon + 1) : "1"; break;
+    case 6: out = haveTime ? String(t.tm_mday) : "1"; break;
+    case 7: out = haveTime ? String(t.tm_hour) : "0"; break;
+    case 8: out = haveTime ? String(t.tm_min) : "0"; break;
+    case 9: out = haveTime ? String(t.tm_sec) : "0"; break;
+    case 10: out = cfgHour12 ? "true" : "false"; break; // switch12_24
+    case 11: out = prefs.getBool("timefromt", false) ? "true" : "false"; break;
+    case 12: out = cfgCelsius ? "true" : "false"; break;
+    case 13: out = cfgAlarmOn ? "true" : "false"; break;
+    case 14: out = String(cfgAlarmH); break;
+    case 15: out = String(cfgAlarmM); break;
+    case 16: out = String(cfgLedMode); break;
+    case 17: out = String(cfgBrightness); break; // ws2812brightness range
+    case 18: out = String(cfgLedSpeed); break; // ws2812speed range
+    case 19: out = String(cfgBrightness); break; // screen range
+    case 20: out = cfgNightMode ? "true" : "false"; break;
+    case 21: out = String(cfgNightStartH); break;
+    case 22: out = String(cfgNightStartM); break;
+    case 23: out = String(cfgNightStopH); break;
+    case 24: out = String(cfgNightStopM); break;
+    case 25: out = String(cfgNightBrightness); break;
     default: out = ""; break;
   }
   server.send(200, "text/plain", out);
@@ -850,7 +874,14 @@ void setup() {
   server.on("/check", HTTP_GET, handleCheck);
   server.on("/restart", HTTP_GET, []() { server.send(200, "text/plain", "restarting"); delay(300); ESP.restart(); });
   server.on("/home", HTTP_GET, handleHomeNum);
-  server.on("/display", HTTP_GET, []() { setFromGetstate(cfgDisplayMode, 0, 4, "displaymode"); });
+  server.on("/display", HTTP_GET, []() { // web values: 0 Only Time, 1 Dashboard, 2 Digital
+    if (server.hasArg("getstate")) {
+      int v = server.arg("getstate").toInt();
+      cfgDisplayMode = (v == 0) ? 0 : (v == 1) ? 4 : (v == 2) ? 5 : cfgDisplayMode;
+      prefs.putUChar("displaymode", cfgDisplayMode); forceRedraw();
+    }
+    server.send(200, "text/plain", String(cfgDisplayMode == 0 ? 0 : cfgDisplayMode == 4 ? 1 : 2));
+  });
   server.on("/themeselect", HTTP_GET, []() { // stock select: 0..9 -> theme 1..10, live, no reboot
     if (server.hasArg("getstate")) { cfgTheme = constrain(server.arg("getstate").toInt() + 1, 1, 10); prefs.putInt("theme", cfgTheme); forceRedraw(); }
     server.send(200, "text/plain", String(cfgTheme - 1));
@@ -887,11 +918,8 @@ void setup() {
   server.on("/stoptimeh", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgNightStopH = constrain(server.arg("getstate").toInt(), 0, 23); prefs.putUChar("nighteh", cfgNightStopH); } server.send(200, "text/plain", String(cfgNightStopH)); });
   server.on("/stoptimem", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgNightStopM = constrain(server.arg("getstate").toInt(), 0, 59); prefs.putUChar("nightem", cfgNightStopM); } server.send(200, "text/plain", String(cfgNightStopM)); });
   server.on("/NightBrightness", HTTP_GET, []() { if (server.hasArg("getstate")) { cfgNightBrightness = constrain(server.arg("getstate").toInt(), 0, 99); prefs.putUChar("nightbright", cfgNightBrightness); } server.send(200, "text/plain", String(cfgNightBrightness)); });
-  server.on("/style.css", HTTP_GET, []() {
-    if (LittleFS.exists("/html/style.css")) { File f = LittleFS.open("/html/style.css", "r"); if (f) { server.streamFile(f, "text/css"); f.close(); return; } }
-    server.send(404, "text/plain", "not found");
-  });
-  server.on("/javascript.js", HTTP_GET, []() { server.send_P(200, "text/javascript", JS_PATCHED); });
+  server.on("/javascript.js", HTTP_GET, []() { server.send_P(200, "text/javascript", JS_APP0); });
+  server.on("/style.css", HTTP_GET, []() { server.send_P(200, "text/css", CSS_APP0); });
   server.on("/html/index.html", HTTP_GET, []() { handleStaticFile("/html/index.html"); });
   server.on("/photo-setting.html", HTTP_GET, []() { handleStaticFile("/html/photo-setting.html"); });
   server.on("/indexwifi.html", HTTP_GET, []() { handleStaticFile("/html/indexwifi.html"); });
