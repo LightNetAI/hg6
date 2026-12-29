@@ -519,10 +519,13 @@ static void playGifFrame() {
     server.handleClient();
     delay(5);
   }
-  if ((++gifFramesDrawn % 20) == 0)
-    logf("gif frame %lu pos=%ld rc=%d period=%dms heap=%u\n",
-                  (unsigned long)gifFramesDrawn, (long)gifAnimPos, rc, period,
-                  (unsigned)ESP.getFreeHeap());
+  {
+    uint32_t frameMs = millis() - t0;
+    if ((++gifFramesDrawn % 20) == 0 || frameMs > 25)
+      logf("gif frame %lu pos=%ld rc=%d period=%dms took=%lums heap=%u\n",
+           (unsigned long)gifFramesDrawn, (long)gifAnimPos, rc, period,
+           (unsigned long)frameMs, (unsigned)ESP.getFreeHeap());
+  }
 }
 
 static int lastDashKey[2] = { -100000, -100000 };  // last drawn temp/hum value (x10)
@@ -609,20 +612,161 @@ static bool smallDigitBlock(int16_t x, int16_t y, uint16_t w, uint16_t h, uint16
   }
   return true;
 }
+
+// ---------------- small-digit cache (ten digits of the current theme) --
+// The per-second seconds-digit redraw used to decode a 12-15 KB JPEG (~130 ms,
+// measured), stalling the sprite once per panel. Each digit is decoded once at
+// 1/4 scale (20x40) and kept as 8-bit palette indices: 800 B per digit, 8 KB for
+// all ten. A 1/2-scale cache looks sharper but costs 32 KB, which pushes free
+// heap to ~40 KB where the web server starts dropping response bodies.
+#define SD_W     40              // on-screen small digit: 40x80
+#define SD_H     80
+#define SD4_W    20
+#define SD4_H    40
+#define SD4_PIX  (SD4_W * SD4_H)         // 800 bytes per digit
+
+static uint16_t  sdDecBuf[SD4_PIX];      // one decoded 20x40 digit
+static uint8_t  *sdIdx = nullptr;        // 10 * SD4_PIX
+static uint16_t  sdPal[256];
+static int8_t    sdTheme = -1;
+static bool      sdGaveUp = false;
+
+static bool sdBlock(int16_t x, int16_t y, uint16_t w, uint16_t h, uint16_t *bitmap) {
+  for (int row = 0; row < h; row++) {
+    int py = y + row;
+    if (py < 0 || py >= SD4_H) continue;
+    if (x < 0 || (int)x + (int)w > SD4_W) continue;
+    memcpy(sdDecBuf + (size_t)py * SD4_W + x, bitmap + (size_t)row * w, (size_t)w * 2);
+  }
+  return true;
+}
+
+static inline uint16_t sdBin(uint16_t c) {          // RGB565 -> 4-4-4 bin
+  return (uint16_t)((((c >> 12) & 0x0F) << 8) | (((c >> 7) & 0x0F) << 4) | ((c >> 1) & 0x0F));
+}
+static inline uint16_t sdBinColour(uint16_t b) {    // bin -> RGB565
+  uint16_t r = (b >> 8) & 0x0F, g = (b >> 4) & 0x0F, bl = b & 0x0F;
+  return (uint16_t)(((r << 1) | (r >> 3)) << 11 | ((g << 1) | (g >> 3)) << 6 |
+                    ((bl << 1) | (bl >> 3)));
+}
+
+static bool sdDecode(int theme, int digit) {        // -> sdDecBuf, 20x40
+  if (digit < 0 || digit > 9) return false;
+  String path = String("/jpg/mode") + theme + "_" + digit + ".jpg";
+  TJpgDec.setCallback(sdBlock);
+  TJpgDec.setJpgScale(4);
+  TJpgDec.setSwapBytes(true);
+  bool ok = (TJpgDec.drawFsJpg(0, 0, path, LittleFS) == JDR_OK);
+  TJpgDec.setCallback(jpgBlock);
+  TJpgDec.setJpgScale(1);
+  return ok;
+}
+
+static bool sdEnsure(int theme) {
+  if (sdGaveUp) return false;
+  if (sdTheme == theme && sdIdx) return true;
+  uint32_t t0 = millis();
+
+  // scratch first, cache last: the biggest contiguous block here is ~30 KB
+  uint16_t *hist = (uint16_t *)malloc(4096 * sizeof(uint16_t));
+  uint8_t  *keep = (uint8_t *)malloc(4096);
+  if (!hist || !keep) {
+    free(hist); free(keep);
+    sdGaveUp = true;
+    logln("digit cache: no scratch RAM - decoding per second instead");
+    return false;
+  }
+  memset(hist, 0, 4096 * sizeof(uint16_t));
+  memset(keep, 255, 4096);
+
+  int got = 0;
+  for (int d = 0; d < 10; d++) {
+    if (!sdDecode(theme, d)) continue;
+    got++;
+    for (int i = 0; i < SD4_PIX; i++) hist[sdBin(sdDecBuf[i])]++;
+  }
+  if (got == 0) {
+    free(hist); free(keep);
+    logf("digit cache: theme %d has no digits\n", theme);
+    return false;
+  }
+
+  int n = 0;
+  for (int k2 = 0; k2 < 256; k2++) {
+    int best = -1;
+    uint16_t bestn = 0;
+    for (int b = 0; b < 4096; b++)
+      if (keep[b] == 255 && hist[b] > bestn) { bestn = hist[b]; best = b; }
+    if (best < 0 || bestn == 0) break;
+    keep[best] = (uint8_t)k2;
+    sdPal[k2] = sdBinColour((uint16_t)best);
+    n++;
+  }
+  if (n == 0) { sdPal[0] = 0; n = 1; }
+  free(hist);
+
+  uint8_t *lut = (uint8_t *)malloc(4096);
+  if (!lut) { free(keep); sdGaveUp = true; logln("digit cache: no LUT RAM"); return false; }
+  for (int b = 0; b < 4096; b++) {
+    if (keep[b] != 255) { lut[b] = keep[b]; continue; }
+    uint16_t cb = sdBinColour((uint16_t)b);
+    int r1 = (cb >> 11) & 0x1F, g1 = (cb >> 5) & 0x3F, b1 = cb & 0x1F;
+    int bestk = 0, bestd = 1 << 30;
+    for (int i = 0; i < n; i++) {
+      uint16_t c = sdPal[i];
+      int dr = (int)((c >> 11) & 0x1F) - r1;
+      int dg = (int)((c >> 5) & 0x3F) - g1;
+      int db = (int)(c & 0x1F) - b1;
+      int dd = dr * dr + dg * dg + db * db;
+      if (dd < bestd) { bestd = dd; bestk = i; }
+    }
+    lut[b] = (uint8_t)bestk;
+  }
+  free(keep);
+
+  if (!sdIdx) sdIdx = (uint8_t *)malloc(10 * SD4_PIX);
+  if (!sdIdx) { free(lut); sdGaveUp = true; logln("digit cache: no index RAM"); return false; }
+
+  for (int d = 0; d < 10; d++) {
+    if (!sdDecode(theme, d)) continue;
+    uint8_t *dst = sdIdx + (size_t)d * SD4_PIX;
+    for (int i = 0; i < SD4_PIX; i++) dst[i] = lut[sdBin(sdDecBuf[i])];
+  }
+  free(lut);
+  sdTheme = (int8_t)theme;
+  logf("digit cache: theme %d built in %lums (%d colours, heap %u)\n",
+       theme, (unsigned long)(millis() - t0), n, (unsigned)ESP.getFreeHeap());
+  return true;
+}
+
 static void drawSmallDigit(int pos, int digit) {
   if (pos < 0 || pos > 5) return;
+  uint32_t tDraw = millis();
   const int dx = 20, dy = 80;
   bool ok = false;
+  uint32_t tDec = 0, tPush = 0;
   if (fsOk) {
-    String path = String("/jpg/mode") + cfgTheme + "_" + digit + ".jpg";
-    TJpgDec.setCallback(smallDigitBlock);
-    TJpgDec.setJpgScale(2);            // 80x160 -> 40x80
-    TJpgDec.setSwapBytes(true);
-    ok = (TJpgDec.drawFsJpg(0, 0, path, LittleFS) == JDR_OK);
-    if (!ok) { delay(20); ok = (TJpgDec.drawFsJpg(0, 0, path, LittleFS) == JDR_OK); }
-    TJpgDec.setCallback(jpgBlock);     // restore for the full-size digits
-    TJpgDec.setJpgScale(1);
+    uint32_t t0 = millis();
+    if (sdEnsure(cfgTheme)) {                      // served from the RAM cache
+      const uint8_t *src = sdIdx + (size_t)(((digit % 10) + 10) % 10) * SD4_PIX;
+      for (int y = 0; y < SD4_H; y++) {            // 20x40 -> 40x80, 2x2 blocks
+        uint16_t *row = smallDigitBuf + (size_t)(y * 2) * SD_W;
+        const uint8_t *sr = src + (size_t)y * SD4_W;
+        for (int x = 0; x < SD4_W; x++) {
+          uint16_t c = sdPal[sr[x]];
+          row[x * 2] = c;
+          row[x * 2 + 1] = c;
+        }
+        memcpy(row + SD_W, row, SD_W * sizeof(uint16_t));
+      }
+      ok = true;
+    } else {
+      ok = sdDecode(cfgTheme, digit);
+      if (!ok) { delay(2); ok = sdDecode(cfgTheme, digit); }
+    }
+    tDec = millis() - t0;
   }
+  uint32_t tP0 = millis();
   csSelectOne(CS[pos]);
   tft.fillRect(dx, dy, 40, 80, TFT_BLACK);
   if (ok) {
@@ -635,6 +779,10 @@ static void drawSmallDigit(int pos, int digit) {
     tft.print((char)('0' + (digit % 10)));
   }
   csSelectOne(-1);
+  tPush = millis() - tP0;
+  logf("drawSmallDigit pos=%d digit=%d total=%lums dec=%lums push=%lums ok=%d\n",
+       pos, digit, (unsigned long)(millis() - tDraw), (unsigned long)tDec,
+       (unsigned long)tPush, (int)ok);
   // Mirror the part of the digit that lies inside the sprite band.
   if (gifBand) {
     int rows = (GIF_Y + GIF_H) - dy;   // screen rows dy..dy+rows-1 are in the band
