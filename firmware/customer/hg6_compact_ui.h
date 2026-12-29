@@ -80,10 +80,14 @@ body{font-family:system-ui,Arial;background:#111;color:#eee;max-width:520px;marg
 label{display:block;margin-top:10px;font-size:14px;color:#bbb}
 select,input{width:100%;box-sizing:border-box;padding:7px;margin-top:3px;background:#222;color:#eee;border:1px solid #444;border-radius:5px}
 input[type=color]{height:44px;padding:2px}.m{color:#9c9;font-size:13px}
+#rain{height:46px;margin-top:8px;border-radius:6px;cursor:crosshair;
+background:linear-gradient(to right,#ff0000 0%,#ffff00 17%,#00ff00 33%,#00ffff 50%,#0000ff 67%,#ff00ff 83%,#ff0000 100%)}
 </style></head><body>
 <h2>LED strip</h2><p class="m" id="msg">6x WS2812</p>
 <label>Effect</label><select onchange="go('/Ws2812Mode?getstate='+this.value)">%LEDOPTS%</select>
-<label>Colour</label><input type="color" value="#%LEDCOLOUR%" onchange="col(this.value)">
+<label>Colour (now #%LEDCOLOUR%) - tap the rainbow</label>
+<div id="rain" onclick="pick(event)"></div>
+<input type="color" value="#%LEDCOLOUR%" onchange="col(this.value)">
 <label>LED brightness (%LEDBRIGHT%)</label><input type="range" min="0" max="255" value="%LEDBRIGHT%" onchange="go('/Ws2812?ledBrightness='+this.value)">
 <label>Breath / rainbow speed (%LEDSPEED% ms)</label><input type="range" min="200" max="5000" step="100" value="%LEDSPEED%" onchange="go('/Ws2812Speed?speed='+this.value)">
 <p><a style="color:#8df" href="/">back</a></p>
@@ -92,4 +96,13 @@ function go(u){var m=document.getElementById('msg');m.textContent='...';
 fetch(u).then(function(r){return r.text()}).then(function(t){m.textContent=u.split('?')[0]+': '+t;})
 .catch(function(){m.textContent='failed';});}
 function col(v){go('/Ws2812Colour?r='+parseInt(v.substr(1,2),16)+'&g='+parseInt(v.substr(3,2),16)+'&b='+parseInt(v.substr(5,2),16));}
+function pick(e){var r=e.currentTarget.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width;if(x<0)x=0;if(x>1)x=1;col(hsl2hex(x*360,100,50));}
+function hsl2hex(h,s,l){s/=100;l/=100;
+var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;
+if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}
+else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}
+function f(v){v=Math.round((v+m)*255);if(v<0)v=0;if(v>255)v=255;
+return ('0'+v.toString(16)).slice(-2)}
+return '#'+f(r)+f(g)+f(b);}
 </script></body></html>)HTML";

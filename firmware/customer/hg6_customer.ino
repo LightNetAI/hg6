@@ -999,6 +999,8 @@ static void handleStatus() {
   String j = "{\"sta\":" + String(wifiSta ? "true" : "false");
   j += ",\"ip\":\"" + (wifiSta ? WiFi.localIP().toString() : String("")) + "\"";
   j += ",\"apip\":\"" + WiFi.softAPIP().toString() + "\"";
+  j += ",\"rssi\":" + String(wifiSta ? WiFi.RSSI() : 0);
+  j += ",\"heap\":" + String((unsigned)ESP.getFreeHeap());
   j += ",\"time\":\"" + String(tbuf) + "\"";
   j += ",\"ssid\":\"" + htmlEscape(cfgSsid) + "\"";
   j += ",\"ntpServer\":\"" + htmlEscape(cfgNtp) + "\"";
@@ -1501,9 +1503,16 @@ void setup() {
                                constrain(server.arg("g").toInt(), 0, 255),
                                constrain(server.arg("b").toInt(), 0, 255));
       prefs.putUInt("ledcolour", cfgLedColour);
+      // Picking a colour must be visible: solid/breathe use this colour, but
+      // "off" and "rainbow" (which cycles its own colours) would ignore it.
+      if (cfgLedMode != 1 && cfgLedMode != 2) {
+        cfgLedMode = 1;
+        prefs.putUChar("ledmode", cfgLedMode);
+      }
     }
     char out[8];
     snprintf(out, sizeof(out), "%06X", (unsigned)cfgLedColour);
+    updateRgb();
     server.send(200, "text/plain", out);
   });
   server.on("/updateLEDBrightness", HTTP_GET, []() { if (server.hasArg("ledBrightness")) { cfgBrightness = constrain(server.arg("ledBrightness").toInt(), 0, 255); prefs.putUChar("bright", cfgBrightness); } server.send(200, "text/plain", "ok"); });

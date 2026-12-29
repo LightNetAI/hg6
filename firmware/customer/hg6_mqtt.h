@@ -129,7 +129,9 @@ static bool mqttDiscoveryOne(int idx) {
       snprintf(pl, sizeof(pl), "{\"name\":\"Temperature\",\"unique_id\":\"%s_temperature\","
                "\"state_topic\":\"%stemperature\",\"unit_of_measurement\":\"%s\","
                "\"device_class\":\"temperature\",\"state_class\":\"measurement\"," MQTT_DEV "}",
-               uid, st.c_str(), cfgCelsius ? "C" : "F");
+               // HA only accepts "\u00b0C"/"\u00b0F" for device_class temperature;
+               // a bare "C" makes it reject the entity (humidity still worked).
+               uid, st.c_str(), cfgCelsius ? "\\u00b0C" : "\\u00b0F");
       break;
     case 1:
       snprintf(topic, sizeof(topic), "homeassistant/sensor/%s_humidity/config", uid);
