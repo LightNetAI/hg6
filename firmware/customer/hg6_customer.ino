@@ -493,10 +493,25 @@ static uint8_t gifRandomNext(uint8_t cur) {
   int n = 0;
   for (int i = 0; i < 9; i++) {
     if (i == cur) continue;
-    if (LittleFS.exists(String("/gif/") + i + ".gif")) cand[n++] = i;
+    if (gifExists(i)) cand[n++] = i;
   }
   if (n == 0) return cur;
   return cand[random(n)];
+}
+
+
+// ---------------- installed animations (cached) ------------------------
+// LittleFS.exists() is only called on boot, after an upload and on demand; the
+// web handlers use the bitmask so page loads do not touch the filesystem.
+static uint32_t gifExistMask = 0;
+static void gifRescan() {
+  gifExistMask = 0;
+  for (int i = 0; i < 9; i++)
+    if (LittleFS.exists(String("/gif/") + i + ".gif")) gifExistMask |= (1u << i);
+}
+static bool gifExists(int i) {
+  if (!gifExistMask) gifRescan();
+  return (i >= 0 && i < 9) && (gifExistMask & (1u << i)) != 0;
 }
 
 static bool openGif(uint8_t idx) {
@@ -1255,7 +1270,7 @@ static void handleOpts() {
   } else if (k == "gif") {
     uint8_t cur = prefs.getUChar("gif", 1);
     for (int i = 0; i < 9; i++) {
-      if (!LittleFS.exists(String("/gif/") + i + ".gif")) continue;
+      if (!gifExists(i)) continue;
       o += "<option value=\"" + String(i) + "\"";
       if (cfgGifOn && cur == i) o += " selected";
       o += ">";
@@ -1497,6 +1512,7 @@ static void handleGifUpData() {
     if (gifUpFile) {
       gifUpFile.close();
       gifUpOk = true;
+      gifRescan();   // a new animation may have arrived
       logf("gifup: wrote %u bytes\n", (unsigned)up.totalSize);
     }
   }
@@ -1596,6 +1612,7 @@ void setup() {
   confirmOtaIfPending(); // panels proven - confirm before Wi-Fi/NTP
 
   mountFs();
+  gifRescan();
 
   // Base image for the GIF overlay: 480x80 RGB565 (76.8 KB). Prefer PSRAM;
   // without it the animation still runs, but erases to black between frames.
