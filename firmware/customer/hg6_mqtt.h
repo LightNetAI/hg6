@@ -55,7 +55,7 @@ static const char *DISP_OPTS[] = {"Only time", "Time + dashboard", "Time + digit
 static const int   DISP_VALS[] = {0, 4, 5};
 static const char *THEME_OPTS[] = {"theme1", "theme2", "theme3", "theme4", "theme5",
                                    "theme6", "theme7", "theme8", "theme9", "theme10"};
-static const char *ANIM_OPTS[] = {"gif0", "gif1", "gif2", "gif3", "gif4", "gif5", "close"};
+static const char *ANIM_OPTS[] = {"gif0", "gif1", "gif2", "gif3", "gif4", "gif5", "gif6", "close"};
 static const char *PASS_OPTS[] = {"2 s", "3 s", "5 s", "8 s", "12 s", "20 s"};
 static const int   PASS_MS[]   = {2000, 3000, 5000, 8000, 12000, 20000};
 static const char *LED_OPTS[] = {"Off", "Solid", "Breathe", "Rainbow"};
@@ -98,6 +98,7 @@ static void mqttPublishStates() {
   mqttPub("gif_loops", b);
   snprintf(b, sizeof(b), "%u", (unsigned)(cfgGifGapMs / 1000));
   mqttPub("gif_gap", b);
+  mqttPub("gif_pos", cfgGifPos == 0 ? "top" : (cfgGifPos == 1 ? "middle" : "bottom"));
   mqttPub("night_mode", cfgNightMode ? "ON" : "OFF");
   mqttPub("alarm", cfgAlarmOn ? "ON" : "OFF");
   mqttPub("temp_unit", cfgCelsius ? "C" : "F");
@@ -230,6 +231,13 @@ static bool mqttDiscoveryOne(int idx) {
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
       break;
+    case 19:
+      snprintf(topic, sizeof(topic), "homeassistant/select/%s_gif_pos/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Animation position\",\"unique_id\":\"%s_gif_pos\","
+               "\"state_topic\":\"%sgif_pos\",\"command_topic\":\"%sgif_pos\","
+               "\"options\":[\"top\",\"middle\",\"bottom\"]," MQTT_DEV "}",
+               uid, st.c_str(), cm.c_str());
+      break;
     case 18:
       snprintf(topic, sizeof(topic), "homeassistant/number/%s_gif_gap/config", uid);
       snprintf(pl, sizeof(pl), "{\"name\":\"Pause between sweeps\",\"unique_id\":\"%s_gif_gap\","
@@ -305,13 +313,13 @@ static void mqttApplyCommand(const String &cmd, String val) {
     if (i < 0) i = val.toInt() - 1;
     if (i >= 0 && i <= 9) { cfgTheme = (uint8_t)(i + 1); prefs.putInt("theme", cfgTheme); forceRedraw(); }
   } else if (cmd == "animation") {
-    if (val.equalsIgnoreCase("close") || val == "6") {
+    if (val.equalsIgnoreCase("close") || val == "7") {
       stopGifOverlay();
       prefs.putBool("gifon", false);
     } else {
-      int i = optIndex(val, ANIM_OPTS, 6);
+      int i = optIndex(val, ANIM_OPTS, 7);
       if (i < 0) i = val.toInt();
-      if (i >= 0 && i <= 5) {
+      if (i >= 0 && i <= 6) {
         prefs.putUChar("gif", (uint8_t)i);
         cfgGifOn = true; prefs.putBool("gifon", true);
         if (gifOpen) { gif.close(); gifOpen = false; }
@@ -346,6 +354,14 @@ static void mqttApplyCommand(const String &cmd, String val) {
     cfgGifLoops = (uint8_t)constrain(val.toInt(), 1, 50);
     prefs.putUChar("gifloops", cfgGifLoops);
     gifPassCount = 0;
+  } else if (cmd == "gif_pos") {
+    if (val.equalsIgnoreCase("top") || val == "0") cfgGifPos = 0;
+    else if (val.equalsIgnoreCase("middle") || val == "1") cfgGifPos = 1;
+    else cfgGifPos = 2;
+    prefs.putUChar("gifpos", cfgGifPos);
+    gifY = (cfgGifPos == 0) ? 0 : (cfgGifPos == 1 ? 40 : 80);
+    gifDrawnPos = -1;
+    forceRedraw();
   } else if (cmd == "gif_gap") {
     cfgGifGapMs = (uint16_t)constrain(val.toInt() * 1000, 0, 30000);
     prefs.putUShort("gifgap", cfgGifGapMs);

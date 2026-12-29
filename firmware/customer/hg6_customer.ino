@@ -77,7 +77,8 @@ static const int CS[6] = {13, 15, 5, 14, 27, 33};
 // (GIF_W / GIF_H / GIF_Y / GIF_STEP / GIF_SPAN are defined next to PANEL_W.)
 #define GIF_W     80
 #define GIF_H     80
-#define GIF_Y     40              // vertical placement in the 160 px panel
+static int gifY = 80;           // sprite band top: 0 = top, 40 = middle, 80 = bottom
+#define GIF_Y gifY               // band top (variable, see cfgGifPos)
 #define GIF_STEP  5               // px advanced per decoded frame (small = smooth)
 #define GIF_SPAN  (6 * 80)        // 480 px = the six panels end to end
 
@@ -114,6 +115,7 @@ bool cfgGifOn = true;          // animate the selected /gif/N.gif over the clock
 // How long the sprite takes to cross all six panels, in ms. Pacing is derived
 // from this, so slowing the animation down also frees CPU for the web server.
 uint16_t cfgGifPassMs = 5000;
+uint8_t  cfgGifPos = 2;       // sprite band: 0 top, 1 middle, 2 bottom
 bool     cfgGifRand = false;   // rotate through the animations
 uint8_t  cfgGifLoops = 3;     // passes before switching to another one
 uint16_t cfgGifGapMs = 0;     // pause after the sprite leaves the last panel
@@ -489,7 +491,7 @@ static int gifIdxOpen = -1;
 static uint8_t gifRandomNext(uint8_t cur) {
   uint8_t cand[6];
   int n = 0;
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 7; i++) {
     if (i == cur) continue;
     if (LittleFS.exists(String("/gif/") + i + ".gif")) cand[n++] = i;
   }
@@ -1329,12 +1331,13 @@ static void handleOpts() {
     o += ">F</option>";
   } else if (k == "gif") {
     uint8_t cur = prefs.getUChar("gif", 1);
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 7; i++) {
+      if (!LittleFS.exists(String("/gif/") + i + ".gif")) continue;
       o += "<option value=\"" + String(i) + "\"";
       if (cfgGifOn && cur == i) o += " selected";
-      o += ">gif" + String(i) + "</option>";
+      o += ">" + (i == 6 ? String("greyhound") : String("gif") + String(i)) + "</option>";
     }
-    o += "<option value=\"6\"";
+    o += "<option value=\"7\"";
     if (!cfgGifOn) o += " selected";
     o += ">off</option>";
   } else if (k == "pass") {
@@ -1345,6 +1348,13 @@ static void handleOpts() {
     o += ">same animation</option><option value=\"1\"";
     if (cfgGifRand) o += " selected";
     o += ">randomise</option>";
+  } else if (k == "pos") {
+    const char *pl3[] = {"top", "middle", "bottom"};
+    for (int i = 0; i < 3; i++) {
+      o += "<option value=\"" + String(i) + "\"";
+      if (cfgGifPos == i) o += " selected";
+      o += ">" + String(pl3[i]) + " of the panel</option>";
+    }
   } else if (k == "gap") {
     const uint16_t gc[] = {0, 1000, 2000, 3000, 5000, 8000, 10000, 15000};
     for (int i = 0; i < 8; i++) {
@@ -1484,6 +1494,7 @@ static void handleHomeNum() { // app0-extract JS polls /home?num=N
     case 28: out = cfgGifRand ? "true" : "false"; break;  // randomise
     case 29: out = String(cfgGifLoops); break;            // passes per animation
     case 30: out = String(cfgGifGapMs / 1000); break;     // pause between sweeps, seconds
+    case 31: out = cfgGifPos == 0 ? "top" : (cfgGifPos == 1 ? "middle" : "bottom"); break;
     default: out = ""; break;
   }
   server.send(200, "text/plain", out);
@@ -1532,6 +1543,37 @@ static void confirmOtaIfPending() {
 #include "hg6_mqtt.h"
 
 
+
+// ---------------- animation upload (multipart POST /gifup) ------------
+// Writes the uploaded file straight into LittleFS, e.g.
+//   curl -F "file=@greyhound.gif;filename=6.gif" http://<clock>/gifup
+static File gifUpFile;
+static bool gifUpOk = false;
+static void handleGifUpDone() {
+  if (gifUpFile) gifUpFile.close();
+  logf("gifup: finished (%s)\n", gifUpOk ? "stored" : "failed");
+  server.send(200, "text/plain", gifUpOk ? "stored" : "failed");
+  gifUpOk = false;
+}
+static void handleGifUpData() {
+  HTTPUpload &up = server.upload();
+  if (up.status == UPLOAD_FILE_START) {
+    if (gifUpFile) gifUpFile.close();
+    String name = up.filename;
+    if (!name.startsWith("/")) name = String("/gif/") + name;
+    logf("gifup: start %s\n", name.c_str());
+    gifUpFile = LittleFS.open(name, "w");
+    gifUpOk = (bool)gifUpFile;
+  } else if (up.status == UPLOAD_FILE_WRITE) {
+    if (gifUpFile) gifUpFile.write(up.buf, up.currentSize);
+  } else if (up.status == UPLOAD_FILE_END) {
+    if (gifUpFile) {
+      gifUpFile.close();
+      gifUpOk = true;
+      logf("gifup: wrote %u bytes\n", (unsigned)up.totalSize);
+    }
+  }
+}
 
 void setup() {
   Serial.begin(115200); delay(300);
@@ -1605,6 +1647,9 @@ void setup() {
   cfgCelsius = prefs.getBool("celsius", true); cfgHour12 = prefs.getBool("hour12", false);
   cfgGifOn = prefs.getBool("gifon", true);
   cfgGifPassMs = prefs.getUShort("gifpass", 5000);
+  cfgGifPos = prefs.getUChar("gifpos", 2);
+  if (cfgGifPos > 2) cfgGifPos = 2;
+  gifY = (cfgGifPos == 0) ? 0 : (cfgGifPos == 1 ? 40 : 80);
   cfgGifRand = prefs.getBool("gifrand", false);
   cfgGifLoops = prefs.getUChar("gifloops", 3);
   if (cfgGifLoops < 1 || cfgGifLoops > 50) cfgGifLoops = 3;
@@ -1763,15 +1808,17 @@ void setup() {
     if (server.hasArg("getstate")) { cfgTheme = constrain(server.arg("getstate").toInt() + 1, 1, 10); prefs.putInt("theme", cfgTheme); forceRedraw(); }
     server.send(200, "text/plain", String(cfgTheme - 1));
   });
-  server.on("/giflist", HTTP_GET, []() {   // animation select: 0..5, 6 = off
+
+  server.on("/gifup", HTTP_POST, handleGifUpDone, handleGifUpData);
+  server.on("/giflist", HTTP_GET, []() {   // animation select: 0..6, 7 = off
     uint8_t g = prefs.getUChar("gif", 1);
     if (server.hasArg("getstate")) {
       int v = server.arg("getstate").toInt();
-      if (v >= 6) {                          // "close": no animation
+      if (v >= 7) {                          // "close": no animation
         stopGifOverlay();
         prefs.putBool("gifon", false);
       } else {
-        g = (uint8_t)constrain(v, 0, 5);
+        g = (uint8_t)constrain(v, 0, 6);
         prefs.putUChar("gif", g);
         cfgGifOn = true; prefs.putBool("gifon", true);
         if (gifOpen) { gif.close(); gifOpen = false; }
@@ -1790,6 +1837,16 @@ void setup() {
     server.send(200, "text/plain", String(cfgGifPassMs));
   });
   // Legacy percent endpoint: 100 % = 5 s per pass, 200 % = 2.5 s, 50 % = 10 s.
+  server.on("/gifpos", HTTP_GET, []() {
+    if (server.hasArg("getstate")) {
+      cfgGifPos = (uint8_t)constrain(server.arg("getstate").toInt(), 0, 2);
+      prefs.putUChar("gifpos", cfgGifPos);
+      gifY = (cfgGifPos == 0) ? 0 : (cfgGifPos == 1 ? 40 : 80);
+      gifDrawnPos = -1;                 // band contents move: re-capture from scratch
+      forceRedraw();
+    }
+    server.send(200, "text/plain", cfgGifPos == 0 ? "top" : (cfgGifPos == 1 ? "middle" : "bottom"));
+  });
   server.on("/gifrand", HTTP_GET, []() {
     if (server.hasArg("getstate")) {
       cfgGifRand = (server.arg("getstate").toInt() != 0);
