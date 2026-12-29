@@ -1064,98 +1064,121 @@ static void handleStaticFile(const char *path) {
 }
 // ---- small pages -----------------------------------------------------
 // Each page stays under ~2 KB: bigger responses lose their body on this link.
+
+// GET / - menu with a live status line
+
+// GET /disp - display + animation settings
+
+// GET /net - Wi-Fi + NTP
+
+// GET /led - LED strip controls
+
+// GET /serial - hidden console page (no menu entry). The log itself comes from
+// /log.txt in <=1.6 KB windows so it always fits one socket write.
+
+// GET /log.txt?n=1400 - last n bytes of the RAM log ring
+// ---- small pages -----------------------------------------------------
+// Each page is a few hundred bytes: bigger responses lose their body on this
+// link (single blocking write), so the UI is split.
+
+
+
+
+
+
+
+// ---- small pages -----------------------------------------------------
+// Pages are static shells (~700 B); their <option> lists come from /opts so no
+// single response is big enough to lose its body on this link.
 static void sendPageSmall(const String &s) {
-  server.client().setTimeout(1200);
+  // No client().setTimeout() here: the handlers that never fail (/status,
+  // /s.css) are exactly the ones that do not touch it.
   server.send(200, "text/html", s);
 }
 
-// GET / - menu with a live status line
-static void handleCompact() {
-  String s = FPSTR(COMPACT_UI);
+// <option> lists, one small response each
+static void handleOpts() {
+  String k = server.hasArg("k") ? server.arg("k") : "";
+  String o;
+  if (k == "mode") {
+    const char *lbl[] = {"Only time", "Time + dashboard", "Time + digital"};
+    const int val[] = {0, 4, 5};
+    for (int i = 0; i < 3; i++) {
+      o += "<option value=\"" + String(val[i]) + "\"";
+      if (cfgDisplayMode == val[i]) o += " selected";
+      o += ">" + String(lbl[i]) + "</option>";
+    }
+  } else if (k == "theme") {
+    for (int i = 0; i < 10; i++) {
+      o += "<option value=\"" + String(i) + "\"";
+      if (cfgTheme == i + 1) o += " selected";
+      o += ">" + String(i + 1) + "</option>";
+    }
+  } else if (k == "unit") {
+    o += "<option value=\"C\"";
+    if (cfgCelsius) o += " selected";
+    o += ">C</option><option value=\"F\"";
+    if (!cfgCelsius) o += " selected";
+    o += ">F</option>";
+  } else if (k == "gif") {
+    uint8_t cur = prefs.getUChar("gif", 1);
+    for (int i = 0; i < 6; i++) {
+      o += "<option value=\"" + String(i) + "\"";
+      if (cfgGifOn && cur == i) o += " selected";
+      o += ">gif" + String(i) + "</option>";
+    }
+    o += "<option value=\"6\"";
+    if (!cfgGifOn) o += " selected";
+    o += ">off</option>";
+  } else if (k == "pass") {
+    o = gifPassOptions();
+  } else if (k == "led") {
+    const char *lbl[] = {"Off", "Solid", "Breathe", "Rainbow"};
+    for (int i = 0; i < 4; i++) {
+      o += "<option value=\"" + String(i) + "\"";
+      if (cfgLedMode == i) o += " selected";
+      o += ">" + String(lbl[i]) + "</option>";
+    }
+  }
+  server.client().setTimeout(1200);
+  server.send(200, "text/html", o);
+}
+
+static void handleCompact() {                      // menu
+  String s = FPSTR(MENU_UI);
   s.replace("%IP%", wifiSta ? WiFi.localIP().toString() : WiFi.softAPIP().toString());
   sendPageSmall(s);
 }
-
-// GET /disp - display + animation settings
 static void handleDispPage() {
   String s = FPSTR(DISP_UI);
-  String modes;
-  const char *mlbl[] = {"Only time", "Time + dashboard", "Time + digital"};
-  const int mval[] = {0, 4, 5};
-  for (int i = 0; i < 3; i++) {
-    modes += "<option value=\"" + String(mval[i]) + "\"";
-    if (cfgDisplayMode == mval[i]) modes += " selected";
-    modes += ">" + String(mlbl[i]) + "</option>";
-  }
-  String themes;
-  for (int i = 0; i < 10; i++) {
-    themes += "<option value=\"" + String(i) + "\"";
-    if (cfgTheme == i + 1) themes += " selected";
-    themes += ">theme" + String(i + 1) + "</option>";
-  }
-  String gifs;
-  uint8_t cur = prefs.getUChar("gif", 1);
-  for (int i = 0; i < 6; i++) {
-    gifs += "<option value=\"" + String(i) + "\"";
-    if (cfgGifOn && cur == i) gifs += " selected";
-    gifs += ">gif" + String(i) + "</option>";
-  }
-  gifs += "<option value=\"6\"";
-  if (!cfgGifOn) gifs += " selected";
-  gifs += ">close (no animation)</option>";
-  String units;
-  units += "<option value=\"C\"";
-  if (cfgCelsius) units += " selected";
-  units += ">Celsius</option><option value=\"F\"";
-  if (!cfgCelsius) units += " selected";
-  units += ">Fahrenheit</option>";
-  s.replace("%MODEOPTS%", modes);
-  s.replace("%THEMEOPTS%", themes);
-  s.replace("%GIFOPTS%", gifs);
-  s.replace("%UNITOPTS%", units);
-  s.replace("%PASSOPTS%", gifPassOptions());
   s.replace("%BRIGHT%", String(cfgBrightness));
   sendPageSmall(s);
 }
-
-// GET /net - Wi-Fi + NTP
+static void handleAnimPage() {
+  sendPageSmall(FPSTR(ANIM_UI));
+}
+static void handleLedPage() {
+  String s = FPSTR(LED_UI);
+  char b[8];
+  snprintf(b, sizeof(b), "%06X", (unsigned)cfgLedColour);
+  s.replace("%LEDCOLOUR%", b);
+  s.replace("%LEDBRIGHT%", String(cfgLedBrightness));
+  snprintf(b, sizeof(b), "%u", (unsigned)cfgLedSpeed);
+  s.replace("%LEDSPEED%", b);
+  sendPageSmall(s);
+}
 static void handleNetPage() {
   String s = FPSTR(NET_UI);
   s.replace("%SSID%", htmlEscape(cfgSsid));
   s.replace("%NTP%", htmlEscape(cfgNtp));
   sendPageSmall(s);
 }
-
-// GET /led - LED strip controls
-static void handleLedPage() {
-  String s = FPSTR(LED_UI);
-  String leds;
-  const char *llbl[] = {"Off", "Solid colour", "Breathe", "Rainbow"};
-  for (int i = 0; i < 4; i++) {
-    leds += "<option value=\"" + String(i) + "\"";
-    if (cfgLedMode == i) leds += " selected";
-    leds += ">" + String(llbl[i]) + "</option>";
-  }
-  char ledcol[8];
-  snprintf(ledcol, sizeof(ledcol), "%06X", (unsigned)cfgLedColour);
-  char spdbuf[8];
-  snprintf(spdbuf, sizeof(spdbuf), "%u", (unsigned)cfgLedSpeed);
-  s.replace("%LEDOPTS%", leds);
-  s.replace("%LEDCOLOUR%", ledcol);
-  s.replace("%LEDBRIGHT%", String(cfgLedBrightness));
-  s.replace("%LEDSPEED%", spdbuf);
+static void handleSerialPage() {
+  String s = FPSTR(SERIAL_UI);
+  s.replace("%IP%", wifiSta ? WiFi.localIP().toString() : WiFi.softAPIP().toString());
   sendPageSmall(s);
 }
 
-// GET /serial - hidden console page (no menu entry). The log itself comes from
-// /log.txt in <=1.6 KB windows so it always fits one socket write.
-static void handleSerialPage() {
-  String s = FPSTR(SERIAL_UI);
-  server.client().setTimeout(1200);
-  server.send(200, "text/html", s);
-}
-
-// GET /log.txt?n=1400 - last n bytes of the RAM log ring
 static void handleLogTxt() {
   int want = server.hasArg("n") ? server.arg("n").toInt() : 1400;
   if (want < 100) want = 100;
@@ -1410,6 +1433,9 @@ void setup() {
   server.on("/disp", HTTP_GET, handleDispPage); // display + animation
   server.on("/net", HTTP_GET, handleNetPage);   // wi-fi + ntp
   server.on("/led", HTTP_GET, handleLedPage);   // led strip
+  server.on("/anim", HTTP_GET, handleAnimPage); // animation + pass time
+  server.on("/opts", HTTP_GET, handleOpts);      // <option> lists, tiny
+  server.on("/s.css", HTTP_GET, []() { server.send_P(200, "text/css", CSS_UI); });
   server.on("/serial", HTTP_GET, handleSerialPage); // hidden console page
   server.on("/log.txt", HTTP_GET, handleLogTxt);    // console ring, small windows
   server.on("/mqttcfg", HTTP_GET, handleMqttCfg); // MQTT broker settings

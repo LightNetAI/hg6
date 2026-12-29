@@ -437,32 +437,28 @@ static void mqttBegin() {
 
 // ------------------------------------------------------------------ web config
 static void handleMqttCfg() {
-  String s;
-  s += "<!doctype html><html><head><meta charset=\"utf-8\">";
-  s += "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>MQTT</title>";
-  s += "<style>body{font-family:system-ui,Arial;background:#111;color:#eee;max-width:520px;margin:14px auto;padding:0 14px}";
-  s += "label{display:block;margin-top:8px;font-size:14px;color:#bbb}";
-  s += "input{width:100%;box-sizing:border-box;padding:7px;margin-top:3px;background:#222;color:#eee;border:1px solid #444;border-radius:5px}";
-  s += "button{margin-top:12px;padding:9px 14px;background:#0a7;color:#fff;border:0;border-radius:5px;font-size:15px}";
-  s += ".m{color:#9c9;font-size:13px}</style></head><body><h2>MQTT</h2>";
-  s += "<p class=\"m\">";
-  s += mqtt.connected() ? "connected" : (mqttHaveBroker ? "not connected" : "no broker configured");
-  s += "</p><label>Broker host</label><input id=\"h\" value=\"" + String(mqttHost) + "\">";
-  s += "<label>Port</label><input id=\"p\" value=\"" + String(mqttPort) + "\">";
-  s += "<label>Username (optional)</label><input id=\"u\" value=\"" + String(mqttUser) + "\">";
-  s += "<label>Password (optional, blank = keep)</label><input id=\"w\" type=\"password\" value=\"\">";
-  s += "<label>Base topic</label><input id=\"b\" value=\"" + String(mqttBase) + "\">";
-  s += "<button onclick=\"sv()\">Save</button> <a style=\"color:#8df;margin-left:10px\" href=\"/\">back</a>";
-  s += "<p class=\"m\">Home Assistant should pick the device up automatically via MQTT discovery.</p>";
-  s += "<script>function sv(){\n";
+  String s = String("<!doctype html><html><head><meta charset=\"utf-8\">");
+  s += "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">";
+  s += "<title>MQTT</title><link rel=\"icon\" href=\"data:,\">";
+  s += "<link rel=\"stylesheet\" href=\"/s.css\"></head><body>";
+  s += "<b>MQTT</b><p class=\"m\" id=\"m\">";
+  s += mqtt.connected() ? "connected" : (mqttHaveBroker ? "not connected" : "no broker set");
+  s += "</p>";
+  s += "<input id=\"h\" value=\"" + String(mqttHost) + "\" placeholder=\"broker\">";
+  s += "<input id=\"p\" value=\"" + String(mqttPort) + "\" placeholder=\"port\">";
+  s += "<input id=\"u\" value=\"" + String(mqttUser) + "\" placeholder=\"user (blank = keep)\">";
+  s += "<input id=\"w\" type=\"password\" placeholder=\"password (blank = keep)\">";
+  s += "<input id=\"b\" value=\"" + String(mqttBase) + "\" placeholder=\"base topic\">";
+  s += "<button onclick=\"sv()\">Save</button><a href=\"/\">back</a>";
+  s += "<script>function sv(){var m=document.getElementById('m');m.textContent='saving...';";
   s += "var q='/mqtt?host='+encodeURIComponent(document.getElementById('h').value)";
   s += "+'&port='+encodeURIComponent(document.getElementById('p').value)";
   s += "+'&user='+encodeURIComponent(document.getElementById('u').value)";
   s += "+'&pass='+encodeURIComponent(document.getElementById('w').value)";
-  s += "+'&base='+encodeURIComponent(document.getElementById('b').value);\n";
-  s += "fetch(q).then(function(r){return r.text()}).then(function(t){document.querySelector('.m').textContent=t;});}\n";
-  s += "</script></body></html>";
-  server.client().setTimeout(300);
+  s += "+'&base='+encodeURIComponent(document.getElementById('b').value);";
+  s += "fetch(q).then(function(r){return r.text()}).then(function(t){m.textContent=t})";
+  s += ".catch(function(){m.textContent='failed'})}</script></body></html>";
+  server.client().setTimeout(1200);
   server.send(200, "text/html", s);
 }
 
