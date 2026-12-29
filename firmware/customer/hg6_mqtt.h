@@ -93,6 +93,11 @@ static void mqttPublishStates() {
   int ti = cfgTheme - 1; if (ti < 0 || ti > 9) ti = 0;
   mqttPub("theme", THEME_OPTS[ti]);
   mqttPub("animation", animState());
+  mqttPub("gif_rand", cfgGifRand ? "ON" : "OFF");
+  snprintf(b, sizeof(b), "%u", (unsigned)cfgGifLoops);
+  mqttPub("gif_loops", b);
+  snprintf(b, sizeof(b), "%u", (unsigned)(cfgGifGapMs / 1000));
+  mqttPub("gif_gap", b);
   mqttPub("night_mode", cfgNightMode ? "ON" : "OFF");
   mqttPub("alarm", cfgAlarmOn ? "ON" : "OFF");
   mqttPub("temp_unit", cfgCelsius ? "C" : "F");
@@ -225,6 +230,26 @@ static bool mqttDiscoveryOne(int idx) {
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
       break;
+    case 18:
+      snprintf(topic, sizeof(topic), "homeassistant/number/%s_gif_gap/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Pause between sweeps\",\"unique_id\":\"%s_gif_gap\","
+               "\"state_topic\":\"%sgif_gap\",\"command_topic\":\"%sgif_gap\","
+               "\"min\":0,\"max\":30,\"step\":1,\"unit_of_measurement\":\"s\"," MQTT_DEV "}",
+               uid, st.c_str(), cm.c_str());
+      break;
+    case 16:
+      snprintf(topic, sizeof(topic), "homeassistant/switch/%s_gif_rand/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Randomise animation\",\"unique_id\":\"%s_gif_rand\","
+               "\"state_topic\":\"%sgif_rand\",\"command_topic\":\"%sgif_rand\"," MQTT_DEV "}",
+               uid, st.c_str(), cm.c_str());
+      break;
+    case 17:
+      snprintf(topic, sizeof(topic), "homeassistant/number/%s_gif_loops/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Passes per animation\",\"unique_id\":\"%s_gif_loops\","
+               "\"state_topic\":\"%sgif_loops\",\"command_topic\":\"%sgif_loops\","
+               "\"min\":1,\"max\":50,\"step\":1," MQTT_DEV "}",
+               uid, st.c_str(), cm.c_str());
+      break;
     case 15:
       snprintf(topic, sizeof(topic), "homeassistant/number/%s_led_speed/config", uid);
       snprintf(pl, sizeof(pl), "{\"name\":\"LED effect speed\",\"unique_id\":\"%s_led_speed\","
@@ -313,6 +338,17 @@ static void mqttApplyCommand(const String &cmd, String val) {
     mqttDiscNext = 0;                 // unit changed: refresh the HA sensor
     lastDashKey[0] = lastDashKey[1] = -100000;
     forceRedraw();
+  } else if (cmd == "gif_rand") {
+    cfgGifRand = val.equalsIgnoreCase("ON") || val == "1" || val.equalsIgnoreCase("true");
+    prefs.putBool("gifrand", cfgGifRand);
+    gifPassCount = 0;
+  } else if (cmd == "gif_loops") {
+    cfgGifLoops = (uint8_t)constrain(val.toInt(), 1, 50);
+    prefs.putUChar("gifloops", cfgGifLoops);
+    gifPassCount = 0;
+  } else if (cmd == "gif_gap") {
+    cfgGifGapMs = (uint16_t)constrain(val.toInt() * 1000, 0, 30000);
+    prefs.putUShort("gifgap", cfgGifGapMs);
   } else if (cmd == "led") {
     // JSON light payload: {"state":"ON","brightness":128,"color":{"r":..,"g":..,"b":..}}
     String st = jsonField(val, "state");

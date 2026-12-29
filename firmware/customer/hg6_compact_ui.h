@@ -50,10 +50,13 @@ static const char ANIM_UI[] PROGMEM = UI_HEAD R"HTML(<title>Animation</title></h
 <b>Animation</b><p class="m" id="m"> </p>
 <select id="gif" onchange="g('/giflist?getstate='+this.value)"></select>
 <select id="pass" onchange="g('/gifpass?getstate='+this.value)"></select>
+<select id="rand" onchange="g('/gifrand?getstate='+this.value)"></select>
+<select id="loops" onchange="g('/gifloops?getstate='+this.value)"></select>
+<select id="gap" onchange="g('/gifgap?getstate='+this.value)"></select>
 <button onclick="g('/redisplay')">Repaint</button><button onclick="g('/reinit')">Re-init</button>
 <button onclick="g('/restart')">Restart</button>
 <a href="/">back</a><script>)HTML" UI_JS R"HTML(
-fo('gif','gif');fo('pass','pass')</script></body></html>)HTML";
+fo('gif','gif');fo('pass','pass');fo('rand','rand');fo('loops','loops');fo('gap','gap')</script></body></html>)HTML";
 
 static const char LED_UI[] PROGMEM = UI_HEAD R"HTML(<title>LED</title></head><body>
 <b>LED strip</b> <span class="m" id="m">#%LEDCOLOUR%</span>

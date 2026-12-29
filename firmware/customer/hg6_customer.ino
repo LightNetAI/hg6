@@ -114,6 +114,9 @@ bool cfgGifOn = true;          // animate the selected /gif/N.gif over the clock
 // How long the sprite takes to cross all six panels, in ms. Pacing is derived
 // from this, so slowing the animation down also frees CPU for the web server.
 uint16_t cfgGifPassMs = 5000;
+bool     cfgGifRand = false;   // rotate through the animations
+uint8_t  cfgGifLoops = 3;     // passes before switching to another one
+uint16_t cfgGifGapMs = 0;     // pause after the sprite leaves the last panel
 bool cfgDateMDY = false;       // date order on the panels: true = MM/DD
 bool cfgNightMode = false; uint8_t cfgNightBrightness = 20;
 uint8_t cfgNightStartH = 23, cfgNightStartM = 0;
@@ -332,6 +335,8 @@ static uint16_t gifSegBuf[GIF_W * GIF_H];    // staging when a frame straddles t
 static int32_t  gifAnimPos = 0;              // current x on the 0..479 row
 static int32_t  gifDrawnPos = -1;           // where the previous frame was drawn
 static int      gifStep = GIF_STEP;         // px per frame (fixed; speed = cfgGifPassMs)
+static uint16_t gifPassCount = 0;      // passes played by the current animation
+static uint32_t gifGapUntil = 0;       // while now < this, the sprite is parked
 
 // Raw 8-bit pixels + RGB565 palette (AnimatedGIF default GIF_DRAW_RAW).
 static void GIFDraw(GIFDRAW *pDraw) {
@@ -400,6 +405,23 @@ static void blitGifFrame() {
   if (gifAnimPos >= GIF_SPAN) {
     gifAnimPos = 0;
     gifDrawnPos = -1;
+    if (cfgGifGapMs) {                            // wait before re-entering
+      gifGapUntil = millis() + cfgGifGapMs;
+      logf("gif: sweep done, parking %ums\n", (unsigned)cfgGifGapMs);
+    }
+    // A pass just finished: rotate the animation if asked to.
+    if (cfgGifRand) {
+      if (++gifPassCount >= (cfgGifLoops ? cfgGifLoops : 1)) {
+        gifPassCount = 0;
+        uint8_t cur = prefs.getUChar("gif", 1);
+        uint8_t nxt = gifRandomNext(cur);
+        if (nxt != cur) {
+          prefs.putUChar("gif", nxt);
+          if (gifOpen) { gif.close(); gifOpen = false; }
+          logf("gif: %u passes done, switching %u -> %u\n", cfgGifLoops, cur, nxt);
+        }
+      }
+    }
     // End of a sweep: repaint the whole band from the base so no residue can
     // survive on any panel even if the sprite was clipped at the edge.
     for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, -1);
@@ -462,6 +484,19 @@ static void gifBandAscii() {
 }
 
 static int gifIdxOpen = -1;
+
+// Pick another animation (the stock set is 0..5, some may be absent).
+static uint8_t gifRandomNext(uint8_t cur) {
+  uint8_t cand[6];
+  int n = 0;
+  for (int i = 0; i < 6; i++) {
+    if (i == cur) continue;
+    if (LittleFS.exists(String("/gif/") + i + ".gif")) cand[n++] = i;
+  }
+  if (n == 0) return cur;
+  return cand[random(n)];
+}
+
 static bool openGif(uint8_t idx) {
   if (gifOpen) { gif.close(); gifOpen = false; }
   String path = String("/gif/") + idx + ".gif";
@@ -472,6 +507,7 @@ static bool openGif(uint8_t idx) {
   }
   gifOpen = true;
   if (idx != gifIdxOpen) {          // new animation: start clean at the left edge
+    gifPassCount = 0;
     gifIdxOpen = idx;
     gifAnimPos = 0;
     gifDrawnPos = -1;
@@ -489,6 +525,15 @@ static bool openGif(uint8_t idx) {
 
 static uint32_t gifFramesDrawn = 0;
 static void playGifFrame() {
+  // Parked between sweeps: keep serving the web UI, draw nothing.
+  if (gifGapUntil) {
+    while ((int32_t)(gifGapUntil - millis()) > 0) {
+      server.handleClient();
+      delay(5);
+    }
+    gifGapUntil = 0;
+    return;
+  }
   if (!gifOpen && !openGif(prefs.getUChar("gif", 1))) return;
   memset(gifFrameBuf, 0, sizeof(gifFrameBuf));
   // bSync = false: pace the frames ourselves so one pass takes cfgGifPassMs.
@@ -1294,6 +1339,26 @@ static void handleOpts() {
     o += ">off</option>";
   } else if (k == "pass") {
     o = gifPassOptions();
+  } else if (k == "rand") {
+    o = "<option value=\"0\"";
+    if (!cfgGifRand) o += " selected";
+    o += ">same animation</option><option value=\"1\"";
+    if (cfgGifRand) o += " selected";
+    o += ">randomise</option>";
+  } else if (k == "gap") {
+    const uint16_t gc[] = {0, 1000, 2000, 3000, 5000, 8000, 10000, 15000};
+    for (int i = 0; i < 8; i++) {
+      o += "<option value=\"" + String(gc[i]) + "\"";
+      if (cfgGifGapMs == gc[i]) o += " selected";
+      o += ">" + (i == 0 ? String("no pause") : String(gc[i] / 1000) + " s pause") + "</option>";
+    }
+  } else if (k == "loops") {
+    const uint8_t lc[] = {1, 2, 3, 5, 8, 10, 15, 20};
+    for (int i = 0; i < 8; i++) {
+      o += "<option value=\"" + String(lc[i]) + "\"";
+      if (cfgGifLoops == lc[i]) o += " selected";
+      o += ">" + String(lc[i]) + " passes</option>";
+    }
   } else if (k == "led") {
     const char *lbl[] = {"Off", "Solid", "Breathe", "Rainbow"};
     for (int i = 0; i < 4; i++) {
@@ -1416,6 +1481,9 @@ static void handleHomeNum() { // app0-extract JS polls /home?num=N
     case 25: out = String(cfgNightBrightness); break;
     case 26: out = String(cfgGifPassMs); break;           // pass time, ms
     case 27: out = String(cfgGifPassMs / 1000); break;    // pass time, seconds
+    case 28: out = cfgGifRand ? "true" : "false"; break;  // randomise
+    case 29: out = String(cfgGifLoops); break;            // passes per animation
+    case 30: out = String(cfgGifGapMs / 1000); break;     // pause between sweeps, seconds
     default: out = ""; break;
   }
   server.send(200, "text/plain", out);
@@ -1537,6 +1605,11 @@ void setup() {
   cfgCelsius = prefs.getBool("celsius", true); cfgHour12 = prefs.getBool("hour12", false);
   cfgGifOn = prefs.getBool("gifon", true);
   cfgGifPassMs = prefs.getUShort("gifpass", 5000);
+  cfgGifRand = prefs.getBool("gifrand", false);
+  cfgGifLoops = prefs.getUChar("gifloops", 3);
+  if (cfgGifLoops < 1 || cfgGifLoops > 50) cfgGifLoops = 3;
+  cfgGifGapMs = prefs.getUShort("gifgap", 0);
+  if (cfgGifGapMs > 30000) cfgGifGapMs = 0;
   if (cfgGifPassMs < 1000 || cfgGifPassMs > 30000) cfgGifPassMs = 5000;
   cfgDateMDY = prefs.getBool("timefromt", false);
   cfgNightMode = prefs.getBool("nightmode", false); cfgNightBrightness = prefs.getUChar("nightbright", 20);
@@ -1717,6 +1790,29 @@ void setup() {
     server.send(200, "text/plain", String(cfgGifPassMs));
   });
   // Legacy percent endpoint: 100 % = 5 s per pass, 200 % = 2.5 s, 50 % = 10 s.
+  server.on("/gifrand", HTTP_GET, []() {
+    if (server.hasArg("getstate")) {
+      cfgGifRand = (server.arg("getstate").toInt() != 0);
+      prefs.putBool("gifrand", cfgGifRand);
+      gifPassCount = 0;
+    }
+    server.send(200, "text/plain", cfgGifRand ? "randomise" : "same animation");
+  });
+  server.on("/gifgap", HTTP_GET, []() {
+    if (server.hasArg("getstate")) {
+      cfgGifGapMs = (uint16_t)constrain(server.arg("getstate").toInt(), 0, 30000);
+      prefs.putUShort("gifgap", cfgGifGapMs);
+    }
+    server.send(200, "text/plain", String(cfgGifGapMs));
+  });
+  server.on("/gifloops", HTTP_GET, []() {
+    if (server.hasArg("getstate")) {
+      cfgGifLoops = (uint8_t)constrain(server.arg("getstate").toInt(), 1, 50);
+      prefs.putUChar("gifloops", cfgGifLoops);
+      gifPassCount = 0;
+    }
+    server.send(200, "text/plain", String(cfgGifLoops));
+  });
   server.on("/gifspeed", HTTP_GET, []() {
     if (server.hasArg("getstate")) {
       int pct = constrain(server.arg("getstate").toInt(), 25, 400);
