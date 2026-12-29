@@ -221,7 +221,11 @@ static void applyBacklight(const struct tm *t) {
   if (ledcDuty > 254) ledcDuty = 254;
   static uint8_t lastDuty = 256;
   if (ledcDuty != lastDuty) { logf("applyBacklight brightness=%d ledcDuty=%d\n", (int)duty, (int)ledcDuty); lastDuty = ledcDuty; }
-  ledcWriteChannel(1, ledcDuty); // channel 1 attached to GPIO4 in setup()
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcWriteChannel(1, ledcDuty);   // channel 1 attached to GPIO4 in setup()
+#else
+  ledcWrite(1, ledcDuty);
+#endif
 }
 
 // ---------------- drawing -------------------------------------------
@@ -1411,7 +1415,12 @@ void setup() {
 
   // LEDC backlight on GPIO4 (channel 1 in core 3; stock used ch 15).
   // Inverted: backlight is on when GPIO4 is low (see applyBacklight).
-  ledcAttachChannel(PIN_BL_A, 5000, 8, 1);
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcAttachChannel(PIN_BL_A, 5000, 8, 1);          // 3.x: pin, freq, res, channel
+#else
+  ledcSetup(1, 5000, 8);                            // 2.x: channel, freq, res
+  ledcAttachPin(PIN_BL_A, 1);
+#endif
   applyBacklight(nullptr);   // same clamped mapping as the loop uses
   // Deliberately do NOT re-drive GPIO21 LOW here: Wire.begin() just made
   // it SDA. If the scan above found a sensor, 21 is the bus; if panels
