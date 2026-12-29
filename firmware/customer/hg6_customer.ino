@@ -78,7 +78,7 @@ static const int CS[6] = {13, 15, 5, 14, 27, 33};
 #define GIF_W     80
 #define GIF_H     80
 #define GIF_Y     40              // vertical placement in the 160 px panel
-#define GIF_STEP  10              // px advanced per decoded frame
+#define GIF_STEP  5               // px advanced per decoded frame (small = smooth)
 #define GIF_SPAN  (6 * 80)        // 480 px = the six panels end to end
 
 // 480x80 base image of the sprite band, in panel byte order (RGB565 LE).
@@ -355,7 +355,10 @@ static void GIFDraw(GIFDRAW *pDraw) {
 // Recompose the band [x, x+w) from the cached base image and, when overlay
 // is set, stamp the sprite on top of it. Transparent sprite pixels (0) let
 // the digit underneath show through, so the animation never erases it.
-static void pushBand(int x, int w, bool overlay) {
+// Push the columns [x, x+w) of the band. spriteX >= 0 also stamps that frame's
+// sprite on top of the base image; spriteX < 0 restores the base alone. One
+// pass per panel, so the cost does not depend on where the sprite sits.
+static void pushBand(int x, int w, int spriteX) {
   if (w <= 0) return;
   for (int pi = x / 80; pi <= (x + w - 1) / 80 && pi < 6; pi++) {
     int s = x > pi * 80 ? x : pi * 80;
@@ -366,9 +369,14 @@ static void pushBand(int x, int w, bool overlay) {
       uint16_t *dst = gifSegBuf + (size_t)y * ws;
       if (gifBand) memcpy(dst, gifBand + (size_t)y * GIF_SPAN + s, (size_t)ws * 2);
       else         memset(dst, 0, (size_t)ws * 2);
-      if (overlay) {
-        const uint16_t *spr = gifFrameBuf + (size_t)y * GIF_W + (s - x);
-        for (int i = 0; i < ws; i++) if (spr[i]) dst[i] = spr[i];
+      if (spriteX >= 0) {
+        const uint16_t *spr = gifFrameBuf + (size_t)y * GIF_W;
+        int a = s > spriteX ? s : spriteX;                  // sprite columns in this slice
+        int b = (s + ws) < (spriteX + GIF_W) ? (s + ws) : (spriteX + GIF_W);
+        for (int xa = a; xa < b; xa++) {
+          uint16_t v = spr[xa - spriteX];
+          if (v) dst[xa - s] = v;                           // 0 = transparent
+        }
       }
     }
     csSelectOne(CS[pi]);
@@ -379,12 +387,14 @@ static void pushBand(int x, int w, bool overlay) {
 
 static void blitGifFrame() {
   const int x0 = gifAnimPos;
-  // Restore the WHOLE previous footprint from the base image before drawing
-  // the new one. Restoring only the uncovered sliver would leave the previous
-  // frame's opaque pixels behind wherever the new frame is transparent, and
-  // the sprite would smear across the digits until they next change.
-  if (gifDrawnPos >= 0) pushBand(gifDrawnPos, GIF_W, false);
-  pushBand(x0, GIF_W, true);
+  const int xOld = gifDrawnPos;
+  // One composed pass over the union of the previous and new footprints. The
+  // whole old footprint must be rewritten because the new frame may be
+  // transparent where the old one was not, otherwise the sprite smears.
+  int lo = (xOld < 0) ? x0 : (xOld < x0 ? xOld : x0);
+  int hi = (xOld < 0) ? (x0 + GIF_W) : ((xOld > x0 ? xOld : x0) + GIF_W);
+  if (hi > GIF_SPAN) hi = GIF_SPAN;
+  pushBand(lo, hi - lo, x0);
   gifDrawnPos = x0;
   gifAnimPos += gifStep;
   if (gifAnimPos >= GIF_SPAN) {
@@ -392,7 +402,7 @@ static void blitGifFrame() {
     gifDrawnPos = -1;
     // End of a sweep: repaint the whole band from the base so no residue can
     // survive on any panel even if the sprite was clipped at the edge.
-    for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, false);
+    for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, -1);
   }
   csSelectOne(-1);
 }
@@ -402,7 +412,7 @@ static void stopGifOverlay() {
   cfgGifOn = false;
   if (gifOpen) { gif.close(); gifOpen = false; }
   gifDrawnPos = -1;
-  for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, false);
+  for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, -1);
   csSelectOne(-1);
 }
 
@@ -467,7 +477,7 @@ static bool openGif(uint8_t idx) {
     gifDrawnPos = -1;
     // Repaint the band from the base image so a previous animation's
     // leftovers vanish without touching the digits underneath.
-    for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, false);
+    for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, -1);
     csSelectOne(-1);
   }
   logf("gif %s opened (%dx%d)\n", path.c_str(), gif.getCanvasWidth(), gif.getCanvasHeight());
@@ -1495,7 +1505,7 @@ void setup() {
                   (long)gifDrawnPos, (int)cfgGifOn, (int)gifOpen);
     gifBandStats("gifdiag");
     gifBandAscii();
-    for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, false);
+    for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, -1);
     csSelectOne(-1);
     server.send(200, "text/plain", "ok");
   });
