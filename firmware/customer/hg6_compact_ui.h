@@ -106,3 +106,24 @@ function f(v){v=Math.round((v+m)*255);if(v<0)v=0;if(v>255)v=255;
 return ('0'+v.toString(16)).slice(-2)}
 return '#'+f(r)+f(g)+f(b);}
 </script></body></html>)HTML";
+
+/* Hidden serial-console page (not linked from the menu). The log itself is
+ * fetched separately in <=1.6 KB windows, which always fit one socket write. */
+static const char SERIAL_UI[] PROGMEM = R"HTML(<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Serial log</title>
+<link rel="icon" href="data:,"><style>
+body{font-family:ui-monospace,Consolas,monospace;background:#0b0b0b;color:#cfc;margin:10px;font-size:12px}
+pre{white-space:pre-wrap;word-break:break-word;margin:0}
+.m{font-family:system-ui,Arial;color:#9c9;font-size:13px}
+a{color:#8df}
+</style></head><body>
+<h3>Serial log</h3><p class="m" id="m">loading...</p><pre id="l"></pre>
+<p class="m"><a href="/">back</a> &nbsp; <a href="/log.txt?n=1600">raw</a></p>
+<script>
+function r(){fetch('/log.txt?n=1400').then(function(x){return x.text()}).then(function(t){
+var p=document.getElementById('l');p.textContent=t;
+document.getElementById('m').textContent=new Date().toLocaleTimeString()+' - last 1400 bytes, refreshing';
+window.scrollTo(0,document.body.scrollHeight);setTimeout(r,3000);})
+.catch(function(){document.getElementById('m').textContent='device busy, retrying';setTimeout(r,5000);});}
+r();
+</script></body></html>)HTML";

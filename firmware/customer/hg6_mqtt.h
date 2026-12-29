@@ -348,7 +348,7 @@ static void mqttCallback(char *topic, byte *payload, unsigned int len) {
   for (unsigned i = 0; i < len && i < 96; i++) v += (char)payload[i];
   int slash = t.lastIndexOf('/');
   String cmd = (slash >= 0) ? t.substring(slash + 1) : t;
-  Serial.printf("mqtt cmd %s = %s\n", cmd.c_str(), v.c_str());
+  logf("mqtt cmd %s = %s\n", cmd.c_str(), v.c_str());
   mqttApplyCommand(cmd, v);
 }
 
@@ -362,10 +362,10 @@ static bool mqttConnect() {
   else
     ok = mqtt.connect(id);
   if (!ok) {
-    Serial.printf("mqtt connect failed rc=%d\n", mqtt.state());
+    logf("mqtt connect failed rc=%d\n", mqtt.state());
     return false;
   }
-  Serial.printf("mqtt connected to %s:%u as %s\n", mqttHost, mqttPort, id);
+  logf("mqtt connected to %s:%u as %s\n", mqttHost, mqttPort, id);
   mqtt.subscribe((String(mqttBase) + "/cmd/#").c_str());
   mqttDiscNext = 0;                       // (re)publish discovery
   mqttLastState = 0;
@@ -395,7 +395,7 @@ static void mqttLoop() {
       mqttNet.stop();
       if (mqttFailCount < 1000) mqttFailCount++;
       mqttRetryMs = (mqttRetryMs < 300000) ? mqttRetryMs * 2 : 300000;   // 15s -> 5min
-      Serial.printf("mqtt retry in %lus (fails=%u)\n",
+      logf("mqtt retry in %lus (fails=%u)\n",
                     (unsigned long)(mqttRetryMs / 1000), mqttFailCount);
     }
     return;
@@ -414,7 +414,7 @@ static void mqttLoop() {
   if (mqttDiscNext >= 0) {
     if (!mqttDiscoveryOne(mqttDiscNext)) {
       mqttDiscNext = -1;
-      Serial.println("mqtt discovery published");
+      logln("mqtt discovery published");
       mqttLastState = 0;
     } else {
       mqttDiscNext++;
@@ -431,7 +431,7 @@ static void mqttBegin() {
   mqtt.setKeepAlive(30);
   mqtt.setSocketTimeout(3);
   mqtt.setCallback(mqttCallback);
-  Serial.printf("mqtt: %s (broker '%s:%u', base '%s')\n",
+  logf("mqtt: %s (broker '%s:%u', base '%s')\n",
                 mqttHaveBroker ? "enabled" : "no broker configured", mqttHost, mqttPort, mqttBase);
 }
 

@@ -43,6 +43,7 @@
 #include <esp_ota_ops.h>
 #include <esp_heap_caps.h>
 #include <esp_system.h>
+#include <stdarg.h>
 #include <nvs_flash.h>
 #include <time.h>
 #include <sys/time.h>
@@ -55,6 +56,7 @@
 #define PIN_SDA  21   // hypothesis - see header note
 #define PIN_SCL  22   // hypothesis
 #define PIN_BUZZER 19
+
 #define PIN_WS2812 12
 #define WS2812_COUNT 6
 #define PIN_BTN_UP 34
@@ -130,6 +132,34 @@ struct Button { uint8_t pin; bool last; uint32_t changed; };
 Button btnUp{PIN_BTN_UP, true, 0}, btnDown{PIN_BTN_DOWN, true, 0},
        btnMenu{PIN_BTN_MENU, true, 0}, btnEnter{PIN_BTN_ENTER, true, 0};
 
+// ---------------- serial log ring buffer ------------------------------
+// Every log line is also kept in RAM so a hidden page (/serial) can show the
+// console without a serial cable. logf()/logln() replace logf()/
+// logln(); Serial.begin() still goes to the real UART.
+#define LOG_RING 3072
+static char     logRing[LOG_RING];
+static volatile uint16_t logHead = 0;      // next write position
+static volatile uint16_t logUsed = 0;      // bytes valid (<= LOG_RING)
+static void logRingAdd(const char *s, size_t n) {
+  for (size_t i = 0; i < n; i++) {
+    logRing[logHead] = s[i];
+    logHead = (uint16_t)((logHead + 1) % LOG_RING);
+    if (logUsed < LOG_RING) logUsed++;
+  }
+}
+static void logf(const char *fmt, ...) {
+  char tmp[192];
+  va_list ap;
+  va_start(ap, fmt);
+  int n = vsnprintf(tmp, sizeof(tmp), fmt, ap);
+  va_end(ap);
+  if (n < 0) return;
+  if (n > (int)sizeof(tmp) - 1) n = (int)sizeof(tmp) - 1;
+  Serial.write((const uint8_t *)tmp, (size_t)n);
+  logRingAdd(tmp, (size_t)n);
+}
+static void logln(const char *s) { logf("%s\n", s); }
+
 // ---------------- panel / backlight (proven driver) ------------------
 static void hwReset() {
   digitalWrite(PIN_RST, HIGH); delay(10);
@@ -190,7 +220,7 @@ static void applyBacklight(const struct tm *t) {
   if (ledcDuty < 1) ledcDuty = 1;
   if (ledcDuty > 254) ledcDuty = 254;
   static uint8_t lastDuty = 256;
-  if (ledcDuty != lastDuty) { Serial.printf("applyBacklight brightness=%d ledcDuty=%d\n", (int)duty, (int)ledcDuty); lastDuty = ledcDuty; }
+  if (ledcDuty != lastDuty) { logf("applyBacklight brightness=%d ledcDuty=%d\n", (int)duty, (int)ledcDuty); lastDuty = ledcDuty; }
   ledcWriteChannel(1, ledcDuty); // channel 1 attached to GPIO4 in setup()
 }
 
@@ -252,7 +282,7 @@ static bool drawDigitJpg(int pos, int digit) {
   // fell back to a text glyph. One retry covers a transient FD shortfall.
   bool ok = (TJpgDec.drawFsJpg(0, 0, path, LittleFS) == JDR_OK);
   if (!ok) { delay(20); ok = (TJpgDec.drawFsJpg(0, 0, path, LittleFS) == JDR_OK); }
-  Serial.printf("draw panel %d digit %d -> %s\n", pos, digit, ok ? "jpg ok" : "jpg FAIL");
+  logf("draw panel %d digit %d -> %s\n", pos, digit, ok ? "jpg ok" : "jpg FAIL");
   csSelectOne(-1);
   return ok;
 }
@@ -374,25 +404,25 @@ static void stopGifOverlay() {
 
 // Diagnostic: how many real pixels the base cache holds for each panel.
 static void gifBandStats(const char *tag) {
-  if (!gifBand) { Serial.printf("band stats (%s): band is NULL\n", tag); return; }
-  Serial.printf("band stats (%s):", tag);
+  if (!gifBand) { logf("band stats (%s): band is NULL\n", tag); return; }
+  logf("band stats (%s):", tag);
   for (int p = 0; p < 6; p++) {
     int nz = 0;
     for (int y = 0; y < GIF_H; y++) {
       const uint16_t *row = gifBand + (size_t)y * GIF_SPAN + p * PANEL_W;
       for (int i = 0; i < PANEL_W; i++) if (row[i]) nz++;
     }
-    Serial.printf(" p%d=%d", p, nz);
+    logf(" p%d=%d", p, nz);
   }
-  Serial.printf(" (of %d)\n", GIF_W * GIF_H);
+  logf(" (of %d)\n", GIF_W * GIF_H);
 }
 
 // Diagnostic: render the cached base / decoded sprite as ASCII so the picture
 // the firmware is about to push can be inspected over the serial console.
 static void gifBandAscii() {
-  if (!gifBand) { Serial.println("base: none"); return; }
+  if (!gifBand) { logln("base: none"); return; }
   for (int p = 0; p < 6; p++) {
-    Serial.printf("base p%d:\n", p);
+    logf("base p%d:\n", p);
     for (int y = 0; y < GIF_H; y += 5) {
       char line[PANEL_W / 2 + 1];
       for (int x = 0, i = 0; x + 1 < PANEL_W; x += 2, i++) {
@@ -401,10 +431,10 @@ static void gifBandAscii() {
         line[i] = (a || b) ? '#' : '.';
       }
       line[PANEL_W / 2] = 0;
-      Serial.println(line);
+      logln(line);
     }
   }
-  Serial.println("sprite:");
+  logln("sprite:");
   for (int y = 0; y < GIF_H; y += 5) {
     char line[GIF_W / 2 + 1];
     for (int x = 0, i = 0; x + 1 < GIF_W; x += 2, i++) {
@@ -413,7 +443,7 @@ static void gifBandAscii() {
       line[i] = (a || b) ? '#' : '.';
     }
     line[GIF_W / 2] = 0;
-    Serial.println(line);
+    logln(line);
   }
 }
 
@@ -423,7 +453,7 @@ static bool openGif(uint8_t idx) {
   String path = String("/gif/") + idx + ".gif";
   gif.begin(LITTLE_ENDIAN_PIXELS);
   if (!gif.open(path.c_str(), GIFOpenFile, GIFCloseFile, GIFReadFile, GIFSeekFile, GIFDraw)) {
-    Serial.printf("gif %s open failed, err=%d\n", path.c_str(), gif.getLastError());
+    logf("gif %s open failed, err=%d\n", path.c_str(), gif.getLastError());
     return false;
   }
   gifOpen = true;
@@ -436,10 +466,10 @@ static bool openGif(uint8_t idx) {
     for (int x = 0; x < GIF_SPAN; x += PANEL_W) pushBand(x, PANEL_W, false);
     csSelectOne(-1);
   }
-  Serial.printf("gif %s opened (%dx%d)\n", path.c_str(), gif.getCanvasWidth(), gif.getCanvasHeight());
+  logf("gif %s opened (%dx%d)\n", path.c_str(), gif.getCanvasWidth(), gif.getCanvasHeight());
   GIFINFO info;
   if (gif.getInfo(&info))
-    Serial.printf("  frames=%d duration=%dms\n", (int)info.iFrameCount, (int)info.iDuration);
+    logf("  frames=%d duration=%dms\n", (int)info.iFrameCount, (int)info.iDuration);
   return true;
 }
 
@@ -452,7 +482,7 @@ static void playGifFrame() {
   int delayMs = 0;
   int rc = gif.playFrame(false, &delayMs);
   if (rc < 0) {                                   // decode error: start over
-    Serial.printf("gif decode error %d\n", gif.getLastError());
+    logf("gif decode error %d\n", gif.getLastError());
     gif.close(); gifOpen = false;
     return;
   }
@@ -476,7 +506,7 @@ static void playGifFrame() {
     delay(5);
   }
   if ((++gifFramesDrawn % 20) == 0)
-    Serial.printf("gif frame %lu pos=%ld rc=%d period=%dms heap=%u\n",
+    logf("gif frame %lu pos=%ld rc=%d period=%dms heap=%u\n",
                   (unsigned long)gifFramesDrawn, (long)gifAnimPos, rc, period,
                   (unsigned)ESP.getFreeHeap());
 }
@@ -681,7 +711,7 @@ static void drawDisplay(const struct tm &t, bool force) {
 static void mountFs() {
   fsOk = LittleFS.begin(false); // never format: stock artwork lives here
   if (fsOk && !LittleFS.exists("/jpg/mode1_0.jpg")) fsOk = false;
-  Serial.printf("LittleFS: %s\n", fsOk ? "mounted (stock graphics)" : "unavailable (text fallback)");
+  logf("LittleFS: %s\n", fsOk ? "mounted (stock graphics)" : "unavailable (text fallback)");
 }
 
 // ---------------- sensors / RTC (I2C hypothesis) ---------------------
@@ -807,7 +837,7 @@ static void connectWifi() {
   wifiSta = false;
   if (cfgSsid.length() == 0) {
     WiFi.mode(WIFI_AP); WiFi.softAP(AP_SSID);
-    Serial.printf("WiFi AP: %s %s\n", AP_SSID, WiFi.softAPIP().toString().c_str()); return;
+    logf("WiFi AP: %s %s\n", AP_SSID, WiFi.softAPIP().toString().c_str()); return;
   }
   // STA first; if it does not come up in 15 s, keep BOTH up (AP_STA):
   // the config AP stays reachable and the STA radio keeps retrying, so
@@ -818,10 +848,10 @@ static void connectWifi() {
   while (WiFi.status() != WL_CONNECTED && millis() - start < 15000) delay(250);
   if (WiFi.status() == WL_CONNECTED) {
     wifiSta = true;
-    Serial.printf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+    logf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
   } else {
     WiFi.mode(WIFI_AP_STA); WiFi.softAP(AP_SSID);
-    Serial.printf("WiFi STA not yet connected to %s; AP %s up, STA retrying\n",
+    logf("WiFi STA not yet connected to %s; AP %s up, STA retrying\n",
                   cfgSsid.c_str(), WiFi.softAPIP().toString().c_str());
   }
 }
@@ -830,12 +860,12 @@ static void pollWifi() {
   if (!wifiSta) {
     if (WiFi.status() == WL_CONNECTED) {
       wifiSta = true;
-      Serial.printf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+      logf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
       syncNtp();
     }
   } else if (WiFi.status() != WL_CONNECTED) {
     wifiSta = false;
-    Serial.println("WiFi STA dropped; retrying in background");
+    logln("WiFi STA dropped; retrying in background");
   }
 }
 static bool tryNtpServer(const char *server) {
@@ -845,17 +875,17 @@ static bool tryNtpServer(const char *server) {
 }
 static void syncNtp() {
   if (!wifiSta) return;
-  Serial.printf("NTP server: %s\n", cfgNtp.c_str());
+  logf("NTP server: %s\n", cfgNtp.c_str());
   bool ok = tryNtpServer(cfgNtp.c_str());
   if (!ok && strcmp(cfgNtp.c_str(), DEFAULT_NTP) != 0) {
-    Serial.printf("NTP timeout on %s; trying %s\n", cfgNtp.c_str(), DEFAULT_NTP);
+    logf("NTP timeout on %s; trying %s\n", cfgNtp.c_str(), DEFAULT_NTP);
     ok = tryNtpServer(DEFAULT_NTP);
   }
   if (ok) {
     timeValid = true; lastNtpSync = millis(); saveTime();
     if (sensorOk) setRtcFromSystem();
-    Serial.println("NTP synced");
-  } else Serial.println("NTP timeout");
+    logln("NTP synced");
+  } else logln("NTP timeout");
 }
 
 // ---------------- web UI --------------------------------------------
@@ -928,7 +958,7 @@ static void reconnectSta() {
   wifiSta = false;
   if (cfgSsid.length() == 0) {
     WiFi.mode(WIFI_AP); WiFi.softAP(AP_SSID);
-    Serial.printf("WiFi AP: %s %s\n", AP_SSID, WiFi.softAPIP().toString().c_str()); return;
+    logf("WiFi AP: %s %s\n", AP_SSID, WiFi.softAPIP().toString().c_str()); return;
   }
   WiFi.mode(WIFI_STA); WiFi.setHostname("hg6-clock");
   WiFi.begin(cfgSsid.c_str(), cfgPass.c_str());
@@ -936,11 +966,11 @@ static void reconnectSta() {
   while (WiFi.status() != WL_CONNECTED && millis() - start < 15000) delay(250);
   if (WiFi.status() == WL_CONNECTED) {
     wifiSta = true;
-    Serial.printf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+    logf("WiFi STA: %s %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
     syncNtp();
   } else {
     WiFi.mode(WIFI_AP_STA); WiFi.softAP(AP_SSID);
-    Serial.printf("WiFi STA not yet connected to %s; AP %s up, STA retrying\n",
+    logf("WiFi STA not yet connected to %s; AP %s up, STA retrying\n",
                   cfgSsid.c_str(), WiFi.softAPIP().toString().c_str());
   }
 }
@@ -1117,6 +1147,30 @@ static void handleLedPage() {
   sendPageSmall(s);
 }
 
+// GET /serial - hidden console page (no menu entry). The log itself comes from
+// /log.txt in <=1.6 KB windows so it always fits one socket write.
+static void handleSerialPage() {
+  String s = FPSTR(SERIAL_UI);
+  server.client().setTimeout(1200);
+  server.send(200, "text/html", s);
+}
+
+// GET /log.txt?n=1400 - last n bytes of the RAM log ring
+static void handleLogTxt() {
+  int want = server.hasArg("n") ? server.arg("n").toInt() : 1400;
+  if (want < 100) want = 100;
+  if (want > 1600) want = 1600;
+  if ((int)logUsed < want) want = (int)logUsed;
+  String out;
+  if (want > 0) {
+    out.reserve((unsigned)(want + 1));
+    uint16_t start = (uint16_t)((logHead + LOG_RING - (uint16_t)want) % LOG_RING);
+    for (int i = 0; i < want; i++) out += logRing[(uint16_t)((start + i) % LOG_RING)];
+  }
+  server.client().setTimeout(1200);
+  server.send(200, "text/plain", out);
+}
+
 static String htmlEscape(const String &s);   // defined below, used by the page handlers
 // GET / - compact page (~3 KB, fits in one TCP write, so the clock cannot wedge
 // while a browser loads it). The full stock page is still served at /stock.
@@ -1207,7 +1261,7 @@ static void setClockField(int field) {
   if (sensorOk) setRtcFromSystem();   // keep the DS3231 in step
   saveTime();                         // and the flash fallback
   forceRedraw();
-  Serial.printf("web set field %d -> %d (epoch %ld)\n", field, v, (long)epoch);
+  logf("web set field %d -> %d (epoch %ld)\n", field, v, (long)epoch);
   server.send(200, "text/plain", "ok");
 }
 static void confirmOtaIfPending() {
@@ -1215,7 +1269,7 @@ static void confirmOtaIfPending() {
   esp_ota_img_states_t st;
   if (p && esp_ota_get_state_partition(p, &st) == ESP_OK && st == ESP_OTA_IMG_PENDING_VERIFY) {
     esp_ota_mark_app_valid_cancel_rollback();
-    Serial.println("OTA image marked valid");
+    logln("OTA image marked valid");
   }
 }
 
@@ -1224,9 +1278,11 @@ static void confirmOtaIfPending() {
 // included here rather than with the other headers.
 #include "hg6_mqtt.h"
 
+
+
 void setup() {
   Serial.begin(115200); delay(300);
-  Serial.println("\nHG6 customer firmware (app1)");
+  logln("\nHG6 customer firmware (app1)");
   // Why did we boot? BROWNOUT/PANIC/TASK_WDT here explain a "blank screen"
   // boot that a power cycle merely papers over.
   {
@@ -1244,14 +1300,14 @@ void setup() {
       case ESP_RST_SDIO:      why = "SDIO";      break;
       default: break;
     }
-    Serial.printf("boot: reset reason=%d (%s)\n", (int)esp_reset_reason(), why);
+    logf("boot: reset reason=%d (%s)\n", (int)esp_reset_reason(), why);
   }
   setenv("TZ", TZ_STRING, 1); tzset();
 
   // NVS can come back with a CRC error after a power loss mid-write; erase and
   // start clean rather than running on defaults with a broken namespace.
   if (!prefs.begin("hg6cust", false)) {
-    Serial.println("NVS: open failed (CRC?), erasing namespace");
+    logln("NVS: open failed (CRC?), erasing namespace");
     nvs_flash_erase();
     nvs_flash_init();
     prefs.begin("hg6cust", false);
@@ -1269,11 +1325,11 @@ void setup() {
       cfgSsid = lSsid; cfgPass = lPass;
       if (lNtp.length() > 0) cfgNtp = lNtp;
       prefs.putString("ssid", cfgSsid); prefs.putString("pass", cfgPass); prefs.putString("ntp", cfgNtp);
-      Serial.printf("WiFi: migrated %s from hg6_clock\n", cfgSsid.c_str());
+      logf("WiFi: migrated %s from hg6_clock\n", cfgSsid.c_str());
     }
   }
-  Serial.printf("WiFi config: ssid='%s' ntp='%s'\n", cfgSsid.c_str(), cfgNtp.c_str());
-  Serial.printf("Brightness: cfgBrightness=%d nightMode=%d displayMode=%d theme=%d\n",
+  logf("WiFi config: ssid='%s' ntp='%s'\n", cfgSsid.c_str(), cfgNtp.c_str());
+  logf("Brightness: cfgBrightness=%d nightMode=%d displayMode=%d theme=%d\n",
                 (int)cfgBrightness, (int)cfgNightMode, (int)cfgDisplayMode, (int)cfgTheme);
   cfgTheme = prefs.getInt("theme", 1); if (cfgTheme < 1 || cfgTheme > 10) cfgTheme = 1;
   cfgDisplayMode = prefs.getUChar("displaymode", 4); // Time+Dash, like stock
@@ -1286,7 +1342,7 @@ void setup() {
   // stored extreme (e.g. clobbered by the old shared LED slider) would boot
   // to a black screen. Recover to a sane mid value.
   if (cfgBrightness < 8 || cfgBrightness > 247) {
-    Serial.printf("brightness %d is outside the usable range, using 128\n", (int)cfgBrightness);
+    logf("brightness %d is outside the usable range, using 128\n", (int)cfgBrightness);
     cfgBrightness = 128;
     prefs.putUChar("bright", cfgBrightness);
   }
@@ -1305,7 +1361,7 @@ void setup() {
   cfgAlarmM = prefs.getUChar("alarmm", 0);
 
   backlightOn();
-  Serial.println("stage: panels");
+  logln("stage: panels");
   initPanels(); // includes the 3 s per-panel settle; takes ~20 s by design
   confirmOtaIfPending(); // panels proven - confirm before Wi-Fi/NTP
 
@@ -1319,7 +1375,7 @@ void setup() {
     gifBand = (uint16_t *)heap_caps_malloc(need, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!gifBand) gifBand = (uint16_t *)heap_caps_malloc(need, MALLOC_CAP_8BIT);
     if (gifBand) memset(gifBand, 0, need);
-    Serial.printf("gif band %u B: %s (heap %u -> %u)\n", (unsigned)need,
+    logf("gif band %u B: %s (heap %u -> %u)\n", (unsigned)need,
                   gifBand ? "ok" : "FAILED", (unsigned)heapBefore,
                   (unsigned)ESP.getFreeHeap());
   }
@@ -1327,7 +1383,7 @@ void setup() {
   // I2C after the display is up: GPIO21 (SDA hypothesis) is also a
   // gpio_seq pin, so log the scan and let the user verify the result.
   Wire.begin(PIN_SDA, PIN_SCL); Wire.setClock(100000);
-  Serial.printf("I2C: SHT3x(0x44)=%d DS3231(0x68)=%d\n", i2cPresent(I2C_ADDR_SHT3X), i2cPresent(I2C_ADDR_DS3231));
+  logf("I2C: SHT3x(0x44)=%d DS3231(0x68)=%d\n", i2cPresent(I2C_ADDR_SHT3X), i2cPresent(I2C_ADDR_DS3231));
   sensorOk = i2cPresent(I2C_ADDR_DS3231);
 
   // LEDC backlight on GPIO4 (channel 1 in core 3; stock used ch 15).
@@ -1348,12 +1404,14 @@ void setup() {
   setSystemTimeFromRtc();
   loadSavedTime();
 
-  Serial.println("stage: wifi");
+  logln("stage: wifi");
   connectWifi();
   server.on("/", HTTP_GET, handleCompact);      // menu
   server.on("/disp", HTTP_GET, handleDispPage); // display + animation
   server.on("/net", HTTP_GET, handleNetPage);   // wi-fi + ntp
   server.on("/led", HTTP_GET, handleLedPage);   // led strip
+  server.on("/serial", HTTP_GET, handleSerialPage); // hidden console page
+  server.on("/log.txt", HTTP_GET, handleLogTxt);    // console ring, small windows
   server.on("/mqttcfg", HTTP_GET, handleMqttCfg); // MQTT broker settings
   server.on("/mqtt", HTTP_GET, saveMqttCfg);
   server.on("/config", HTTP_GET, handleRoot); // our Wi-Fi/NTP form
@@ -1398,7 +1456,7 @@ void setup() {
   server.on("/theme", HTTP_GET, handleTheme);
   server.on("/check", HTTP_GET, handleCheck);
   server.on("/gifdiag", HTTP_GET, []() {   // print overlay state, repaint the band from cache
-    Serial.printf("gifdiag: pos=%ld drawn=%ld on=%d open=%d\n", (long)gifAnimPos,
+    logf("gifdiag: pos=%ld drawn=%ld on=%d open=%d\n", (long)gifAnimPos,
                   (long)gifDrawnPos, (int)cfgGifOn, (int)gifOpen);
     gifBandStats("gifdiag");
     gifBandAscii();
@@ -1424,7 +1482,7 @@ void setup() {
     initPanels();
     lastDashKey[0] = lastDashKey[1] = -100000;
     forceRedraw();
-    Serial.println("display re-initialised via /reinit");
+    logln("display re-initialised via /reinit");
   });
   server.on("/home", HTTP_GET, handleHomeNum);
   server.on("/display", HTTP_GET, []() { // web values: 0 Only Time, 1 Dashboard, 2 Digital
@@ -1545,7 +1603,7 @@ void setup() {
   server.onNotFound([]() { server.send(404, "text/plain", "not found"); });
   server.begin();
 
-  Serial.println("stage: ntp");
+  logln("stage: ntp");
   syncNtp();
 
   struct tm t = {};
@@ -1553,13 +1611,13 @@ void setup() {
     time_t now = time(nullptr);
     if (now > 1000000000) localtime_r(&now, &t); else memset(&t, 0, sizeof(t));
   }
-  Serial.printf("stage: first draw (fsOk=%d haveTime=%d)\n", (int)fsOk, (int)getLocalTime(&t, 100));
+  logf("stage: first draw (fsOk=%d haveTime=%d)\n", (int)fsOk, (int)getLocalTime(&t, 100));
   drawDisplay(t, true);
   gifBandStats("after first draw");
-  Serial.println("stage: first draw done");
+  logln("stage: first draw done");
   confirmOtaIfPending();
   mqttBegin();
-  Serial.println("HG6 customer firmware ready");
+  logln("HG6 customer firmware ready");
 }
 void loop() {
   server.handleClient();
