@@ -491,7 +491,7 @@ static int gifIdxOpen = -1;
 static uint8_t gifRandomNext(uint8_t cur) {
   uint8_t cand[6];
   int n = 0;
-  for (int i = 0; i < 7; i++) {
+  for (int i = 0; i < 9; i++) {
     if (i == cur) continue;
     if (LittleFS.exists(String("/gif/") + i + ".gif")) cand[n++] = i;
   }
@@ -1254,13 +1254,17 @@ static void handleOpts() {
     o += ">F</option>";
   } else if (k == "gif") {
     uint8_t cur = prefs.getUChar("gif", 1);
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < 9; i++) {
       if (!LittleFS.exists(String("/gif/") + i + ".gif")) continue;
       o += "<option value=\"" + String(i) + "\"";
       if (cfgGifOn && cur == i) o += " selected";
-      o += ">" + (i == 6 ? String("greyhound") : String("gif") + String(i)) + "</option>";
+      o += ">";
+      if (i == 6)      o += "greyhound";
+      else if (i == 7) o += "greyhound b";
+      else             o += "gif" + String(i);
+      o += "</option>";
     }
-    o += "<option value=\"7\"";
+    o += "<option value=\"9\"";
     if (!cfgGifOn) o += " selected";
     o += ">off</option>";
   } else if (k == "pass") {
@@ -1733,15 +1737,15 @@ void setup() {
   });
 
   server.on("/gifup", HTTP_POST, handleGifUpDone, handleGifUpData);
-  server.on("/giflist", HTTP_GET, []() {   // animation select: 0..6, 7 = off
+  server.on("/giflist", HTTP_GET, []() {   // animation select: 0..8, 9 = off
     uint8_t g = prefs.getUChar("gif", 1);
     if (server.hasArg("getstate")) {
       int v = server.arg("getstate").toInt();
-      if (v >= 7) {                          // "close": no animation
+      if (v >= 9) {                          // "close": no animation
         stopGifOverlay();
         prefs.putBool("gifon", false);
       } else {
-        g = (uint8_t)constrain(v, 0, 6);
+        g = (uint8_t)constrain(v, 0, 8);
         prefs.putUChar("gif", g);
         cfgGifOn = true; prefs.putBool("gifon", true);
         if (gifOpen) { gif.close(); gifOpen = false; }

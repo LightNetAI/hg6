@@ -55,7 +55,8 @@ static const char *DISP_OPTS[] = {"Only time", "Time + dashboard", "Time + digit
 static const int   DISP_VALS[] = {0, 4, 5};
 static const char *THEME_OPTS[] = {"theme1", "theme2", "theme3", "theme4", "theme5",
                                    "theme6", "theme7", "theme8", "theme9", "theme10"};
-static const char *ANIM_OPTS[] = {"gif0", "gif1", "gif2", "gif3", "gif4", "gif5", "gif6", "close"};
+static const char *ANIM_OPTS[] = {"gif0", "gif1", "gif2", "gif3", "gif4", "gif5",
+                                 "greyhound", "greyhound b", "gif8", "close"};
 static const char *PASS_OPTS[] = {"2 s", "3 s", "5 s", "8 s", "12 s", "20 s"};
 static const int   PASS_MS[]   = {2000, 3000, 5000, 8000, 12000, 20000};
 static const char *LED_OPTS[] = {"Off", "Solid", "Breathe", "Rainbow"};
@@ -172,9 +173,11 @@ static bool mqttDiscoveryOne(int idx) {
       snprintf(topic, sizeof(topic), "homeassistant/select/%s_animation/config", uid);
       snprintf(pl, sizeof(pl), "{\"name\":\"Animation\",\"unique_id\":\"%s_animation\","
                "\"state_topic\":\"%sanimation\",\"command_topic\":\"%sanimation\","
-               "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}",
+               "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\","
+               "\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}",
                uid, st.c_str(), cm.c_str(), ANIM_OPTS[0], ANIM_OPTS[1], ANIM_OPTS[2],
-               ANIM_OPTS[3], ANIM_OPTS[4], ANIM_OPTS[5], ANIM_OPTS[6]);
+               ANIM_OPTS[3], ANIM_OPTS[4], ANIM_OPTS[5], ANIM_OPTS[6], ANIM_OPTS[7],
+               ANIM_OPTS[8], ANIM_OPTS[9]);
       break;
     case 6:
       snprintf(topic, sizeof(topic), "homeassistant/select/%s_pass_time/config", uid);
@@ -313,13 +316,13 @@ static void mqttApplyCommand(const String &cmd, String val) {
     if (i < 0) i = val.toInt() - 1;
     if (i >= 0 && i <= 9) { cfgTheme = (uint8_t)(i + 1); prefs.putInt("theme", cfgTheme); forceRedraw(); }
   } else if (cmd == "animation") {
-    if (val.equalsIgnoreCase("close") || val == "7") {
+    if (val.equalsIgnoreCase("close") || val == "9") {
       stopGifOverlay();
       prefs.putBool("gifon", false);
     } else {
-      int i = optIndex(val, ANIM_OPTS, 7);
+      int i = optIndex(val, ANIM_OPTS, 9);
       if (i < 0) i = val.toInt();
-      if (i >= 0 && i <= 6) {
+      if (i >= 0 && i <= 8) {
         prefs.putUChar("gif", (uint8_t)i);
         cfgGifOn = true; prefs.putBool("gifon", true);
         if (gifOpen) { gif.close(); gifOpen = false; }
