@@ -1171,6 +1171,85 @@ static bool ipShowTick() {
 
 
 
+
+// ---------------- scrolling ticker -------------------------------------
+// One message scrolling right-to-left across all six panels. Each tick clears
+// only the text band and prints the characters that intersect each panel's
+// window, so no strip buffer is needed.
+#define TICKER_STEP_PX  8
+#define TICKER_BAND_Y   50
+#define TICKER_BAND_H   60
+
+static bool     tickerActive = false;
+static String   tickerText = "";
+static uint32_t tickerOffset = 0;       // pixels scrolled
+static uint32_t tickerLast = 0;
+static uint8_t  tickerSize = 4;         // font scale (char = 6*size x 8*size)
+static uint16_t tickerStepMs = 150;     // ms per step (persisted)
+
+static int tickerCharW() { return 6 * (int)tickerSize; }
+
+static void tickerDraw() {
+  int n = tickerText.length();
+  if (n == 0) return;
+  int cw = tickerCharW();
+  int y = TICKER_BAND_Y + (TICKER_BAND_H - 8 * (int)tickerSize) / 2;
+  for (int p = 0; p < 6; p++) {
+    csSelectOne(CS[p]);
+    tft.fillRect(0, TICKER_BAND_Y, PANEL_W, TICKER_BAND_H, TFT_BLACK);
+    tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    tft.setTextSize(tickerSize);
+    for (int i = 0; i < n; i++) {
+      int sx = 480 - (int)tickerOffset + i * cw - p * PANEL_W;
+      if (sx >= PANEL_W || sx <= -cw) continue;
+      if (tickerText.charAt(i) == ' ') continue;
+      tft.setCursor(sx, y);
+      tft.print(tickerText.charAt(i));
+    }
+    csSelectOne(-1);
+  }
+}
+
+static void tickerStart(const String &text) {
+  String t = text;
+  t.trim();
+  if (t.length() == 0) { tickerStop(); return; }
+  if (t.length() > 200) t = t.substring(0, 200);
+  if (pageActive) pageStop();
+  if (gifOpen) { gif.close(); gifOpen = false; }
+  gifDrawnPos = -1;
+  tickerText = t;
+  tickerOffset = 0;
+  tickerLast = millis();
+  tickerActive = true;
+  logf("ticker: '%s' at %ums/step, size %u\n", tickerText.c_str(),
+       (unsigned)tickerStepMs, (unsigned)tickerSize);
+  tone(PIN_BUZZER, 2600, 40);
+  tickerDraw();
+}
+
+static void tickerStop() {
+  if (!tickerActive) return;
+  tickerActive = false;
+  lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
+  lastDigits[4] = lastDigits[5] = -1;
+  lastDashKey[0] = lastDashKey[1] = -100000;
+  forceRedraw();
+  logln("ticker: back to the clock");
+}
+
+// returns true while the ticker owns the panels
+static bool tickerTick() {
+  if (!tickerActive) return false;
+  if (millis() - tickerLast < tickerStepMs) return true;
+  tickerLast = millis();
+  tickerOffset += TICKER_STEP_PX;
+  int travel = 480 + tickerText.length() * tickerCharW() + 480;
+  if ((int)tickerOffset > travel) tickerOffset = 0;
+  tickerDraw();
+  return true;
+}
+
 static void handleButtons() {
   // --- button mapping diagnostic: log every change on the four pads ---
   {
@@ -1189,13 +1268,13 @@ static void handleButtons() {
   }
   // --- locate the third button: watch every other plausible pad ---
   {
-    static const uint8_t pads[] = {0, 2, 16, 17, 32, 34, 39};
+    static const uint8_t pads[] = {0, 1, 2, 3, 16, 17, 32, 34, 39};
     static uint16_t lastPads = 0xFFFF;
     uint16_t v = 0;
-    for (int i = 0; i < 7; i++) if (digitalRead(pads[i]) == LOW) v |= (1u << i);
+    for (int i = 0; i < 9; i++) if (digitalRead(pads[i]) == LOW) v |= (1u << i);
     if (v != lastPads) {
       logf("pad raw:");
-      for (int i = 0; i < 7; i++) logf(" %u=%d", pads[i], (v >> i) & 1);
+      for (int i = 0; i < 9; i++) logf(" %u=%d", pads[i], (v >> i) & 1);
       logf("\n");
       lastPads = v;
     }
@@ -1204,6 +1283,16 @@ static void handleButtons() {
   // input-only pads (34/35/36/39) have no internal pull-up, so the
   // pin floats and a naive edge detector fires on its own.
   (void)btnMenu;
+  // While a page or the ticker owns the panels, any button returns to the clock
+  // (a physical exit that works whatever the third pad turns out to be).
+  if (pageActive || tickerActive) {
+    if (buttonPressed(btnDown) || buttonPressed(btnEnter)) {
+      if (pageActive) pageStop();
+      if (tickerActive) tickerStop();
+      tone(PIN_BUZZER, 2000, 40);
+      return;
+    }
+  }
   // Right button (GPIO35): show the IP address on the panels for 6 s
   if (buttonPressed(btnDown)) ipShowStart();
   // Left button (GPIO36): 12/24 hour toggle
@@ -1862,6 +1951,8 @@ void setup() {
   cfgGifLoops = prefs.getUChar("gifloops", 3);
   if (cfgGifLoops < 1 || cfgGifLoops > 50) cfgGifLoops = 3;
   cfgGifGapMs = prefs.getUShort("gifgap", 0);
+  tickerStepMs = prefs.getUShort("tickms", 150);
+  if (tickerStepMs < 50 || tickerStepMs > 2000) tickerStepMs = 150;
   if (cfgGifGapMs > 30000) cfgGifGapMs = 0;
   if (cfgGifPassMs < 1000 || cfgGifPassMs > 30000) cfgGifPassMs = 5000;
   cfgDateMDY = prefs.getBool("timefromt", false);
@@ -2051,6 +2142,23 @@ void setup() {
     server.send(200, "text/plain", String(cfgGifPassMs));
   });
   // Legacy percent endpoint: 100 % = 5 s per pass, 200 % = 2.5 s, 50 % = 10 s.
+  server.on("/ticker", HTTP_GET, []() {
+    if (server.hasArg("off")) {
+      tickerStop();
+      server.send(200, "text/plain", "clock");
+      return;
+    }
+    if (server.hasArg("t")) {
+      if (server.hasArg("ms")) {
+        tickerStepMs = (uint16_t)constrain(server.arg("ms").toInt(), 50, 2000);
+        prefs.putUShort("tickms", tickerStepMs);
+      }
+      tickerStart(server.arg("t"));
+      server.send(200, "text/plain", "ticker: " + server.arg("t"));
+      return;
+    }
+    server.send(400, "text/plain", "t?");
+  });
   server.on("/page", HTTP_GET, []() {
     if (server.hasArg("url")) {
       pageUrl = server.arg("url");
@@ -2200,6 +2308,7 @@ void loop() {
   handleButtons();
   if (pageOffRequest) pageStop();
   if (pageRequest) { pageRequest = false; pageShow(pageUrl); }
+  if (tickerTick()) return;    // the ticker owns the panels
   if (pageActive) return;      // the fetched page owns the panels
   if (ipShowTick()) return;   // the address owns the panels for 6 s
   struct tm t = {};

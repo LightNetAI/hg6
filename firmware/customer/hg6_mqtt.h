@@ -101,6 +101,9 @@ static void mqttPublishStates() {
   mqttPub("gif_gap", b);
   mqttPub("gif_pos", cfgGifPos == 0 ? "top" : (cfgGifPos == 1 ? "middle" : "bottom"));
   mqttPub("page", pageActive ? pageUrl.c_str() : "clock");
+  mqttPub("ticker", tickerActive ? tickerText.c_str() : "off");
+  snprintf(b, sizeof(b), "%u", (unsigned)tickerStepMs);
+  mqttPub("ticker_speed", b);
   mqttPub("night_mode", cfgNightMode ? "ON" : "OFF");
   mqttPub("alarm", cfgAlarmOn ? "ON" : "OFF");
   mqttPub("temp_unit", cfgCelsius ? "C" : "F");
@@ -234,6 +237,19 @@ static bool mqttDiscoveryOne(int idx) {
                "\"state_topic\":\"%sled_effect\",\"command_topic\":\"%sled_effect\","
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
+      break;
+    case 22:
+      snprintf(topic, sizeof(topic), "homeassistant/text/%s_ticker/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Ticker message\",\"unique_id\":\"%s_ticker\","
+               "\"state_topic\":\"%sticker\",\"command_topic\":\"%sticker\","
+               "\"min\":0,\"max\":200," MQTT_DEV "}", uid, st.c_str(), cm.c_str());
+      break;
+    case 23:
+      snprintf(topic, sizeof(topic), "homeassistant/number/%s_ticker_speed/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Ticker speed\",\"unique_id\":\"%s_ticker_speed\","
+               "\"state_topic\":\"%sticker_speed\",\"command_topic\":\"%sticker_speed\","
+               "\"min\":50,\"max\":2000,\"step\":10,\"unit_of_measurement\":\"ms\"," MQTT_DEV "}",
+               uid, st.c_str(), cm.c_str());
       break;
     case 20:
       snprintf(topic, sizeof(topic), "homeassistant/text/%s_page/config", uid);
@@ -369,6 +385,14 @@ static void mqttApplyCommand(const String &cmd, String val) {
     cfgGifLoops = (uint8_t)constrain(val.toInt(), 1, 50);
     prefs.putUChar("gifloops", cfgGifLoops);
     gifPassCount = 0;
+  } else if (cmd == "ticker") {
+    String t = val;
+    t.trim();
+    if (t.length() == 0 || t.equalsIgnoreCase("off") || t.equalsIgnoreCase("clock")) tickerStop();
+    else tickerStart(t);
+  } else if (cmd == "ticker_speed") {
+    tickerStepMs = (uint16_t)constrain(val.toInt(), 50, 2000);
+    prefs.putUShort("tickms", tickerStepMs);
   } else if (cmd == "page") {
     String u = val;
     u.trim();
