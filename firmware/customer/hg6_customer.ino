@@ -217,12 +217,8 @@ static void initPanels() {
     esp_task_wdt_reset();          // the settle alone is 18 s
   }
   for (int p = 0; p < 6; p++) { csSelectOne(CS[p]); tft.fillScreen(TFT_BLACK); csSelectOne(-1); delay(200); }
-  // Every panel is definitely powered now: resend the init table so a panel that
-  // missed the first one gets another chance. The draw path repaints right after.
-  tft.begin();
-  tft.initDMA();
-  tft.setRotation(0);
-  csReclaim();
+  // NOTE: do not re-run tft.begin()/initDMA() here. A second SPI/DMA
+  // re-initialisation after the settle left only the first panel drawing.
 }
 static void applyBacklight(const struct tm *t) {
   uint8_t duty = cfgBrightness;
@@ -968,17 +964,128 @@ static bool buttonPressed(Button &b) {
   bool now = digitalRead(b.pin);
   // 150 ms debounce: the input-only pads (34/35/36/39) have no internal
   // pull-up, so a floating pad must not retrigger every 30 ms.
-  if (now != b.last && millis() - b.changed > 150) { b.changed = millis(); b.last = now; if (now == LOW) return true; }
+  if (now != b.last && millis() - b.changed > 150) {
+    b.changed = millis();
+    b.last = now;
+    if (now == LOW) return true;    // pressed pulls the pad LOW
+  }
   return false;
 }
+
+// ---------------- temporary IP display (right button) ------------------
+// Shows the first half of the address for 3 s, then the second half for 3 s.
+// Characters are right aligned in the six panels; the dot prints as a blank.
+static bool     ipShow = false;
+static uint8_t  ipStage = 0;
+static uint32_t ipStageAt = 0;
+static char     ipHalf[2][10] = {"", ""};
+
+static void ipRenderHalf(const char *half) {
+  int len = (int)strlen(half);
+  if (len > 6) len = 6;
+  int pad = 6 - len;
+  for (int p = 0; p < 6; p++) {
+    int idx = p - pad;
+    char c = (idx >= 0 && idx < len) ? half[idx] : ' ';
+    if (c >= '0' && c <= '9') {
+      drawDigit(p, c - '0');                 // full-size theme digit + band capture
+    } else {                                  // blank panel
+      csSelectOne(CS[p]);
+      tft.fillScreen(TFT_BLACK);
+      csSelectOne(-1);
+      if (gifBand) {
+        int y0 = gifY, y1 = gifY + GIF_H;
+        for (int y = y0; y < y1; y++)
+          memset(gifBand + (size_t)(y - gifY) * GIF_SPAN + p * PANEL_W, 0, PANEL_W * 2);
+      }
+    }
+  }
+  csSelectOne(-1);
+}
+
+static void ipShowStart() {
+  String ip = wifiSta ? WiFi.localIP().toString() : WiFi.softAPIP().toString();
+  const char *d1 = strchr(ip.c_str(), '.');
+  const char *d2 = d1 ? strchr(d1 + 1, '.') : nullptr;
+  if (!d2) return;
+  size_t n1 = (size_t)(d2 - ip.c_str());
+  if (n1 > sizeof(ipHalf[0]) - 1) n1 = sizeof(ipHalf[0]) - 1;
+  memcpy(ipHalf[0], ip.c_str(), n1);
+  ipHalf[0][n1] = 0;
+  snprintf(ipHalf[1], sizeof(ipHalf[1]), "%s", d2 + 1);
+  for (int i = 0; i < 2; i++)                // dots become blanks
+    for (char *p = ipHalf[i]; *p; p++) if (*p == '.') *p = ' ';
+  // stop the sprite so it cannot paint over the address
+  if (gifOpen) { gif.close(); gifOpen = false; }
+  gifDrawnPos = -1;
+  ipStage = 0;
+  ipStageAt = millis();
+  ipShow = true;
+  ipRenderHalf(ipHalf[0]);
+  logf("ip display: '%s' then '%s'\n", ipHalf[0], ipHalf[1]);
+  tone(PIN_BUZZER, 2400, 40);
+}
+
+// returns true while the IP owns the display
+static bool ipShowTick() {
+  if (!ipShow) return false;
+  if (millis() - ipStageAt < 3000) return true;
+  ipStageAt = millis();
+  if (ipStage == 0) {
+    ipStage = 1;
+    ipRenderHalf(ipHalf[1]);
+    return true;
+  }
+  ipShow = false;
+  lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
+  lastDigits[4] = lastDigits[5] = -1;
+  lastDashKey[0] = lastDashKey[1] = -100000;
+  forceRedraw();
+  return false;
+}
+
 static void handleButtons() {
+  // --- button mapping diagnostic: log every change on the four pads ---
+  {
+    static uint8_t lastBits = 0xFF;
+    uint8_t bits = 0;
+    if (digitalRead(PIN_BTN_UP)    == LOW) bits |= 0x01;
+    if (digitalRead(PIN_BTN_DOWN)  == LOW) bits |= 0x02;
+    if (digitalRead(PIN_BTN_MENU)  == LOW) bits |= 0x04;
+    if (digitalRead(PIN_BTN_ENTER) == LOW) bits |= 0x08;
+    if (bits != lastBits) {
+      logf("btn raw: 0x%02X up=%d down=%d menu=%d enter=%d\n", bits,
+           (bits & 0x01) ? 1 : 0, (bits & 0x02) ? 1 : 0,
+           (bits & 0x04) ? 1 : 0, (bits & 0x08) ? 1 : 0);
+      lastBits = bits;
+    }
+  }
+  // --- locate the third button: watch every other plausible pad ---
+  {
+    static const uint8_t pads[] = {0, 2, 16, 17, 32, 34, 39};
+    static uint16_t lastPads = 0xFFFF;
+    uint16_t v = 0;
+    for (int i = 0; i < 7; i++) if (digitalRead(pads[i]) == LOW) v |= (1u << i);
+    if (v != lastPads) {
+      logf("pad raw:");
+      for (int i = 0; i < 7; i++) logf(" %u=%d", pads[i], (v >> i) & 1);
+      logf("\n");
+      lastPads = v;
+    }
+  }
   // Menu button deliberately does not cycle the display mode: the
   // input-only pads (34/35/36/39) have no internal pull-up, so the
   // pin floats and a naive edge detector fires on its own.
   (void)btnMenu;
-  if (buttonPressed(btnUp))   { cfgBrightness = min(255, cfgBrightness + 20); prefs.putUChar("bright", cfgBrightness); }
-  if (buttonPressed(btnDown)) { cfgBrightness = max(0, cfgBrightness - 20);   prefs.putUChar("bright", cfgBrightness); }
-  if (buttonPressed(btnEnter)) { cfgHour12 = !cfgHour12; prefs.putBool("hour12", cfgHour12); forceRedraw(); tone(PIN_BUZZER, 2000, 60); }
+  // Right button (GPIO35): show the IP address on the panels for 6 s
+  if (buttonPressed(btnDown)) ipShowStart();
+  // Left button (GPIO36): 12/24 hour toggle
+  if (buttonPressed(btnEnter)) {
+    cfgHour12 = !cfgHour12;
+    prefs.putBool("hour12", cfgHour12);
+    forceRedraw();
+    tone(PIN_BUZZER, 2000, 40);
+  }
 }
 
 // ---------------- Wi-Fi / NTP ---------------------------------------
@@ -1681,6 +1788,11 @@ void setup() {
   // otherwise read LOW constantly and the menu button cycles the mode.
   pinMode(PIN_BTN_UP, INPUT_PULLUP); pinMode(PIN_BTN_DOWN, INPUT_PULLUP);
   pinMode(PIN_BTN_MENU, INPUT_PULLUP); pinMode(PIN_BTN_ENTER, INPUT_PULLUP);
+  // the pads are input-only (no internal pull-up): remember their real idle level
+  btnUp.last = digitalRead(PIN_BTN_UP);
+  btnDown.last = digitalRead(PIN_BTN_DOWN);
+  btnMenu.last = digitalRead(PIN_BTN_MENU);
+  btnEnter.last = digitalRead(PIN_BTN_ENTER);
   rgb.begin(); rgb.setBrightness(cfgLedBrightness); rgb.clear(); rgb.show();
 
   // Time priority: DS3231 -> saved epoch -> NTP (overwrites both).
@@ -1946,6 +2058,7 @@ void loop() {
   mqttLoop();
   pollWifi(); // join STA when it appears; sync NTP on (re)connect
   handleButtons();
+  if (ipShowTick()) return;   // the address owns the panels for 6 s
   struct tm t = {};
   bool haveTime = getLocalTime(&t, 10);
   if (!haveTime) { time_t now = time(nullptr); if (now > 1000000000) localtime_r(&now, &t); }
