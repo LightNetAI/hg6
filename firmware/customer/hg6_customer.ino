@@ -1284,20 +1284,6 @@ static bool tickerTick() {
 }
 
 
-// ---------------- third button (GPIO1) --------------------------------
-// The far-right button sits on GPIO1, the UART0 TX pin: idle LOW, HIGH while
-// held. Because the serial log drives that line too, the HIGH must be sustained
-// for 100 ms to count - UART bursts last only milliseconds.
-static bool farRightPressed() {
-  static bool prev = false, armed = true;
-  static uint32_t since = 0;
-  bool lvl = (digitalRead(1) == HIGH);
-  if (lvl != prev) { prev = lvl; since = millis(); return false; }
-  if (lvl && armed && millis() - since >= 100) { armed = false; return true; }
-  if (!lvl && !armed && millis() - since >= 100) armed = true;
-  return false;
-}
-
 static void handleButtons() {
   // --- button mapping diagnostic: log every change on the four pads ---
   {
@@ -1327,19 +1313,6 @@ static void handleButtons() {
       tone(PIN_BUZZER, 2000, 40);
       return;
     }
-  }
-  // Far-right button (GPIO1): back to the clock from any overlay
-  if (farRightPressed()) {
-    bool did = false;
-    if (pageActive)  { pageStop();  did = true; }
-    if (tickerActive){ tickerStop(); did = true; }
-    if (ipShow)      { ipShow = false; }
-    lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
-    lastDigits[4] = lastDigits[5] = -1;
-    lastDashKey[0] = lastDashKey[1] = -100000;
-    forceRedraw();
-    logf("button: back to clock (%s)\n", did ? "overlay stopped" : "repaint");
-    tone(PIN_BUZZER, 2000, 40);
   }
   // Right button (GPIO35): show the IP address on the panels for 6 s
   if (buttonPressed(btnDown)) ipShowStart();
