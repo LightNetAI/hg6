@@ -45,6 +45,7 @@
 #include <esp_system.h>
 #include <stdarg.h>
 #include <nvs_flash.h>
+#include <esp_task_wdt.h>
 #include <time.h>
 #include <sys/time.h>
 
@@ -196,15 +197,32 @@ static void initPanels() {
   for (int i = 0; i < 6; i++) { pinMode(CS[i], OUTPUT); digitalWrite(CS[i], LOW); }
   pinMode(PIN_DC, OUTPUT);  digitalWrite(PIN_DC, HIGH);
   pinMode(PIN_RST, OUTPUT); digitalWrite(PIN_RST, HIGH);
+  // The panels are write-only here, so one that misses its init table cannot be
+  // detected - it just stays dark. Give every panel several chances to latch it.
+  delay(400);                    // let the ST7735s finish their own power-on reset
   // TFT_eSPI owns VSPI; do NOT call the global SPI.begin() (HSPI).
   hwReset();
+  delay(120);
+  hwReset();                     // second reset pulse
   tft.begin();
+  delay(60);
+  tft.begin();                   // and the init table twice
   tft.initDMA(); // without this pushPixels is a silent no-op
   tft.setRotation(0);
   csReclaim();
   // Long per-panel settle: short settles only reach panels 1, 5, 6.
-  for (int p = 0; p < 6; p++) { csSelectOne(CS[p]); tft.fillScreen(TFT_WHITE); csSelectOne(-1); delay(3000); }
+  for (int p = 0; p < 6; p++) {
+    csSelectOne(CS[p]); tft.fillScreen(TFT_WHITE); csSelectOne(-1);
+    delay(3000);
+    esp_task_wdt_reset();          // the settle alone is 18 s
+  }
   for (int p = 0; p < 6; p++) { csSelectOne(CS[p]); tft.fillScreen(TFT_BLACK); csSelectOne(-1); delay(200); }
+  // Every panel is definitely powered now: resend the init table so a panel that
+  // missed the first one gets another chance. The draw path repaints right after.
+  tft.begin();
+  tft.initDMA();
+  tft.setRotation(0);
+  csReclaim();
 }
 static void applyBacklight(const struct tm *t) {
   uint8_t duty = cfgBrightness;
@@ -1519,7 +1537,20 @@ static void handleGifUpData() {
 }
 
 void setup() {
+  // Backlight OFF before anything else. GPIO4 floats low at power-on, so the six
+  // backlights are otherwise lit during the whole of setup - the biggest current
+  // draw at the moment the supply is weakest. HIGH = off (see applyBacklight).
+  pinMode(PIN_BL_A, OUTPUT);
+  digitalWrite(PIN_BL_A, HIGH);
+  pinMode(PIN_BL_B, OUTPUT);
+  digitalWrite(PIN_BL_B, LOW);
+
   Serial.begin(115200); delay(300);
+
+  // If boot ever hangs, reboot instead of sitting there dark until someone
+  // unplugs it. Resets are posted around the long operations below.
+  esp_task_wdt_init(45, true);
+  esp_task_wdt_add(NULL);
   logln("\nHG6 customer firmware (app1)");
   // Why did we boot? BROWNOUT/PANIC/TASK_WDT here explain a "blank screen"
   // boot that a power cycle merely papers over.
@@ -1910,6 +1941,7 @@ void setup() {
   logln("HG6 customer firmware ready");
 }
 void loop() {
+  esp_task_wdt_reset();
   server.handleClient();
   mqttLoop();
   pollWifi(); // join STA when it appears; sync NTP on (re)connect
