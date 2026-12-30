@@ -46,6 +46,7 @@
 #include <stdarg.h>
 #include <nvs_flash.h>
 #include <esp_task_wdt.h>
+#include <HTTPClient.h>
 #include <time.h>
 #include <sys/time.h>
 
@@ -714,6 +715,12 @@ static bool sdDecode(int theme, int digit) {          // -> sdDecBuf, 20x40
   return ok;
 }
 
+static void sdFree() {
+  for (int d = 0; d < 10; d++) { free(sdPix[d]); sdPix[d] = nullptr; }
+  sdTheme = -1;
+  sdGaveUp = false;
+}
+
 static bool sdEnsure(int theme) {
   if (sdGaveUp) return false;
   if (sdTheme == theme && sdPix[0]) return true;
@@ -972,6 +979,123 @@ static bool buttonPressed(Button &b) {
   return false;
 }
 
+
+
+
+// ---------------- remote pages (HTTP GET per panel) --------------------
+// p0..p5.jpg are fetched from a base URL, decoded straight to the panels and kept
+// on screen until told otherwise. Transient only: the JPEG buffer is allocated
+// for the refresh and freed afterwards, so no flash is ever written.
+#define PAGE_JPEG_MAX 20000
+
+static uint8_t *pageBuf = nullptr;
+static bool     pageActive = false;
+static String   pageUrl = "";
+static volatile bool pageRequest = false;
+static volatile bool pageOffRequest = false;
+
+// one HTTP GET into pageBuf; false on any failure
+static bool pageHttpGet(const String &url, size_t *outLen) {
+  HTTPClient http;
+  http.setConnectTimeout(3000);
+  http.setTimeout(4000);
+  if (!http.begin(url)) { logf("page: cannot start %s\n", url.c_str()); return false; }
+  int code = http.GET();
+  if (code != 200) {
+    logf("page: HTTP %d on %s\n", code, url.c_str());
+    http.end();
+    return false;
+  }
+  WiFiClient *st = http.getStreamPtr();
+  int total = http.getSize();
+  size_t got = 0;
+  uint32_t t0 = millis();
+  while (got < PAGE_JPEG_MAX && millis() - t0 < 6000) {
+    size_t want = PAGE_JPEG_MAX - got;
+    if (total > 0 && (size_t)total - got < want) want = (size_t)total - got;
+    if (want == 0) break;                        // got everything announced
+    if (want > 1024) want = 1024;
+    int n = st->read(pageBuf + got, want);
+    if (n > 0) { got += (size_t)n; continue; }
+    if (total > 0 && got >= (size_t)total) break;
+    if (!st->connected() && !st->available()) break;
+    delay(1);
+  }
+  http.end();
+  *outLen = got;
+  if (got < 512) { logf("page: only %u bytes from %s\n", (unsigned)got, url.c_str()); return false; }
+  return true;
+}
+
+static bool pageDrawPanel(int pos, const uint8_t *buf, size_t len) {
+  csSelectOne(CS[pos]);
+  tft.fillScreen(TFT_BLACK);
+  TJpgDec.setCallback(jpgBlock);       // also mirrors rows into the band cache
+  TJpgDec.setJpgScale(1);
+  TJpgDec.setSwapBytes(true);
+  bool ok = (TJpgDec.drawJpg(0, 0, buf, (uint32_t)len) == JDR_OK);
+  csSelectOne(-1);
+  return ok;
+}
+
+static void pageShow(const String &baseIn) {
+  String base = baseIn;
+  base.trim();
+  if (base.length() == 0) return;
+  if (!base.endsWith("/")) base += "/";
+  logf("page: fetching six panels from %s\n", base.c_str());
+
+  // the seconds digits are not drawn while a page is up: release that cache so a
+  // contiguous buffer can be found (it rebuilds lazily when we return to the clock)
+  sdFree();
+  logf("page: heap %u maxblk %u before alloc\n",
+       (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+  if (!pageBuf) pageBuf = (uint8_t *)malloc(PAGE_JPEG_MAX);
+  if (!pageBuf) pageBuf = (uint8_t *)malloc(16000);
+  if (!pageBuf) pageBuf = (uint8_t *)malloc(12000);
+  if (!pageBuf) { logln("page: no buffer RAM"); return; }
+  if (gifOpen) { gif.close(); gifOpen = false; }
+  gifDrawnPos = -1;
+
+  int ok = 0;
+  for (int p = 0; p < 6; p++) {
+    String u = base + "p" + String(p) + ".jpg";
+    size_t len = 0;
+    if (pageHttpGet(u, &len) && pageDrawPanel(p, pageBuf, len)) {
+      ok++;
+    } else {
+      csSelectOne(CS[p]); tft.fillScreen(TFT_BLACK); csSelectOne(-1);
+    }
+    esp_task_wdt_reset();
+  }
+  free(pageBuf);                       // nothing kept in RAM or flash
+  pageBuf = nullptr;
+
+  logf("page: %d/6 panels shown\n", ok);
+  if (ok == 0) {                       // nothing worked: go back to the clock
+    pageActive = false;
+    forceRedraw();
+    return;
+  }
+  pageActive = true;
+  pageUrl = base;
+
+  // make the whole refresh visible in one go
+  applyBacklight(nullptr);
+  tone(PIN_BUZZER, 2600, 40);
+}
+
+static void pageStop() {
+  if (!pageActive) { pageOffRequest = false; return; }
+  pageActive = false;
+  pageOffRequest = false;
+  lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
+  lastDigits[4] = lastDigits[5] = -1;
+  lastDashKey[0] = lastDashKey[1] = -100000;
+  forceRedraw();
+  logln("page: back to the clock");
+}
+
 // ---------------- temporary IP display (right button) ------------------
 // Shows the first half of the address for 3 s, then the second half for 3 s.
 // Characters are right aligned in the six panels; the dot prints as a blank.
@@ -1004,6 +1128,7 @@ static void ipRenderHalf(const char *half) {
 }
 
 static void ipShowStart() {
+  if (pageActive) pageStop();
   String ip = wifiSta ? WiFi.localIP().toString() : WiFi.softAPIP().toString();
   const char *d1 = strchr(ip.c_str(), '.');
   const char *d2 = d1 ? strchr(d1 + 1, '.') : nullptr;
@@ -1043,6 +1168,8 @@ static bool ipShowTick() {
   forceRedraw();
   return false;
 }
+
+
 
 static void handleButtons() {
   // --- button mapping diagnostic: log every change on the four pads ---
@@ -1924,6 +2051,19 @@ void setup() {
     server.send(200, "text/plain", String(cfgGifPassMs));
   });
   // Legacy percent endpoint: 100 % = 5 s per pass, 200 % = 2.5 s, 50 % = 10 s.
+  server.on("/page", HTTP_GET, []() {
+    if (server.hasArg("url")) {
+      pageUrl = server.arg("url");
+      pageRequest = true;
+      server.send(200, "text/plain", "fetching " + pageUrl);
+    } else {
+      server.send(400, "text/plain", "url?");
+    }
+  });
+  server.on("/pageoff", HTTP_GET, []() {
+    pageOffRequest = true;
+    server.send(200, "text/plain", "clock");
+  });
   server.on("/gifpos", HTTP_GET, []() {
     if (server.hasArg("getstate")) {
       cfgGifPos = (uint8_t)constrain(server.arg("getstate").toInt(), 0, 2);
@@ -2058,6 +2198,9 @@ void loop() {
   mqttLoop();
   pollWifi(); // join STA when it appears; sync NTP on (re)connect
   handleButtons();
+  if (pageOffRequest) pageStop();
+  if (pageRequest) { pageRequest = false; pageShow(pageUrl); }
+  if (pageActive) return;      // the fetched page owns the panels
   if (ipShowTick()) return;   // the address owns the panels for 6 s
   struct tm t = {};
   bool haveTime = getLocalTime(&t, 10);

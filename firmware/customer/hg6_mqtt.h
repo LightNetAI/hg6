@@ -100,6 +100,7 @@ static void mqttPublishStates() {
   snprintf(b, sizeof(b), "%u", (unsigned)(cfgGifGapMs / 1000));
   mqttPub("gif_gap", b);
   mqttPub("gif_pos", cfgGifPos == 0 ? "top" : (cfgGifPos == 1 ? "middle" : "bottom"));
+  mqttPub("page", pageActive ? pageUrl.c_str() : "clock");
   mqttPub("night_mode", cfgNightMode ? "ON" : "OFF");
   mqttPub("alarm", cfgAlarmOn ? "ON" : "OFF");
   mqttPub("temp_unit", cfgCelsius ? "C" : "F");
@@ -234,6 +235,17 @@ static bool mqttDiscoveryOne(int idx) {
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
       break;
+    case 20:
+      snprintf(topic, sizeof(topic), "homeassistant/text/%s_page/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Panel page URL\",\"unique_id\":\"%s_page\","
+               "\"state_topic\":\"%spage\",\"command_topic\":\"%spage\","
+               "\"min\":0,\"max\":128," MQTT_DEV "}", uid, st.c_str(), cm.c_str());
+      break;
+    case 21:
+      snprintf(topic, sizeof(topic), "homeassistant/button/%s_page_off/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Back to clock\",\"unique_id\":\"%s_page_off\","
+               "\"command_topic\":\"%spage_off\"," MQTT_DEV "}", uid, cm.c_str());
+      break;
     case 19:
       snprintf(topic, sizeof(topic), "homeassistant/select/%s_gif_pos/config", uid);
       snprintf(pl, sizeof(pl), "{\"name\":\"Animation position\",\"unique_id\":\"%s_gif_pos\","
@@ -357,6 +369,18 @@ static void mqttApplyCommand(const String &cmd, String val) {
     cfgGifLoops = (uint8_t)constrain(val.toInt(), 1, 50);
     prefs.putUChar("gifloops", cfgGifLoops);
     gifPassCount = 0;
+  } else if (cmd == "page") {
+    String u = val;
+    u.trim();
+    if (u.length() == 0 || u.equalsIgnoreCase("off") || u.equalsIgnoreCase("clock")) {
+      pageOffRequest = true;
+    } else {
+      if (!u.startsWith("http://") && !u.startsWith("https://")) u = "http://" + u;
+      pageUrl = u;
+      pageRequest = true;
+    }
+  } else if (cmd == "page_off") {
+    pageOffRequest = true;
   } else if (cmd == "gif_pos") {
     if (val.equalsIgnoreCase("top") || val == "0") cfgGifPos = 0;
     else if (val.equalsIgnoreCase("middle") || val == "1") cfgGifPos = 1;
