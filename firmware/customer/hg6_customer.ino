@@ -1184,8 +1184,33 @@ static bool     tickerActive = false;
 static String   tickerText = "";
 static uint32_t tickerOffset = 0;       // pixels scrolled
 static uint32_t tickerLast = 0;
-static uint8_t  tickerSize = 4;         // font scale (char = 6*size x 8*size)
+static uint8_t  tickerSize = 6;         // font scale (char = 6*size x 8*size)
 static uint16_t tickerStepMs = 150;     // ms per step (persisted)
+static uint16_t tickerColour = 0xFFFF;  // text colour (persisted)
+
+
+// Ticker colour: #RRGGBB, a name, or a raw RGB565 number.
+static uint16_t parseColour565(const String &in) {
+  String v = in;
+  v.trim();
+  if (v.startsWith("#") && v.length() == 7) {
+    long r = strtol(v.substring(1, 3).c_str(), nullptr, 16);
+    long g = strtol(v.substring(3, 5).c_str(), nullptr, 16);
+    long b = strtol(v.substring(5, 7).c_str(), nullptr, 16);
+    return (uint16_t)(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3));
+  }
+  if (v.equalsIgnoreCase("white"))   return TFT_WHITE;
+  if (v.equalsIgnoreCase("red"))     return TFT_RED;
+  if (v.equalsIgnoreCase("green"))   return TFT_GREEN;
+  if (v.equalsIgnoreCase("blue"))    return TFT_BLUE;
+  if (v.equalsIgnoreCase("cyan"))    return TFT_CYAN;
+  if (v.equalsIgnoreCase("magenta")) return TFT_MAGENTA;
+  if (v.equalsIgnoreCase("yellow"))  return TFT_YELLOW;
+  if (v.equalsIgnoreCase("orange"))  return 0xFD20;
+  if (v.equalsIgnoreCase("amber"))   return 0xFC00;
+  if (v.equalsIgnoreCase("warm"))    return 0xFDE0;
+  return (uint16_t)v.toInt();
+}
 
 static int tickerCharW() { return 6 * (int)tickerSize; }
 
@@ -1193,15 +1218,20 @@ static void tickerDraw() {
   int n = tickerText.length();
   if (n == 0) return;
   int cw = tickerCharW();
-  int y = TICKER_BAND_Y + (TICKER_BAND_H - 8 * (int)tickerSize) / 2;
+  int gh = 8 * (int)tickerSize;
+  int bandH = gh + 8;
+  if (bandH > PANEL_H) bandH = PANEL_H;
+  int bandY = (PANEL_H - bandH) / 2;
+  int y = bandY + (bandH - gh) / 2;
   for (int p = 0; p < 6; p++) {
     csSelectOne(CS[p]);
-    tft.fillRect(0, TICKER_BAND_Y, PANEL_W, TICKER_BAND_H, TFT_BLACK);
-    tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    tft.fillRect(0, bandY, PANEL_W, bandH, TFT_BLACK);
+    tft.setTextColor(tickerColour, TFT_BLACK);
     tft.setTextSize(tickerSize);
     for (int i = 0; i < n; i++) {
       int sx = 480 - (int)tickerOffset + i * cw - p * PANEL_W;
-      if (sx >= PANEL_W || sx <= -cw) continue;
+      // only glyphs entirely inside this panel: a clipped one drew fragments
+      if (sx < 0 || sx + cw > PANEL_W) continue;
       if (tickerText.charAt(i) == ' ') continue;
       tft.setCursor(sx, y);
       tft.print(tickerText.charAt(i));
@@ -1219,7 +1249,10 @@ static void tickerStart(const String &text) {
   if (gifOpen) { gif.close(); gifOpen = false; }
   gifDrawnPos = -1;
   tickerText = t;
-  tickerOffset = 0;
+  // wipe every panel so nothing from the clock or a previous page is left behind
+  for (int p = 0; p < 6; p++) { csSelectOne(CS[p]); tft.fillRect(0, 0, PANEL_W, PANEL_H, TFT_BLACK); csSelectOne(-1); }
+  if (gifBand) memset(gifBand, 0, (size_t)GIF_SPAN * GIF_H * 2);
+  tickerOffset = 480;          // message already at the left edge, no blank wait
   tickerLast = millis();
   tickerActive = true;
   logf("ticker: '%s' at %ums/step, size %u\n", tickerText.c_str(),
@@ -1245,9 +1278,24 @@ static bool tickerTick() {
   tickerLast = millis();
   tickerOffset += TICKER_STEP_PX;
   int travel = 480 + tickerText.length() * tickerCharW() + 480;
-  if ((int)tickerOffset > travel) tickerOffset = 0;
+  if ((int)tickerOffset > travel) tickerOffset = 0;   // re-enter from the right
   tickerDraw();
   return true;
+}
+
+
+// ---------------- third button (GPIO1) --------------------------------
+// The far-right button sits on GPIO1, the UART0 TX pin: idle LOW, HIGH while
+// held. Because the serial log drives that line too, the HIGH must be sustained
+// for 100 ms to count - UART bursts last only milliseconds.
+static bool farRightPressed() {
+  static bool prev = false, armed = true;
+  static uint32_t since = 0;
+  bool lvl = (digitalRead(1) == HIGH);
+  if (lvl != prev) { prev = lvl; since = millis(); return false; }
+  if (lvl && armed && millis() - since >= 100) { armed = false; return true; }
+  if (!lvl && !armed && millis() - since >= 100) armed = true;
+  return false;
 }
 
 static void handleButtons() {
@@ -1266,19 +1314,6 @@ static void handleButtons() {
       lastBits = bits;
     }
   }
-  // --- locate the third button: watch every other plausible pad ---
-  {
-    static const uint8_t pads[] = {0, 1, 2, 3, 16, 17, 32, 34, 39};
-    static uint16_t lastPads = 0xFFFF;
-    uint16_t v = 0;
-    for (int i = 0; i < 9; i++) if (digitalRead(pads[i]) == LOW) v |= (1u << i);
-    if (v != lastPads) {
-      logf("pad raw:");
-      for (int i = 0; i < 9; i++) logf(" %u=%d", pads[i], (v >> i) & 1);
-      logf("\n");
-      lastPads = v;
-    }
-  }
   // Menu button deliberately does not cycle the display mode: the
   // input-only pads (34/35/36/39) have no internal pull-up, so the
   // pin floats and a naive edge detector fires on its own.
@@ -1292,6 +1327,19 @@ static void handleButtons() {
       tone(PIN_BUZZER, 2000, 40);
       return;
     }
+  }
+  // Far-right button (GPIO1): back to the clock from any overlay
+  if (farRightPressed()) {
+    bool did = false;
+    if (pageActive)  { pageStop();  did = true; }
+    if (tickerActive){ tickerStop(); did = true; }
+    if (ipShow)      { ipShow = false; }
+    lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
+    lastDigits[4] = lastDigits[5] = -1;
+    lastDashKey[0] = lastDashKey[1] = -100000;
+    forceRedraw();
+    logf("button: back to clock (%s)\n", did ? "overlay stopped" : "repaint");
+    tone(PIN_BUZZER, 2000, 40);
   }
   // Right button (GPIO35): show the IP address on the panels for 6 s
   if (buttonPressed(btnDown)) ipShowStart();
@@ -1953,6 +2001,9 @@ void setup() {
   cfgGifGapMs = prefs.getUShort("gifgap", 0);
   tickerStepMs = prefs.getUShort("tickms", 150);
   if (tickerStepMs < 50 || tickerStepMs > 2000) tickerStepMs = 150;
+  tickerSize = prefs.getUChar("ticksz", 6);
+  if (tickerSize < 2 || tickerSize > 7) tickerSize = 6;
+  tickerColour = prefs.getUShort("tickcol", 0xFFFF);
   if (cfgGifGapMs > 30000) cfgGifGapMs = 0;
   if (cfgGifPassMs < 1000 || cfgGifPassMs > 30000) cfgGifPassMs = 5000;
   cfgDateMDY = prefs.getBool("timefromt", false);
@@ -2152,6 +2203,14 @@ void setup() {
       if (server.hasArg("ms")) {
         tickerStepMs = (uint16_t)constrain(server.arg("ms").toInt(), 50, 2000);
         prefs.putUShort("tickms", tickerStepMs);
+      }
+      if (server.hasArg("size")) {
+        tickerSize = (uint8_t)constrain(server.arg("size").toInt(), 2, 7);
+        prefs.putUChar("ticksz", tickerSize);
+      }
+      if (server.hasArg("colour")) {
+        tickerColour = parseColour565(server.arg("colour"));
+        prefs.putUShort("tickcol", tickerColour);
       }
       tickerStart(server.arg("t"));
       server.send(200, "text/plain", "ticker: " + server.arg("t"));

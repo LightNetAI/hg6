@@ -104,6 +104,13 @@ static void mqttPublishStates() {
   mqttPub("ticker", tickerActive ? tickerText.c_str() : "off");
   snprintf(b, sizeof(b), "%u", (unsigned)tickerStepMs);
   mqttPub("ticker_speed", b);
+  snprintf(b, sizeof(b), "%u", (unsigned)tickerSize);
+  mqttPub("ticker_size", b);
+  snprintf(b, sizeof(b), "#%02X%02X%02X",
+           (unsigned)((tickerColour >> 11) & 0x1F) * 255 / 31,
+           (unsigned)((tickerColour >> 5) & 0x3F) * 255 / 63,
+           (unsigned)(tickerColour & 0x1F) * 255 / 31);
+  mqttPub("ticker_colour", b);
   mqttPub("night_mode", cfgNightMode ? "ON" : "OFF");
   mqttPub("alarm", cfgAlarmOn ? "ON" : "OFF");
   mqttPub("temp_unit", cfgCelsius ? "C" : "F");
@@ -237,6 +244,18 @@ static bool mqttDiscoveryOne(int idx) {
                "\"state_topic\":\"%sled_effect\",\"command_topic\":\"%sled_effect\","
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
+      break;
+    case 24:
+      snprintf(topic, sizeof(topic), "homeassistant/number/%s_ticker_size/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Ticker text size\",\"unique_id\":\"%s_ticker_size\","
+               "\"state_topic\":\"%sticker_size\",\"command_topic\":\"%sticker_size\","
+               "\"min\":2,\"max\":7,\"step\":1," MQTT_DEV "}", uid, st.c_str(), cm.c_str());
+      break;
+    case 25:
+      snprintf(topic, sizeof(topic), "homeassistant/text/%s_ticker_colour/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Ticker colour\",\"unique_id\":\"%s_ticker_colour\","
+               "\"state_topic\":\"%sticker_colour\",\"command_topic\":\"%sticker_colour\","
+               "\"min\":0,\"max\":16," MQTT_DEV "}", uid, st.c_str(), cm.c_str());
       break;
     case 22:
       snprintf(topic, sizeof(topic), "homeassistant/text/%s_ticker/config", uid);
@@ -393,6 +412,12 @@ static void mqttApplyCommand(const String &cmd, String val) {
   } else if (cmd == "ticker_speed") {
     tickerStepMs = (uint16_t)constrain(val.toInt(), 50, 2000);
     prefs.putUShort("tickms", tickerStepMs);
+  } else if (cmd == "ticker_size") {
+    tickerSize = (uint8_t)constrain(val.toInt(), 2, 7);
+    prefs.putUChar("ticksz", tickerSize);
+  } else if (cmd == "ticker_colour") {
+    tickerColour = parseColour565(val);
+    prefs.putUShort("tickcol", tickerColour);
   } else if (cmd == "page") {
     String u = val;
     u.trim();
