@@ -211,11 +211,12 @@ static void initPanels() {
   tft.initDMA(); // without this pushPixels is a silent no-op
   tft.setRotation(0);
   csReclaim();
-  // Long per-panel settle: short settles only reach panels 1, 5, 6.
+  // Per-panel settle (1 s). The stock used ~3 s per panel; if a panel comes up
+  // dark on cold boot, raise this again.
   for (int p = 0; p < 6; p++) {
     csSelectOne(CS[p]); tft.fillScreen(TFT_WHITE); csSelectOne(-1);
-    delay(3000);
-    esp_task_wdt_reset();          // the settle alone is 18 s
+    delay(1000);
+    esp_task_wdt_reset();          // the settle alone is 6 s
   }
   for (int p = 0; p < 6; p++) { csSelectOne(CS[p]); tft.fillScreen(TFT_BLACK); csSelectOne(-1); delay(200); }
   // NOTE: do not re-run tft.begin()/initDMA() here. A second SPI/DMA
@@ -754,7 +755,9 @@ static void drawSmallDigit(int pos, int digit) {
   if (ok) {
     const uint16_t *src = sdPix[digit];
     csSelectOne(CS[pos]);
-    tft.fillRect(dx, dy, SD_DW, SD_DH, TFT_BLACK);
+    // clear the whole band, not just the digit: anything left in the side strips
+    // (ticker text, a remote page) would otherwise survive the return to the clock
+    tft.fillRect(0, dy, PANEL_W, PANEL_H - dy, TFT_BLACK);
     tft.setSwapBytes(false);
     for (int half = 0; half < 2; half++) {
       for (int r = 0; r < 44; r++) {
@@ -785,15 +788,16 @@ static void drawSmallDigit(int pos, int digit) {
     int y0 = dy > GIF_Y ? dy : GIF_Y;
     int y1 = (dy + SD_DH) < (GIF_Y + GIF_H) ? (dy + SD_DH) : (GIF_Y + GIF_H);
     for (int y = y0; y < y1; y++) {
-      uint16_t *dst = gifBand + (size_t)(y - GIF_Y) * GIF_SPAN + pos * PANEL_W + dx;
-      if (!ok) { memset(dst, 0, SD_DW * 2); continue; }
+      uint16_t *row = gifBand + (size_t)(y - GIF_Y) * GIF_SPAN + pos * PANEL_W;
+      if (!ok || !sdPix[digit]) { memset(row, 0, PANEL_W * 2); continue; }
       int sy = (y - dy) * SD4_H / SD_DH;
       if (sy > SD4_H - 1) sy = SD4_H - 1;
       const uint16_t *src = sdPix[digit];
+      memset(row, 0, PANEL_W * 2);          // the band is black outside the digit
       for (int x = 0; x < SD_DW; x++) {
         int sx = x * SD4_W / SD_DW;
         if (sx > SD4_W - 1) sx = SD4_W - 1;
-        dst[x] = src[(size_t)sy * SD4_W + sx];
+        row[dx + x] = src[(size_t)sy * SD4_W + sx];
       }
     }
   }
