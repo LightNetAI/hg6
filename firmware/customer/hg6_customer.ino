@@ -815,10 +815,12 @@ static void drawDashInfo(int pos) {
   if (isnan(val)) return;
 
   csSelectOne(CS[pos]);
-  // Clear only the gauge/value band (y 0..59); the seconds digit below stays.
-  tft.fillRect(0, 0, PANEL_W, 60, TFT_BLACK);
+  // Clear everything above the seconds digit. This used to stop at row 60, which
+  // left rows 60..71 unpainted - right where a ticker's text band sits.
+  const int infoBot = PANEL_H - SD_DH;          // 72
+  tft.fillRect(0, 0, PANEL_W, infoBot, TFT_BLACK);
   if (gifBand) {
-    for (int y = GIF_Y; y < 60; y++)
+    for (int y = GIF_Y; y < GIF_Y + GIF_H && y < infoBot; y++)
       memset(gifBand + (size_t)(y - GIF_Y) * GIF_SPAN + pos * PANEL_W, 0, PANEL_W * 2);
   }
   char buf[16];
