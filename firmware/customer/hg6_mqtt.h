@@ -253,6 +253,11 @@ static bool mqttDiscoveryOne(int idx) {
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
       break;
+    case 28:
+      snprintf(topic, sizeof(topic), "homeassistant/button/%s_defaults/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Restore defaults\",\"unique_id\":\"%s_defaults\","
+               "\"command_topic\":\"%srestore_defaults\"," MQTT_DEV "}", uid, cm.c_str());
+      break;
     case 27:
       snprintf(topic, sizeof(topic), "homeassistant/text/%s_text/config", uid);
       snprintf(pl, sizeof(pl), "{\"name\":\"Panel text (line1|line2)\",\"unique_id\":\"%s_text\","
@@ -445,6 +450,8 @@ static void mqttApplyCommand(const String &cmd, String val) {
     cfgGifLoops = (uint8_t)constrain(val.toInt(), 1, 50);
     prefs.putUChar("gifloops", cfgGifLoops);
     gifPassCount = 0;
+  } else if (cmd == "restore_defaults") {
+    restoreDefaults();
   } else if (cmd == "text") {
     String t = val;
     t.trim();

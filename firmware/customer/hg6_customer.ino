@@ -1955,6 +1955,7 @@ static void confirmOtaIfPending() {
 // ---------------- setup / loop --------------------------------------
 // MQTT needs everything above (prefs, cfg*, the panel helpers), so it is
 // included here rather than with the other headers.
+static void restoreDefaults();     // defined below, used by the MQTT commands
 #include "hg6_mqtt.h"
 
 
@@ -1989,6 +1990,53 @@ static void handleGifUpData() {
       logf("gifup: wrote %u bytes\n", (unsigned)up.totalSize);
     }
   }
+}
+
+// ---------------- factory defaults (as configured 2026-12-31) ----------
+#define DEF_THEME        7
+#define DEF_DISPLAY_MODE 4
+#define DEF_BRIGHTNESS   188
+#define DEF_LED_MODE     2          // Breathe
+#define DEF_LED_BRIGHT   140
+#define DEF_LED_SPEED    800
+#define DEF_LED_COLOUR   0x00A0FF
+#define DEF_GIF          2
+#define DEF_GIF_PASS     5000
+#define DEF_GIF_POS      2          // bottom
+#define DEF_GIF_LOOPS    3
+#define DEF_GIF_GAP      2000
+#define DEF_TICK_MS      150
+#define DEF_TICK_SIZE    6
+#define DEF_TICK_COLOUR  0xFFFF
+
+// Reset the settings the user can change, without touching WiFi/MQTT/NTP.
+static void restoreDefaults() {
+  logln("settings: restoring defaults");
+  prefs.putInt("theme", DEF_THEME);
+  prefs.putUChar("displaymode", DEF_DISPLAY_MODE);
+  prefs.putUChar("bright", DEF_BRIGHTNESS);
+  prefs.putUChar("ledmode", DEF_LED_MODE);
+  prefs.putUInt("ledcolour", DEF_LED_COLOUR);
+  prefs.putUChar("ledbright", DEF_LED_BRIGHT);
+  prefs.putUShort("ledspeed", DEF_LED_SPEED);
+  prefs.putBool("celsius", true);
+  prefs.putBool("hour12", true);
+  prefs.putBool("timefromt", false);
+  prefs.putBool("gifon", true);
+  prefs.putUChar("gif", DEF_GIF);
+  prefs.putUShort("gifpass", DEF_GIF_PASS);
+  prefs.putUChar("gifpos", DEF_GIF_POS);
+  prefs.putBool("gifrand", true);
+  prefs.putUChar("gifloops", DEF_GIF_LOOPS);
+  prefs.putUShort("gifgap", DEF_GIF_GAP);
+  prefs.putUShort("tickms", DEF_TICK_MS);
+  prefs.putUChar("ticksz", DEF_TICK_SIZE);
+  prefs.putUShort("tickcol", DEF_TICK_COLOUR);
+  prefs.putBool("nightmode", false);
+  prefs.putBool("alarmon", false);
+  delay(200);
+  logln("settings: defaults saved, restarting");
+  ESP.restart();
 }
 
 void setup() {
@@ -2036,6 +2084,8 @@ void setup() {
     nvs_flash_init();
     prefs.begin("hg6cust", false);
   }
+
+
   cfgSsid = prefs.getString("ssid", ""); cfgPass = prefs.getString("pass", "");
   cfgNtp = prefs.getString("ntp", DEFAULT_NTP); if (cfgNtp.length() == 0) cfgNtp = DEFAULT_NTP;
   // One-time migration from hg6_clock's namespace: keep the network /
@@ -2310,6 +2360,11 @@ void setup() {
       return;
     }
     server.send(400, "text/plain", "t?");
+  });
+  server.on("/defaults", HTTP_GET, []() {
+    server.send(200, "text/plain", "restoring defaults");
+    delay(300);
+    restoreDefaults();
   });
   server.on("/page", HTTP_GET, []() {
     if (server.hasArg("url")) {
