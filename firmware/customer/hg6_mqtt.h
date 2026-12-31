@@ -125,6 +125,8 @@ static void mqttPublishStates() {
              (unsigned)(cfgLedColour & 0xFF));
     mqttPub("led", led);
   }
+  snprintf(b, sizeof(b), "#%06X", (unsigned)(cfgLedColour & 0xFFFFFF));
+  mqttPub("led_colour", b);
   mqttPub("led_effect", LED_OPTS[cfgLedMode > 3 ? 0 : cfgLedMode]);
   snprintf(b, sizeof(b), "%u", (unsigned)cfgLedSpeed);
   mqttPub("led_speed", b);
@@ -245,6 +247,12 @@ static bool mqttDiscoveryOne(int idx) {
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
       break;
+    case 26:
+      snprintf(topic, sizeof(topic), "homeassistant/text/%s_led_colour/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"LED colour\",\"unique_id\":\"%s_led_colour\","
+               "\"state_topic\":\"%sled_colour\",\"command_topic\":\"%sled_colour\","
+               "\"min\":0,\"max\":16," MQTT_DEV "}", uid, st.c_str(), cm.c_str());
+      break;
     case 24:
       snprintf(topic, sizeof(topic), "homeassistant/number/%s_ticker_size/config", uid);
       snprintf(pl, sizeof(pl), "{\"name\":\"Ticker text size\",\"unique_id\":\"%s_ticker_size\","
@@ -340,6 +348,27 @@ static int jsonNum(const String &s, const char *key, int def) {
   if (i < 0) return def;
   return s.substring(i + 1, i + 12).toInt();   // toInt stops at the first non-digit
 }
+
+// #RRGGBB (or a name) -> 24-bit RGB for the WS2812 strip
+static uint32_t parseColourRGB(const String &in) {
+  String v = in;
+  v.trim();
+  if (v.startsWith("#")) v = v.substring(1);
+  if (v.length() == 6) return (uint32_t)strtoul(v.c_str(), nullptr, 16) & 0xFFFFFF;
+  if (v.equalsIgnoreCase("white"))   return 0xFFFFFF;
+  if (v.equalsIgnoreCase("red"))     return 0xFF0000;
+  if (v.equalsIgnoreCase("green"))   return 0x00FF00;
+  if (v.equalsIgnoreCase("blue"))    return 0x0000FF;
+  if (v.equalsIgnoreCase("cyan"))    return 0x00FFFF;
+  if (v.equalsIgnoreCase("magenta")) return 0xFF00FF;
+  if (v.equalsIgnoreCase("yellow"))  return 0xFFFF00;
+  if (v.equalsIgnoreCase("orange"))  return 0xFF8000;
+  if (v.equalsIgnoreCase("amber"))   return 0xFFBF00;
+  if (v.equalsIgnoreCase("warm"))    return 0xFFD9A0;
+  if (v.equalsIgnoreCase("off"))     return 0x000000;
+  return (uint32_t)strtoul(v.c_str(), nullptr, 16) & 0xFFFFFF;
+}
+
 static void ledStore() {
   prefs.putUChar("ledmode", cfgLedMode);
   prefs.putUChar("ledbright", cfgLedBrightness);
@@ -451,6 +480,10 @@ static void mqttApplyCommand(const String &cmd, String val) {
     if (r >= 0 && g >= 0 && b >= 0)
       cfgLedColour = ((uint32_t)constrain(r, 0, 255) << 16) |
                      ((uint32_t)constrain(g, 0, 255) << 8) | (uint32_t)constrain(b, 0, 255);
+    ledStore();
+  } else if (cmd == "led_colour" || cmd == "led_color") {
+    cfgLedColour = parseColourRGB(val);
+    if (cfgLedMode == 0) cfgLedMode = 1;      // turn the strip on so the colour shows
     ledStore();
   } else if (cmd == "led_effect") {
     int i = optIndex(val, LED_OPTS, 4);

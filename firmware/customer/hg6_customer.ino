@@ -1316,12 +1316,34 @@ static void handleButtons() {
   }
   // Right button (GPIO35): show the IP address on the panels for 6 s
   if (buttonPressed(btnDown)) ipShowStart();
-  // Left button (GPIO36): 12/24 hour toggle
-  if (buttonPressed(btnEnter)) {
-    cfgHour12 = !cfgHour12;
-    prefs.putBool("hour12", cfgHour12);
-    forceRedraw();
-    tone(PIN_BUZZER, 2000, 40);
+  // Left button (GPIO36): short press toggles 12/24 h, a long press (>= 800 ms)
+  // returns to the clock from anything.
+  {
+    static bool held = false, longFired = false;
+    static uint32_t since = 0;
+    bool level = (digitalRead(PIN_BTN_ENTER) == LOW);      // pressed = LOW
+    if (level && !held) {
+      held = true; longFired = false; since = millis();
+    } else if (level && held && !longFired && millis() - since >= 800) {
+      longFired = true;
+      if (pageActive) pageStop();
+      if (tickerActive) tickerStop();
+      ipShow = false;
+      lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
+      lastDigits[4] = lastDigits[5] = -1;
+      lastDashKey[0] = lastDashKey[1] = -100000;
+      forceRedraw();
+      logln("button: long press - back to clock");
+      tone(PIN_BUZZER, 1800, 60);
+    } else if (!level && held) {
+      held = false;
+      if (!longFired) {
+        cfgHour12 = !cfgHour12;
+        prefs.putBool("hour12", cfgHour12);
+        forceRedraw();
+        tone(PIN_BUZZER, 2000, 40);
+      }
+    }
   }
 }
 
