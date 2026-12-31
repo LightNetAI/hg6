@@ -1297,41 +1297,34 @@ static bool tickerTick() {
 // A line is centred on the 480 px wall; each panel shows its 80 px slice. Panels
 // are rendered through a temporary sprite so glyphs that cross a seam are clipped
 // correctly instead of leaving artefacts.
-static TFT_eSprite *txtSpr = nullptr;
 static bool     textActive = false;
 static String   textL1 = "", textL2 = "";
 
 static void textPageDraw() {
-  const int halfH = PANEL_H / 2;                // 80
-  if (!txtSpr) {
-    // No digits are drawn while the text is up: release their cache (16 KB in ten
-    // chunks, which is what fragments the heap) before asking for the sprite.
-    sdFree();
-    txtSpr = new TFT_eSprite(&tft);
-    if (!txtSpr || !txtSpr->createSprite(PANEL_W, halfH)) {
-      logf("text: no sprite RAM (heap %u maxblk %u)\n",
-           (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
-      delete txtSpr; txtSpr = nullptr;
-      return;
-    }
-    txtSpr->setTextWrap(false);
-  }
   int cw = 6 * (int)tickerSize;
   int gh = 8 * (int)tickerSize;
-  int y = (halfH - gh) / 2 + 4;
-  int x1 = (480 - (int)textL1.length() * cw) / 2;
+  int y1 = (PANEL_H / 2 - gh) / 2 + 4;                // upper line
+  int y2 = PANEL_H / 2 + (PANEL_H / 2 - gh) / 2;      // lower line
+  int x1 = (480 - (int)textL1.length() * cw) / 2;     // centred on the whole wall
   int x2 = (480 - (int)textL2.length() * cw) / 2;
   for (int p = 0; p < 6; p++) {
+    csSelectOne(CS[p]);
+    tft.fillRect(0, 0, PANEL_W, PANEL_H, TFT_BLACK);
+    tft.setTextColor(tickerColour, TFT_BLACK);
+    tft.setTextSize(tickerSize);
     for (int line = 0; line < 2; line++) {
-      txtSpr->fillSprite(TFT_BLACK);
-      txtSpr->setTextColor(tickerColour);
-      txtSpr->setTextSize(tickerSize);
-      txtSpr->setCursor((line ? x2 : x1) - p * PANEL_W, y);
-      txtSpr->print(line ? textL2 : textL1);
-      csSelectOne(CS[p]);
-      txtSpr->pushSprite(0, line * halfH);
-      csSelectOne(-1);
+      const String &txt = line ? textL2 : textL1;
+      int x0 = line ? x2 : x1;
+      int y = line ? y2 : y1;
+      for (int i = 0; i < (int)txt.length(); i++) {
+        int sx = x0 + i * cw - p * PANEL_W;
+        if (sx < 0 || sx + cw > PANEL_W) continue;    // whole glyphs only
+        if (txt.charAt(i) == ' ') continue;
+        tft.setCursor(sx, y);
+        tft.print(txt.charAt(i));
+      }
     }
+    csSelectOne(-1);
   }
   if (gifBand) memset(gifBand, 0, (size_t)GIF_SPAN * GIF_H * 2);
 }
@@ -1363,7 +1356,6 @@ static void textPageStart(const String &payload) {
 static void textPageStop() {
   if (!textActive) return;
   textActive = false;
-  if (txtSpr) { txtSpr->deleteSprite(); delete txtSpr; txtSpr = nullptr; }
   lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
   lastDigits[4] = lastDigits[5] = -1;
   lastDashKey[0] = lastDashKey[1] = -100000;
