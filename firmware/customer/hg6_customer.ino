@@ -1301,27 +1301,35 @@ static bool     textActive = false;
 static String   textL1 = "", textL2 = "";
 
 static void textPageDraw() {
-  int cw = 6 * (int)tickerSize;
-  int gh = 8 * (int)tickerSize;
-  int y1 = (PANEL_H / 2 - gh) / 2 + 4;                // upper line
-  int y2 = PANEL_H / 2 + (PANEL_H / 2 - gh) / 2;      // lower line
-  int x1 = (480 - (int)textL1.length() * cw) / 2;     // centred on the whole wall
-  int x2 = (480 - (int)textL2.length() * cw) / 2;
+  int cw = 6 * (int)tickerSize;                     // glyph advance
+  int gh = 8 * (int)tickerSize;                     // glyph height
+  int per = PANEL_W / cw;                           // slots per panel
+  if (per < 1) per = 1;
+  int cap = per * 6;                                // slots across the wall
+  int x0 = (PANEL_W - per * cw) / 2;                // centre the slots in a panel
+  int y1 = (PANEL_H / 2 - gh) / 2 + 4;              // upper line
+  int y2 = PANEL_H / 2 + (PANEL_H / 2 - gh) / 2;    // lower line
+  int n1 = textL1.length(), n2 = textL2.length();
+  if (n1 > cap) n1 = cap;
+  if (n2 > cap) n2 = cap;
+  int s1 = (cap - n1) / 2;                          // centre the message
+  int s2 = (cap - n2) / 2;
+
   for (int p = 0; p < 6; p++) {
     csSelectOne(CS[p]);
     tft.fillRect(0, 0, PANEL_W, PANEL_H, TFT_BLACK);
     tft.setTextColor(tickerColour, TFT_BLACK);
     tft.setTextSize(tickerSize);
-    for (int line = 0; line < 2; line++) {
-      const String &txt = line ? textL2 : textL1;
-      int x0 = line ? x2 : x1;
-      int y = line ? y2 : y1;
-      for (int i = 0; i < (int)txt.length(); i++) {
-        int sx = x0 + i * cw - p * PANEL_W;
-        if (sx < 0 || sx + cw > PANEL_W) continue;    // whole glyphs only
-        if (txt.charAt(i) == ' ') continue;
-        tft.setCursor(sx, y);
-        tft.print(txt.charAt(i));
+    for (int col = 0; col < per; col++) {
+      int slot = p * per + col;
+      int x = x0 + col * cw;
+      if (slot >= s1 && slot < s1 + n1) {
+        char c = textL1.charAt(slot - s1);
+        if (c != ' ') { tft.setCursor(x, y1); tft.print(c); }
+      }
+      if (slot >= s2 && slot < s2 + n2) {
+        char c = textL2.charAt(slot - s2);
+        if (c != ' ') { tft.setCursor(x, y2); tft.print(c); }
       }
     }
     csSelectOne(-1);
