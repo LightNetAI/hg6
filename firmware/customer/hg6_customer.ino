@@ -1178,6 +1178,7 @@ static bool ipShowTick() {
 
 
 
+
 // ---------------- scrolling ticker -------------------------------------
 // One message scrolling right-to-left across all six panels. Each tick clears
 // only the text band and prints the characters that intersect each panel's
@@ -1290,6 +1291,86 @@ static bool tickerTick() {
 }
 
 
+
+
+// ---------------- static two-line text across all panels ---------------
+// A line is centred on the 480 px wall; each panel shows its 80 px slice. Panels
+// are rendered through a temporary sprite so glyphs that cross a seam are clipped
+// correctly instead of leaving artefacts.
+static TFT_eSprite *txtSpr = nullptr;
+static bool     textActive = false;
+static String   textL1 = "", textL2 = "";
+
+static void textPageDraw() {
+  const int halfH = PANEL_H / 2;                // 80
+  if (!txtSpr) {
+    // No digits are drawn while the text is up: release their cache (16 KB in ten
+    // chunks, which is what fragments the heap) before asking for the sprite.
+    sdFree();
+    txtSpr = new TFT_eSprite(&tft);
+    if (!txtSpr || !txtSpr->createSprite(PANEL_W, halfH)) {
+      logf("text: no sprite RAM (heap %u maxblk %u)\n",
+           (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+      delete txtSpr; txtSpr = nullptr;
+      return;
+    }
+    txtSpr->setTextWrap(false);
+  }
+  int cw = 6 * (int)tickerSize;
+  int gh = 8 * (int)tickerSize;
+  int y = (halfH - gh) / 2 + 4;
+  int x1 = (480 - (int)textL1.length() * cw) / 2;
+  int x2 = (480 - (int)textL2.length() * cw) / 2;
+  for (int p = 0; p < 6; p++) {
+    for (int line = 0; line < 2; line++) {
+      txtSpr->fillSprite(TFT_BLACK);
+      txtSpr->setTextColor(tickerColour);
+      txtSpr->setTextSize(tickerSize);
+      txtSpr->setCursor((line ? x2 : x1) - p * PANEL_W, y);
+      txtSpr->print(line ? textL2 : textL1);
+      csSelectOne(CS[p]);
+      txtSpr->pushSprite(0, line * halfH);
+      csSelectOne(-1);
+    }
+  }
+  if (gifBand) memset(gifBand, 0, (size_t)GIF_SPAN * GIF_H * 2);
+}
+
+static void textPageStart(const String &payload) {
+  String t = payload;
+  String l1 = t, l2 = "";
+  int sep = t.indexOf('|');
+  if (sep < 0) sep = t.indexOf('\n');
+  if (sep >= 0) { l1 = t.substring(0, sep); l2 = t.substring(sep + 1); t = l1; (void)t; }
+  l1.trim();
+  l2.trim();
+  if (l1.length() == 0 && l2.length() == 0) { textPageStop(); return; }
+  if (l1.length() > 40) l1 = l1.substring(0, 40);
+  if (l2.length() > 40) l2 = l2.substring(0, 40);
+  if (pageActive) pageStop();
+  textL1 = l1;
+  textL2 = l2;
+  textActive = true;
+  // wipe all six panels first so nothing of the clock shows through
+  for (int p = 0; p < 6; p++) { csSelectOne(CS[p]); tft.fillRect(0, 0, PANEL_W, PANEL_H, TFT_BLACK); csSelectOne(-1); }
+  if (gifOpen) { gif.close(); gifOpen = false; }
+  gifDrawnPos = -1;
+  textPageDraw();
+  logf("text: '%s' / '%s'\n", textL1.c_str(), textL2.c_str());
+  tone(PIN_BUZZER, 2600, 40);
+}
+
+static void textPageStop() {
+  if (!textActive) return;
+  textActive = false;
+  if (txtSpr) { txtSpr->deleteSprite(); delete txtSpr; txtSpr = nullptr; }
+  lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
+  lastDigits[4] = lastDigits[5] = -1;
+  lastDashKey[0] = lastDashKey[1] = -100000;
+  forceRedraw();
+  logln("text: back to the clock");
+}
+
 static void handleButtons() {
   // --- button mapping diagnostic: log every change on the four pads ---
   {
@@ -1312,10 +1393,11 @@ static void handleButtons() {
   (void)btnMenu;
   // While a page or the ticker owns the panels, any button returns to the clock
   // (a physical exit that works whatever the third pad turns out to be).
-  if (pageActive || tickerActive) {
+  if (pageActive || tickerActive || textActive) {
     if (buttonPressed(btnDown) || buttonPressed(btnEnter)) {
       if (pageActive) pageStop();
       if (tickerActive) tickerStop();
+      if (textActive) textPageStop();
       tone(PIN_BUZZER, 2000, 40);
       return;
     }
@@ -1334,6 +1416,7 @@ static void handleButtons() {
       longFired = true;
       if (pageActive) pageStop();
       if (tickerActive) tickerStop();
+      if (textActive) textPageStop();
       ipShow = false;
       lastDigits[0] = lastDigits[1] = lastDigits[2] = lastDigits[3] = -1;
       lastDigits[4] = lastDigits[5] = -1;
@@ -2194,6 +2277,15 @@ void setup() {
     server.send(200, "text/plain", String(cfgGifPassMs));
   });
   // Legacy percent endpoint: 100 % = 5 s per pass, 200 % = 2.5 s, 50 % = 10 s.
+  server.on("/text", HTTP_GET, []() {
+    if (server.hasArg("off")) { textPageStop(); server.send(200, "text/plain", "clock"); return; }
+    if (server.hasArg("t")) {
+      textPageStart(server.arg("t"));
+      server.send(200, "text/plain", "text: " + textL1 + " / " + textL2);
+      return;
+    }
+    server.send(400, "text/plain", "t?");
+  });
   server.on("/ticker", HTTP_GET, []() {
     if (server.hasArg("off")) {
       tickerStop();
@@ -2368,6 +2460,7 @@ void loop() {
   handleButtons();
   if (pageOffRequest) pageStop();
   if (pageRequest) { pageRequest = false; pageShow(pageUrl); }
+  if (textActive) return;      // static text owns the panels
   if (tickerTick()) return;    // the ticker owns the panels
   if (pageActive) return;      // the fetched page owns the panels
   if (ipShowTick()) return;   // the address owns the panels for 6 s

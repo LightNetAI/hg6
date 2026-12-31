@@ -102,6 +102,12 @@ static void mqttPublishStates() {
   mqttPub("gif_pos", cfgGifPos == 0 ? "top" : (cfgGifPos == 1 ? "middle" : "bottom"));
   mqttPub("page", pageActive ? pageUrl.c_str() : "clock");
   mqttPub("ticker", tickerActive ? tickerText.c_str() : "off");
+  if (textActive) {
+    String tl = textL1 + "|" + textL2;
+    mqttPub("text", tl.c_str());
+  } else {
+    mqttPub("text", "off");
+  }
   snprintf(b, sizeof(b), "%u", (unsigned)tickerStepMs);
   mqttPub("ticker_speed", b);
   snprintf(b, sizeof(b), "%u", (unsigned)tickerSize);
@@ -246,6 +252,12 @@ static bool mqttDiscoveryOne(int idx) {
                "\"state_topic\":\"%sled_effect\",\"command_topic\":\"%sled_effect\","
                "\"options\":[\"%s\",\"%s\",\"%s\",\"%s\"]," MQTT_DEV "}", uid, st.c_str(), cm.c_str(),
                LED_OPTS[0], LED_OPTS[1], LED_OPTS[2], LED_OPTS[3]);
+      break;
+    case 27:
+      snprintf(topic, sizeof(topic), "homeassistant/text/%s_text/config", uid);
+      snprintf(pl, sizeof(pl), "{\"name\":\"Panel text (line1|line2)\",\"unique_id\":\"%s_text\","
+               "\"state_topic\":\"%stext\",\"command_topic\":\"%stext\","
+               "\"min\":0,\"max\":84," MQTT_DEV "}", uid, st.c_str(), cm.c_str());
       break;
     case 26:
       snprintf(topic, sizeof(topic), "homeassistant/text/%s_led_colour/config", uid);
@@ -433,6 +445,11 @@ static void mqttApplyCommand(const String &cmd, String val) {
     cfgGifLoops = (uint8_t)constrain(val.toInt(), 1, 50);
     prefs.putUChar("gifloops", cfgGifLoops);
     gifPassCount = 0;
+  } else if (cmd == "text") {
+    String t = val;
+    t.trim();
+    if (t.length() == 0 || t.equalsIgnoreCase("off") || t.equalsIgnoreCase("clock")) textPageStop();
+    else textPageStart(t);
   } else if (cmd == "ticker") {
     String t = val;
     t.trim();
